@@ -8,9 +8,9 @@ git push origin 0.0.4
 ```
 
 ### Bloom Release
-Launch bloom release to update the content of the [webots_ros2-release](https://github.com/omichel/webots_ros2-release) repo. Here is an example for Crystal but the same procedure is valid for other versions of ROS (e.g. Dashing).
+Launch bloom release to update the content of the [webots_ros2-release](https://github.com/cyberbotics/webots_ros2-release) repo. Here is an example for Crystal but the same procedure is valid for other versions of ROS (e.g. Dashing).
 ```
-bloom-release --rosdistro crystal --track crystal webots_ros2 [--edit]
+bloom-release --rosdistro crystal --track crystal webots_ros2 webots_ros2_core webots_ros2_desktop webots_ros2_examples webots_ros2_msgs webots_ros2_universal_robot [--edit]
 ```
 You can say yes to all the default options (except for last one), which should be:
 * **Repository Name:** webots_ros2
