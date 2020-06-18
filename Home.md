@@ -13,8 +13,9 @@ Launch bloom release to update the content of the [webots_ros2-release](https://
 bloom-release --rosdistro crystal --track crystal webots_ros2_desktop --edit
 ```
 You can say yes to all the default options (except for last one), which should be:
+* **Release repository url:** https://github.com/cyberbotics/webots_ros2-release.git
 * **Repository Name:** webots_ros2
-* **Upstream Repository URI:** https://github.com/omichel/webots_ros2.git
+* **Upstream Repository URI:** https://github.com/cyberbotics/webots_ros2.git
 * **Upstream VCS Type:** git
 * **Version & Release Tag:** should match the version (or `{auto}`)
 * **Upstream Devel Branch:** crystal
