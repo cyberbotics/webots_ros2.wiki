@@ -12,6 +12,7 @@ List of launch files that should be tested before release or merge to develop/ma
 
 webots_ros2_epuck
 ```bash
+# No movement, odometry should be shown in RViz
 ros2 launch webots_ros2_epuck robot_with_tools_launch.py rviz:=true
 ```
 
@@ -23,7 +24,7 @@ ros2 launch webots_ros2_universal_robot universal_robot_rviz_dynamic.launch.py
 # Robot model should be shown in RViz
 ros2 launch webots_ros2_universal_robot universal_robot_rviz.launch.py
 
-# Empty controllers
+# No movement
 ros2 launch webots_ros2_universal_robot universal_robot_multiple.launch.py
 ros2 launch webots_ros2_universal_robot universal_robot.launch.py
 ```
@@ -36,12 +37,18 @@ ros2 launch webots_ros2_demos armed_robots.launch.py
 
 webots_ros2_examples
 ```bash
-# Empty controller
+# No movement (publishes range and subscribes to `/cmd_vel`)
 ros2 launch webots_ros2_examples example.launch.py
 ```
 
 webots_ros2_tiago
 ```bash
-# Empty controller
+# No movement (implements `WebotsDifferentialDriveNode`)
 ros2 launch webots_ros2_tiago tiago.launch.py rviz:=true
+```
+
+webots_ros2_abb
+```bash
+# No movement (implements `TrajectoryFollower`)
+ros2 launch webots_ros2_abb abb_irb4600.launch.py
 ```
