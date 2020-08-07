@@ -10,28 +10,22 @@ source install/local_setup.bash
 ## Launch Files
 List of launch files that should be tested before release or merge to develop/master:
 
-webots_ros2_epuck
+**webots_ros2_epuck**
 ```bash
-# No movement, odometry should be shown in RViz
-ros2 launch webots_ros2_epuck robot_with_tools_launch.py rviz:=true
-
 # RViz should show allow navigation
 ros2 launch webots_ros2_epuck robot_with_tools_launch.py rviz:=true nav:=true
 
-# RViz should show a mapping process
-ros2 launch webots_ros2_epuck robot_with_tools_launch.py rviz:=true mapper:=true
-
-# RViz should show a mapping process
+# RViz should allow mapping process (you can move the robot to see the effect)
 ros2 launch webots_ros2_epuck robot_with_tools_launch.py rviz:=true mapper:=true
 
 # It should let you navigate in Rat's Life map
 ros2 launch webots_ros2_epuck rats_life_launch.py use_sim_time:=true
 
-# It should start autonomously moving around and creating a map
+# It should start moving autonomously around while creating a map
 ros2 launch webots_ros2_epuck rats_life_waypoints_launch.py use_sim_time:=true
 ```
 
-webots_ros2_universal_robot
+**webots_ros2_universal_robot**
 ```bash
 # Robot transformations should be shown in RViz
 ros2 launch webots_ros2_universal_robot universal_robot_rviz_dynamic.launch.py
@@ -44,13 +38,13 @@ ros2 launch webots_ros2_universal_robot universal_robot_multiple.launch.py
 ros2 launch webots_ros2_universal_robot universal_robot.launch.py
 ```
 
-webots_ros2_demos
+**webots_ros2_demos**
 ```bash
 # Robots should move the can
 ros2 launch webots_ros2_demos armed_robots.launch.py
 ```
 
-webots_ros2_examples
+**webots_ros2_examples**
 ```bash
 # No movement (publishes range and subscribes to `/cmd_vel`)
 ros2 launch webots_ros2_examples example.launch.py
@@ -75,13 +69,13 @@ ros2 launch webots_ros2_core robot_launch.py \
     world:=$(ros2 pkg prefix webots_ros2_examples --share)/worlds/khepera4_example.wbt
 ```
 
-webots_ros2_tiago
+**webots_ros2_tiago**
 ```bash
 # No movement (implements `WebotsDifferentialDriveNode`)
 ros2 launch webots_ros2_tiago tiago.launch.py rviz:=true
 ```
 
-webots_ros2_abb
+**webots_ros2_abb**
 ```bash
 # No movement (implements `TrajectoryFollower`)
 ros2 launch webots_ros2_abb abb_irb4600.launch.py
