@@ -5,6 +5,9 @@ In the new terminal execute:
 rm -rf {install,build}/webots_ros2* log
 colcon build --packages-select $(colcon list -n | grep webots)
 source install/local_setup.bash
+
+export WEBOTS_HOME=/usr/local/webots
+export ROS2_WEBOTS_HOME=${WEBOTS_HOME}
 ```
 
 ## Launch Files
