@@ -81,6 +81,11 @@ ros2 launch webots_ros2_core robot_launch.py \
 ```bash
 # No movement (implements `WebotsDifferentialDriveNode`)
 ros2 launch webots_ros2_tiago tiago.launch.py rviz:=true
+
+# No movement
+ros2 launch webots_ros2_core robot_launch.py \
+    node_parameters:=./webots_driver.yaml \
+    world:=$(ros2 pkg prefix webots_ros2_tiago --share)/worlds/tiago++_example.wbt
 ```
 
 **webots_ros2_abb**
