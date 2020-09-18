@@ -10,9 +10,9 @@ git push origin 1.0.0
 ```
 
 ### Bloom Release
-Launch bloom release to update the content of the [webots_ros2-release](https://github.com/cyberbotics/webots_ros2-release) repo. Here is an example for Foxy but the same procedure is valid for other versions of ROS (e.g. Eloquent), we ask for the `webots_ros2_desktop` package because this package has dependencies on all the others.
+Launch bloom release to update the content of the [webots_ros2-release](https://github.com/cyberbotics/webots_ros2-release) repo. Here is an example for Foxy but the same procedure is valid for other versions of ROS (e.g. Eloquent), we ask for the `webots_ros2` package because this is the root package.
 ```
-bloom-release --rosdistro foxy --track foxy webots_ros2_desktop --edit
+bloom-release --rosdistro foxy --track foxy webots_ros2 --edit
 ```
 You can say yes to all the default options (except for last one), which should be:
 * **Release repository url:** https://github.com/cyberbotics/webots_ros2-release.git
