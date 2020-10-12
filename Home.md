@@ -10,6 +10,9 @@ git push origin 1.0.0
 ```
 
 ### Bloom Release
+
+> Use `pip3 install bloom` to install bloom.
+
 Launch bloom release to update the content of the [webots_ros2-release](https://github.com/cyberbotics/webots_ros2-release) repo. Here is an example for Foxy but the same procedure is valid for other versions of ROS (e.g. Eloquent), we ask for the `webots_ros2` package because this is the root package.
 ```
 bloom-release --rosdistro foxy --track foxy webots_ros2 --edit
