@@ -1,7 +1,7 @@
 #### Getting Started
 #### [Build and Install](Build-and-Install)
 
-#### Guide
+#### Reference
 - [Devices](API-Devices)
   - [Robot](API-Devices#robot-device)
   - [LED](API-Devices#led-device)
