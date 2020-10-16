@@ -1,16 +1,4 @@
-# API for webots_ros2
+# API
 
 
 * Devices
-
-
-# Indices and tables
-
-
-* Index
-
-
-* Module Index
-
-
-* Search Page
