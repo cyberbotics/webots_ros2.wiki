@@ -1,0 +1,2 @@
+- Guide
+  - [Devices](devices)
