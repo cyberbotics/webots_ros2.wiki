@@ -14,28 +14,6 @@ Some of the key features of Webots include:
 - Wide range of [robot models](https://www.cyberbotics.com/doc/guide/robots) available and ready to work.
 - Wide range of documented [samples](https://www.cyberbotics.com/doc/guide/sample-webots-applications).
 
-## Getting Started
-
-Install `webots_ros2` package: 
-```bash
-sudo apt-get install ros-$ROS_DISTRO-webots-ros2
-```
-And run a demo, for example:
-```bash
-ros2 launch webots_ros2_demos armed_robots.launch.py
-```
-
-> In case you don't have Webots installed, a window will be shown showing you multiple methods to install Webots.
-Click `Automatic` if you want Webots to be automatically downloaded and installed.
-
-Now, you can create your own Webots simulation by following [this tutorial](./webots_ros2_core) or check more demos:
-- [webots_ros2_examples](./webots_ros2_examples)
-- [webots_ros2_abb](./webots_ros2_abb)
-- [webots_ros2_epuck](./webots_ros2_epuck)
-- [webots_ros2_universal_robot](./webots_ros2_universal_robot)
-- [webots_ros2_tiago](./webots_ros2_tiago)
-
-
 ## Contact us / Technical support
 For questions about this package or Webots in general, get in touch with the developers on [Discord](https://discord.gg/fyPuMM4).
 
