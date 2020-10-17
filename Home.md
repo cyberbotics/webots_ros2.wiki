@@ -8,7 +8,7 @@
 `webots_ros2` is a package that provides the necessary interfaces to simulate a robot in the [Webots](https://cyberbotics.com/) open-source 3D robots simulator.
 It integrates with ROS2 using ROS2 messages, services and actions.
 
-[![Webots Video](https://img.youtube.com/vi/O7U3sX_ubGc/0.jpg)](https://www.youtube.com/watch?v=O7U3sX_ubGc)
+[![Webots Video](assets/youtube.png)](https://www.youtube.com/watch?v=O7U3sX_ubGc)
 
 Some of the key features of Webots include:
 
