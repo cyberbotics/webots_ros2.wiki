@@ -1,5 +1,3 @@
-# Installation
-
 ## From Sources
 
 ### Webots Software
