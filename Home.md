@@ -1,18 +1,11 @@
-# webots_ros2 ROS2 package
-
-[![Build Status](https://travis-ci.com/cyberbotics/webots_ros2.svg?branch=master)](https://travis-ci.com/cyberbotics/webots_ros2)
-[![license - apache 2.0](https://img.shields.io/:license-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/github/v/tag/cyberbotics/webots_ros2?label=version)](http://wiki.ros.org/webots_ros2)
-
-
-`webots_ros2` is a package that provides the necessary interfaces to simulate a robot in the [Webots](https://cyberbotics.com/) open-source 3D robots simulator.
-It integrates with ROS2 using ROS2 messages, services and actions.
+`webots_ros2` is a ROS2 package that provides the necessary interfaces to simulate a robot in the [Webots](https://cyberbotics.com/) open-source 3D robots simulator.
+It integrates with ROS2 using ROS2 messages, services, and actions.
 
 [![Webots Video](assets/youtube.png)](https://www.youtube.com/watch?v=O7U3sX_ubGc)
 
 Some of the key features of Webots include:
 
-- Cross-platform (Windows, Linux and Mac).
+- Cross-platform (Windows, Linux, and Mac).
 - Stable physics engine.
 - Reproducibility.
 - An efficient rendering engine using [Physically Based Rendering](https://en.wikipedia.org/wiki/Physically_based_rendering) for realistic images.
@@ -32,7 +25,7 @@ And run a demo, for example:
 ros2 launch webots_ros2_demos armed_robots.launch.py
 ```
 
-> In case you don't have Webots installed, a window will be shown showing you a multiple methods to install Webots.
+> In case you don't have Webots installed, a window will be shown showing you multiple methods to install Webots.
 Click `Automatic` if you want Webots to be automatically downloaded and installed.
 
 Now, you can create your own Webots simulation by following [this tutorial](./webots_ros2_core) or check more demos:
