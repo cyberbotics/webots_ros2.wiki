@@ -1,7 +1,7 @@
-#### Getting Started
+#### [Home](Home)
+#### [Getting Started](Getting-Started)
 #### [Build and Install](Build-and-Install)
-
-#### Reference
+#### References
 - [Devices](API-Devices)
   - [Robot](API-Devices#robot-device)
   - [LED](API-Devices#led-device)
