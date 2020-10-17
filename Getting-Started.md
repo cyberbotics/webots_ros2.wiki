@@ -1,6 +1,6 @@
 This guide will give you a minimal set of instructions to install the `webots_ros2` package and run a demo.
 
-> Check a [Build and Install] page for more details about installing `webots_ros2` from sources and different installation methods of Webots.
+> Check a [Build and Install](Build-and-Install) page for more details about installing `webots_ros2` from sources and different installation methods of Webots.
 
 ## Installation
 
