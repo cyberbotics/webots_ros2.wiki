@@ -1,1 +1,1 @@
-Base node class.
+Base node class
