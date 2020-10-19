@@ -12,7 +12,7 @@ This command will run Webots with [UR5](https://cyberbotics.com/doc/guide/ure) a
 
 > Do not get confused by `$(ros2 pkg prefix webots_ros2_universal_robot --share)` as it will simply return path to share directory of `webots_ros2_universal_robot` package. Alternatively, you can specify absolute path to `universal_robot_rviz.wbt` file.
 
-## Custom Launcher File and Driver
+## Custom ROS2 Driver and Package
 In case a Webots device is not covered by the universal launcher or you prefer to create a ROS interface differently you can build your ROS2 driver from scratch.
 First, make sure you have created a new ROS2 package and call it `my_webots_driver` (you can check ROS' tutorial given [here](https://index.ros.org/doc/ros2/Tutorials/Creating-Your-First-ROS2-Package/)).
 After the package is ready, you can create a driver, e.g. `/my_webots_driver/my_webots_driver/driver.py` and populate it with the following content:
