@@ -21,7 +21,7 @@ colcon build --packages-up-to turtlebot3_cartographer
 
 ## Run Cartographer
 
-Once the `turtlebot3` package is ready to launch a Webots simulation:
+Once the `turtlebot3_cartographer` package is ready to launch a Webots simulation:
 ```bash
 ros2 launch webots_ros2_core robot_launch.py \
     executable:=webots_differential_drive_node \
