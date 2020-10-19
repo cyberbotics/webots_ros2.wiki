@@ -20,9 +20,8 @@ The following instructions assume that a [ROS2 workspace](https://index.ros.org/
 source /opt/ros/$ROS_DISTRO/setup.bash
 
 # Retrieve the sources
-cd /path/to/ros2_ws/src
-git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git
-cd ..
+cd /path/to/ros2_ws
+git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Check dependencies
 rosdep update
@@ -42,9 +41,8 @@ call C:\dev\ros2\local_setup.bat
 # Install Webots from: https://www.cyberbotics.com/download
 
 # Retrieve the sources
-cd /path/to/catkin_ws/src
-git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git
-cd ..
+cd /path/to/ros2_ws
+git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Check dependencies
 rosdep update
