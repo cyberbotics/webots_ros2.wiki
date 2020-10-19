@@ -35,3 +35,5 @@ In the second terminal, launch cartographer as:
 ros2 launch turtlebot3_cartographer cartographer.launch.py \
     use_sim_time:=true
 ```
+
+> On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [SLAM](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_slam/) configuration.
