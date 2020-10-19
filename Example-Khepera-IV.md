@@ -2,6 +2,8 @@ _The Khepera IV is a compact robot designed for any indoor lab application (tabl
 
 &emsp; - [Khepera Official Website](https://www.k-team.com/khepera-iv)
 
+![Khepera IV in Webots](./assets/khepera4.png)
+
 Similarly to the TurtleBot3 Burger you can start the Khepera IV robot as well:
 ```bash
 ros2 launch webots_ros2_core robot_launch.py \
