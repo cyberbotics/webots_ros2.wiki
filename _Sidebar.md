@@ -32,6 +32,10 @@
     - [DistanceSensor](API-Devices#distance-sensor-device)
     - [IMU](API-Devices#imu-device)
     - [LightSensor](API-Devices#light-sensor-device)
+- [WebotsNode](API-WebotsNode)
+- [WebotsLauncher](API-WebotsLauncher)
+- [JointStatePublisher](API-JointStatePublisher)
+- [Utils](API-Utils)
 
 #### Internal
 - [Publishing](Internal-Publishing)
