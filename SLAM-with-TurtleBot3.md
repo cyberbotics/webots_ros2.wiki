@@ -16,7 +16,7 @@ rosdep update
 rosdep install --from-paths src --ignore-src --rosdistro ${ROS_DISTRO}
 
 # Building packages
-colcon build --packages-select turtlebot3_cartographer
+colcon build --packages-up-to turtlebot3_cartographer
 ```
 
 ## Run Cartographer
