@@ -1,5 +1,5 @@
 _TurtleBot3 is a small, affordable, programmable, ROS-based mobile robot for use in education, research, hobby, and product prototyping._  
-&emsp; - [TurtleBot Official Website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/)
+&emsp; - [ROBOTIS](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/)
 
 
 ![TurtleBot3 Burger in Webots](./assets/turtlebot3_burger.png)
