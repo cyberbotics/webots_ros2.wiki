@@ -14,7 +14,7 @@
   - [Khepera IV]()
   - [TurtleBot3 Burger]()
 - [Robotic arms]()
-  - [UR5e and Irb4600-40]()
+  - [UR5e and IRB 4600]()
   - [Universal Robots]()
   - [ABB IRB4600]()
 
