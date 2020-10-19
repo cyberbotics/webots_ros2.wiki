@@ -13,7 +13,7 @@
   - TIAGo
   - Khepera IV
   - TurtleBot3 Burger
-  - Thymio II](Example-Thymio-II)
+  - [Thymio II](Example-Thymio-II)
 - Robotic arms
   - UR5e and IRB 4600
   - Universal Robots
