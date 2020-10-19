@@ -8,6 +8,7 @@
 - Using URDF or Xacro
 - Navigate TurtleBot3
 - SLAM with TurtleBot3
+- E-puck for ROS2 Beginners
 
 #### Examples
 - Wheeled robots
