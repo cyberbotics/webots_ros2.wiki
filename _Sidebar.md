@@ -14,7 +14,7 @@
 - Wheeled robots
   - E-puck
   - TIAGo
-  - Khepera IV
+  - [Khepera IV](Example-Khepera-IV)
   - [TurtleBot3 Burger](Example-TurtleBot3-Burger)
   - [Thymio II](Example-Thymio-II)
 - Robotic arms
