@@ -1,12 +1,13 @@
 This package provides a very simple ROS2 node, launch file and simulation for Thymio II robot. It is a good starting point to create your own simulation and ROS2 interface with your own simulated robot.
 
+![Thymio II in Webots](assets/ros_example.png)
+
 ### Launching the Simulation
 The package includes a launch file that will start Webots and the node that interfaces Webots and ROS2. This launch file can be called like this:
 
 ```bash
 ros2 launch webots_ros2_examples example.launch.py
 ```
-![Thymio II in Webots](assets/ros_example.png)
 Webots will start with the Thymio II differential wheel robot and the `example_controller` node will start.
 This node acts as a Webots robot controller and publishes the value of the front distance-sensors of the robot on the `/sensor` topic and provides the `/motor` topic which can be used to change the speed of each wheel of the robot.
 
