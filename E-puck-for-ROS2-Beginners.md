@@ -27,7 +27,7 @@ ros2 launch epuck_ros2 robot_launch.py
 When you have the ROS2 driver running you can proceed with the tutorials.
 
 ### Infra-red, Light Sensors, and LEDs
-![e-puck2 camera and infrared sensors](./assets/sensors_and_leds.png)  
+![e-puck2 camera and infrared sensors](./assets/epuck_sensors_and_leds.png)  
 E-puck2 has 8 infra-red sensors (named as `ps0-7`) all of which are mapped to the same name ROS2 topics of type [sensor_msgs/Range](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/Range.msg).
 Therefore, you can obtain a distance from a sensor as follows:
 ``` 
@@ -110,7 +110,7 @@ You can test them as:
 ``` 
 ros2 topic echo /gs1
 ```
-To put the ground sensor module, select `groundSensorsSlot` in `e-puck2` robot tree, click `+` button and find `E-puckGroundSensors` (check out [this image](./assets/ground_sensors_webots.png)).
+To put the ground sensor module, select `groundSensorsSlot` in `e-puck2` robot tree, click `+` button and find `E-puckGroundSensors` (check out [this image](./assets/epuck_ground_sensors_webots.png)).
 
 ### Transformations
 Dynamic transformations are only used for the odometry and you can show it as:
@@ -161,7 +161,7 @@ To change the map, you have to use the `map` argument:
 ros2 launch webots_ros2_epuck robot_tools_launch.py rviz:=true nav:=true map:=/path/to/your/map.yaml
 ```
 
-![Demo](./assets/nav2.gif)
+![Demo](./assets/epuck_nav2.gif)
 
 > This example will work properly only for [ROS2 Foxy Fitzroy](https://index.ros.org/doc/ros2/Releases/Release-Foxy-Fitzroy/) and later.
 
@@ -174,7 +174,7 @@ You can launch it as a part of the e-puck example launch file by adding the `map
 ros2 launch webots_ros2_epuck robot_tools_launch.py rviz:=true mapper:=true
 ```
 Drive the robot around (with e.g. `teleop_twist_keyboard`) to discover as much of the map as possible.
-![Mapping process](./assets/mapping.gif) 
+![Mapping process](./assets/epuck_mapping.gif) 
 
 Once you are satisfied with the result you can save the map as:
 ```
