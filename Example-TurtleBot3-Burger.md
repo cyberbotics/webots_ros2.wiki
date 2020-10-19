@@ -12,7 +12,7 @@ ros2 launch webots_ros2_core robot_launch.py \
     world:=$(ros2 pkg prefix webots_ros2_examples --share)/worlds/turtlebot3_burger_example.wbt
 ```
 
-## Related Tutorials
+### Related Tutorials
 You may find the following tutorials useful:
 - [SLAM with TurtleBot3](SLAM-with-TurtleBot3)
 - [Navigation with TurtleBot3](Navigation-with-TurtleBot3)
