@@ -9,7 +9,7 @@ source /opt/ros/${ROS_DISTRO}/local_setup.bash
 
 # Retrieve the sources
 cd /path/to/ros2_ws
-git clone -b ${ROS_DISTRO}-devel https://github.com/cyberbotics/webots_ros2.git
+git clone -b ${ROS_DISTRO}-devel https://github.com/ROBOTIS-GIT/turtlebot3.git
 
 # Check dependencies
 rosdep update
