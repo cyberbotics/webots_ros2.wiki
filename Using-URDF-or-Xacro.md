@@ -4,7 +4,7 @@ You can benefit from the tool to import by importing premade robot models to Web
 
 ## URDF Import
 
-In this example, we will convert the UR5e robot model available to `/webots_ros2/webots_ros2_ur_e_description/urdf/ur5e_robot.urdf` to PROTO file that is compatible to Webots:
+In this example, we will convert the UR5e robot model available to `/webots_ros2_ur_e_description/urdf/ur5e_robot.urdf` to PROTO file that is compatible to Webots:
 
 ```bash
 ros2 run webots_ros2_importer urdf2proto \
