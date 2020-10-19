@@ -17,7 +17,7 @@ The following instructions assume that a [ROS2 workspace](https://index.ros.org/
 
 ### Linux
 ```bash
-source /opt/ros/$ROS_DISTRO/setup.bash
+source /opt/ros/$ROS_DISTRO/local_setup.bash
 
 # Retrieve the sources
 cd /path/to/ros2_ws
@@ -31,7 +31,7 @@ rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 colcon build
 
 # Source this workspace (careful when also sourcing others)
-source install/setup.bash
+source install/local_setup.bash
 ```
 
 #### Windows
@@ -52,7 +52,7 @@ rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 colcon build
 
 # Source this workspace (careful when also sourcing others)
-call install\setup.bat
+call install\local_setup.bat
 ```
 
 The packages can now be used as regular ROS packages.
