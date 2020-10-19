@@ -2,7 +2,7 @@ ROS drivers are considered to be ROS nodes that have a tight interaction with a 
 Therefore, in the further text, we will explain how to create a ROS2 node that tightly interacts with the simulated robot in Webots.
 
 ## Universal Launcher
-In `webots_ros2_core` package, we provide `robot_launch.py` launcher that should automatically create ROS2 services and topics based on Webots' robot description (popularly called [ROSification](https://roscon.ros.org/2013/wp-content/uploads/2013/06/ROSCon2013_rosify_robot.pdf)).
+We provide a universal launcher that automatically creates ROS2 services and topics based on Webots' robot description.
 It is enough to provide path to Webots world file with the robot inside, for example:
 ```
 ros2 launch webots_ros2_core robot_launch.py \
@@ -11,19 +11,6 @@ ros2 launch webots_ros2_core robot_launch.py \
 This command will run Webots with [UR5](https://cyberbotics.com/doc/guide/ure) and publish joint state positions, transformations, and robot description.
 
 > Do not get confused by `$(ros2 pkg prefix webots_ros2_universal_robot --share)` as it will simply return path to share directory of `webots_ros2_universal_robot` package. Alternatively, you can specify absolute path to `universal_robot_rviz.wbt` file.
-
-Similarly, you can try with more complex example like TIAGo++:
-```
-ros2 launch webots_ros2_core robot_launch.py \
-    world:=$(ros2 pkg prefix webots_ros2_tiago --share)/worlds/tiago++_example.wbt
-```
-
-To run more exhaustive list of `robot_launch.py` arguments you can use `--show-args` argument:
-```
-ros2 launch webots_ros2_core robot_launch.py --show-arguments
-```
-
-
 
 ## Custom Launcher File and Driver
 In case a Webots device is not covered by the universal launcher or you prefer to create a ROS interface differently you can build your ROS2 driver from scratch.
