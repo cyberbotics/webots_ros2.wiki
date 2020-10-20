@@ -4,8 +4,7 @@ Joint state publisher.
 ### class webots_ros2_core.joint_state_publisher.JointStatePublisher(robot, jointPrefix, node)
 Bases: `object`
 
-Discovers all joints with positional sensors and publishes corresponding ROS2 messages of type
-[sensor_msgs/JointState]([https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/JointState.msg](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/JointState.msg)).
+Discovers all joints with positional sensors and publishes corresponding ROS2 messages of type     [sensor_msgs/JointState]([https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/JointState.msg](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/JointState.msg)).
 
 
 * **Parameters**
