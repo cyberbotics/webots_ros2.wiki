@@ -92,3 +92,17 @@ Extends WebotsNode to allow easy integration with differential drive robots.
 
 ### class webots_ros2_core.webots_robotic_arm_node.WebotsRoboticArmNode(name, args, prefix='')
 Bases: `webots_ros2_core.webots_node.WebotsNode`
+
+Extends WebotsNode to allow easy integration with robotic arms.
+
+
+* **Parameters**
+
+    
+    * **name** (*WebotsNode*) – Webots Robot node.
+
+
+    * **args** (*dict*) – Arguments passed to ROS2 base node.
+
+
+    * **prefix** (*str*) – Prefix passed to JointStatePublisher.
