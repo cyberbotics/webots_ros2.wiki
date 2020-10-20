@@ -19,7 +19,7 @@
   - [TurtleBot3 Burger](Example-TurtleBot3-Burger)
   - [Thymio II](Example-Thymio-II)
 - Robotic arms
-  - UR5e and IRB 4600
+  - [UR5e and IRB 4600](Example-UR5e-and-IRB-4600)
   - Universal Robots
   - ABB IRB4600
 
