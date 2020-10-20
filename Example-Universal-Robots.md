@@ -1,17 +1,5 @@
-# webots_ros2_universal_robot
-
 This package provides an interface between ROS2 and the [UR3e, UR5e, and UR10e simulation models](https://cyberbotics.com/doc/guide/ure) of the [Universal Robots](https://www.universal-robots.com) running in Webots.
 It includes several simulations of these robots.
-
-## universal_robot Node
-
-This node acts as a Webots robot controller.
-It publishes the `/joint_states` topic that represents the state of all the joints of the robot.
-And it provides the `/follow_joint_trajectory` action server that allows you to send joint trajectory action to the robot.
-
-## Samples Simulations
-
-The following simulations are provided within this package:
 
 ### universal_robot
 
