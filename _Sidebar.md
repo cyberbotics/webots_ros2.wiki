@@ -2,7 +2,7 @@
 #### [Getting Started](Getting-Started)
 #### [Build and Install](Build-and-Install)
 #### Tutorials
-- [E-puck for ROS2 Beginners](E-puck-for-ROS2-Beginners)
+- [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
 - [Create Webots Robot](Tutorial-Create-Webots-Robot)
 - [Write ROS2 Driver](Tutorial-Write-ROS2-Driver)
   - [Universal Launcher](Tutorial-Write-ROS2-Driver#universal-launcher)
@@ -13,7 +13,7 @@
 
 #### Examples
 - Wheeled robots
-  - E-puck
+  - [E-puck](Example-E-puck)
   - [TIAGo](Example-TIAGo)
   - [Khepera IV](Example-Khepera-IV)
   - [TurtleBot3 Burger](Example-TurtleBot3-Burger)
