@@ -21,7 +21,7 @@
 - Robotic arms
   - [UR5e and IRB 4600](Example-UR5e-and-IRB-4600)
   - [Universal Robots](Example-Universal-Robots)
-  - ABB IRB4600
+  - [ABB IRB4600](Example-ABB-IRB4600)
 
 #### References
 - [Devices](API-Devices)
