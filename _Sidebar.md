@@ -20,7 +20,7 @@
   - [Thymio II](Example-Thymio-II)
 - Robotic arms
   - [UR5e and IRB 4600](Example-UR5e-and-IRB-4600)
-  - Universal Robots
+  - [Universal Robots](Example-Universal-Robots)
   - ABB IRB4600
 
 #### References
