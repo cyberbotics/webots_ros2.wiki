@@ -1,4 +1,4 @@
-List of referenes currently available:
+List of references currently available:
 - [Devices](API-Devices)
   - [Robot](API-Devices#robot-device)
   - [LED](API-Devices#led-device)
