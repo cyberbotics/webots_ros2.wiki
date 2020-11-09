@@ -17,6 +17,8 @@ ros2 launch webots_ros2_demos armed_robots.launch.py
 
 > Make sure your ROS2 environment is sourced (`source /opt/ros/$ROS_DISTRO/local_setup.bash`).
 
+> If you don't have the correct version of Webots installed the package will offer an automatic installation. In that case, you will need to re-run the command once the Webots is installed and configured.
+
 This command will launch Webots simulation with two robotics arms, KUKA and UR5e, moving cans.
 
 ![](./assets/armed_robots.gif)
