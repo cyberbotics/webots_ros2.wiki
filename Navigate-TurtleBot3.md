@@ -17,6 +17,7 @@ rosdep install --from-paths src --ignore-src --rosdistro ${ROS_DISTRO}
 
 # Building packages
 colcon build --packages-up-to turtlebot3_navigation2
+source install/local_setup.bash
 ```
 
 ## Run Navigation2
