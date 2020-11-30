@@ -11,14 +11,16 @@ The launch file starts Webots and ROS2 driver:
 ros2 launch webots_ros2_epuck robot_launch.py
 ```
 
-For the convenience, you can also launch `robot_with_tools_launch.py` which includes `robot_launch.py` and `robot_tools_launch.py`, e.g.:
+For convenience, you can also launch `robot_with_tools_launch.py` which includes `robot_launch.py` and `robot_tools_launch.py`, e.g.:
 ```
 ros2 launch webots_ros2_epuck robot_with_tools_launch.py rviz:=true
 ```
 This launch file has the same parameters as `robot_tools_launch.py`.
 
+> In RViz2, you may want to change `Global Options > Fixed Frame` to `odom` if you don't have a publisher publishing transforms between `odom` and `map` frames.
+
 ### Physical Robot
-This launch file starts e-puck driver for physical robot:
+This launch file starts the e-puck driver for the physical robot:
 ```
 ros2 launch epuck_ros2 robot_launch.py
 ```
