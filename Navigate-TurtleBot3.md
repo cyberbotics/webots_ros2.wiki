@@ -22,12 +22,21 @@ colcon build --packages-up-to turtlebot3_navigation2
 ## Run Navigation2
 
 Once the `turtlebot3_navigation2` package is ready you can launch a Webots simulation:
+
+```bash
+ros2 launch webots_ros2_turtlebot robot_launch.py
+```
+
+<details>
+<summary>before webots_ros2 1.0.3</summary>
+
 ```bash
 ros2 launch webots_ros2_core robot_launch.py \
     executable:=webots_differential_drive_node \
     node_parameters:=$(ros2 pkg prefix webots_ros2_examples --share)/resource/turtlebot3_burger.yaml \
     world:=$(ros2 pkg prefix webots_ros2_examples --share)/worlds/turtlebot3_burger_example.wbt
 ```
+</details>
 
 In the second terminal, launch Navigation2 as:
 
@@ -35,8 +44,19 @@ In the second terminal, launch Navigation2 as:
 export TURTLEBOT3_MODEL='burger'
 ros2 launch turtlebot3_navigation2 navigation2.launch.py \
     use_sim_time:=true \
+    map:=$(ros2 pkg prefix webots_ros2_turtlebot --share)/resource/turtlebot3_burger_example_map.yaml
+```
+
+<details>
+<summary>before webots_ros2 1.0.3</summary>
+
+```bash
+export TURTLEBOT3_MODEL='burger'
+ros2 launch turtlebot3_navigation2 navigation2.launch.py \
+    use_sim_time:=true \
     map:=$(ros2 pkg prefix webots_ros2_examples --share)/resource/turtlebot3_burger_example_map.yaml
 ```
+</details>
 
 The command will initialize the Navigation2 package and open RVIz2.
 Make sure you set the initial pose by clicking `2D Pose Estimate` button in RViz2 or by executing the following command:
