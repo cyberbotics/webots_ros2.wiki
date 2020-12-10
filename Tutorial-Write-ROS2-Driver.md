@@ -70,6 +70,8 @@ Then, make sure the driver and the launch file are added to `setup.py`, run `col
 ```
 ros2 launch my_webots_driver robot_launch.py
 ```
+
+### Distance Sensor Example using Webots API
 To extend the ROS interface you should go back to `/my_webots_driver/launch/robot_launch.py` and implement more features.
 For example, in order to add a basic support for [DistanceSensor](https://cyberbotics.com/doc/reference/distancesensor) `MyWebotsDriver` class can be extended as follows:
 ```Python
