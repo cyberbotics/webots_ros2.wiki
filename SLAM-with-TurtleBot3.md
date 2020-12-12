@@ -1,9 +1,18 @@
+![TurtleBot3 Burger SLAM](assets/turtlebot3_slam.png)
+
 In this tutorial, we want to show you how to use SLAM with Webots simulated TurtleBot3 Burger.
 You will see that Webots uses a standard ROS2 interface that can be used with the TurtleBot3 SLAM package without modifications.
 
 ## Install `turtlebot3_cartographer` Package for ROS2
 
-Unfortunately, the `turtlebot3_cartographer` package is not yet available as a Debian package so you have to build it manually:
+```bash
+sudo apt install ros-foxy-turtlebot3-cartographer
+```
+
+<details>
+<summary>or compile the package from source</summary>
+
+To compile the `turtlebot3_navigation2` package do the following:
 ```bash
 source /opt/ros/${ROS_DISTRO}/local_setup.bash
 
@@ -16,9 +25,10 @@ rosdep update
 rosdep install --from-paths src --ignore-src --rosdistro ${ROS_DISTRO}
 
 # Building packages
-colcon build --packages-up-to turtlebot3_cartographer
+colcon build --packages-up-to turtlebot3_navigation2
 source install/local_setup.bash
 ```
+</details>
 
 ## Run Cartographer
 
@@ -45,4 +55,9 @@ ros2 launch turtlebot3_cartographer cartographer.launch.py \
     use_sim_time:=true
 ```
 
+> You may need to the command 2 or 3 times to get it working.
+The cartographer packages seems to be buggy.
+
 > On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [SLAM](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_slam/) configuration.
+
+![TurtleBot3 Burger SLAM](assets/turtlebot3_slam.gif)
