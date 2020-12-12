@@ -13,7 +13,7 @@ sudo sed -i 's/nav2\_bringup\_launch.\py/bringup\_launch.\py/g' /opt/ros/foxy/sh
 <details>
 <summary>or compile the package from source</summary>
 
-Unfortunately, the `turtlebot3_navigation2` package is not yet available as a Debian package so you have to build it manually:
+To compile the `turtlebot3_navigation2` package do the following:
 ```bash
 source /opt/ros/${ROS_DISTRO}/local_setup.bash
 
