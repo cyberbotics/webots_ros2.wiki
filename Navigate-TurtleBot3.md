@@ -1,3 +1,5 @@
+![TurtleBot3 Burger Navigation](assets/turtlebot3_navigation.png)
+
 In this tutorial, we want to show you how to navigate TurtleBot3 Burger in Webots simulation.
 You will see that Webots uses a standard ROS2 interface that can be used with the TurtleBot3 Navigation2 package without modifications.
 
@@ -31,7 +33,7 @@ source install/local_setup.bash
 ```
 </details>
 
-## Run Navigation2
+## Run Webots and Navigation2
 
 Once the `turtlebot3_navigation2` package is ready you can launch a Webots simulation:
 
@@ -85,3 +87,5 @@ ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped '
 ```
 
 > On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [navigation](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_navigation2/).
+
+![TurtleBot3 Burger Navigation](assets/turtlebot3_navigation.gif)
