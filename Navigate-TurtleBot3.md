@@ -3,6 +3,16 @@ You will see that Webots uses a standard ROS2 interface that can be used with th
 
 ## Install `turtlebot3_navigation2` Package for ROS2
 
+```bash
+sudo apt install ros-foxy-turtlebot3
+
+# Patch the `turtlebot3_navigation2` package
+sudo sed -i 's/nav2\_bringup\_launch.\py/bringup\_launch.\py/g' /opt/ros/foxy/share/turtlebot3_navigation2/launch/navigation2.launch.py
+```
+
+<details>
+<summary>or compile the package from source</summary>
+
 Unfortunately, the `turtlebot3_navigation2` package is not yet available as a Debian package so you have to build it manually:
 ```bash
 source /opt/ros/${ROS_DISTRO}/local_setup.bash
@@ -19,6 +29,7 @@ rosdep install --from-paths src --ignore-src --rosdistro ${ROS_DISTRO}
 colcon build --packages-up-to turtlebot3_navigation2
 source install/local_setup.bash
 ```
+</details>
 
 ## Run Navigation2
 
