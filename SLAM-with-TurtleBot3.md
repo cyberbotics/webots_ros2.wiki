@@ -55,8 +55,8 @@ ros2 launch turtlebot3_cartographer cartographer.launch.py \
     use_sim_time:=true
 ```
 
-> You may need to the command 2 or 3 times to get it working.
-The cartographer packages seems to be buggy.
+> You may need to run the command 2 or 3 times to get it working.
+The cartographer package seems to be buggy.
 
 > On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [SLAM](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_slam/) configuration.
 
