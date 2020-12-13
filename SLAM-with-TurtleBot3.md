@@ -58,6 +58,6 @@ ros2 launch turtlebot3_cartographer cartographer.launch.py \
 > You may need to run the command 2 or 3 times to get it working.
 The cartographer package seems to be buggy.
 
-> On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [SLAM](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_slam/) configuration.
-
 ![TurtleBot3 Burger SLAM](assets/turtlebot3_slam.gif)
+
+> On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [SLAM](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_slam/) configuration.
