@@ -132,7 +132,7 @@ Creates suitable ROS2 interface based on Webots [Lidar]([https://cyberbotics.com
 
 It allows the following functinalities:
 - Publishes range measurements of type sensor_msgs/LaserScan if 2D Lidar is present
-- Publishes range measurements of type sensor_msgs/PointCloud if 3D Lidar is present
+- Publishes range measurements of type sensor_msgs/PointCloud2 if 3D Lidar is present
 
 
 * **Parameters**

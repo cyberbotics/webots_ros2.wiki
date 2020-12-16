@@ -21,7 +21,7 @@ Return the Webots version compatible with this version of the package.
 Return the Webots short version compatible with this version of the package.
 
 
-### webots_ros2_core.utils.get_webots_home(version='R2020b revision 1')
+### webots_ros2_core.utils.get_webots_home(version='R2021a')
 Path to the Webots installation directory.
 
 
