@@ -57,23 +57,6 @@ ros2 launch webots_ros2_demos armed_robots.launch.py
 # No movement (publishes range and subscribes to `/cmd_vel`)
 ros2 launch webots_ros2_examples example.launch.py
 
-
-# TurtleBot3 Burger simulation and two controllers
-ros2 launch webots_ros2_core robot_launch.py \
-    executable:=webots_differential_drive_node \
-    node_parameters:=$(ros2 pkg prefix webots_ros2_examples --share)/resource/turtlebot3_burger.yaml \
-    world:=$(ros2 pkg prefix webots_ros2_examples --share)/worlds/turtlebot3_burger_example.wbt
-
-export TURTLEBOT3_MODEL='burger'
-
-ros2 launch turtlebot3_cartographer cartographer.launch.py \
-    use_sim_time:=true
-
-ros2 launch turtlebot3_navigation2 navigation2.launch.py \
-    use_sim_time:=true \
-    map:=$(ros2 pkg prefix webots_ros2_examples --share)/resource/turtlebot3_burger_example_map.yaml
-
-
 # Khepera IV simulation
 ros2 launch webots_ros2_core robot_launch.py \
     executable:=khepera_driver \
@@ -98,4 +81,18 @@ ros2 launch webots_ros2_core robot_launch.py \
 ```bash
 # No movement (implements `TrajectoryFollower`)
 ros2 launch webots_ros2_abb abb_irb4600.launch.py
+```
+
+**webots_ros2_turtlebot**
+```bash
+ros2 launch webots_ros2_turtlebot robot_launch.py
+export TURTLEBOT3_MODEL='burger'
+ros2 launch turtlebot3_navigation2 navigation2.launch.py \
+    use_sim_time:=true \
+    map:=$(ros2 pkg prefix webots_ros2_turtlebot --share)/resource/turtlebot3_burger_example_map.yaml
+
+
+ros2 launch webots_ros2_turtlebot robot_launch.py
+ros2 launch turtlebot3_cartographer cartographer.launch.py \
+    use_sim_time:=true
 ```
