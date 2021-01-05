@@ -38,15 +38,9 @@ source install/local_setup.bash
 ```bash
 call C:\dev\ros2\local_setup.bat
 
-# Install Webots from: https://www.cyberbotics.com/download
-
 # Retrieve the sources
 cd /path/to/ros2_ws
 git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
-
-# Check dependencies
-rosdep update
-rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 
 # Building packages
 colcon build
