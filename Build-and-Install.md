@@ -49,6 +49,21 @@ colcon build
 call install\local_setup.bat
 ```
 
+### macOS
+```bash
+source ~/ros2/local_setup.zsh
+
+# Retrieve the sources
+cd /path/to/ros2_ws
+git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
+
+# Building packages
+colcon build
+
+# Source this workspace (careful when also sourcing others)
+source install/local_setup.zsh
+```
+
 The packages can now be used as regular ROS packages.
 
 Refer to the [colcon tutorial](https://index.ros.org//doc/ros2/Tutorials/Colcon-Tutorial) for more information on building ROS2 workspace with colcon.
