@@ -1,5 +1,7 @@
 ![TurtleBot3 Burger SLAM](assets/turtlebot3_slam.png)
 
+> Before proceeding, make sure you have the `webots_ros2` package installed — [Getting Started](Getting-Started).
+
 In this tutorial, we want to show you how to use SLAM with Webots simulated TurtleBot3 Burger.
 You will see that Webots uses a standard ROS2 interface that can be used with the TurtleBot3 SLAM package without modifications.
 
