@@ -1,5 +1,7 @@
 ![TurtleBot3 Burger Navigation](assets/turtlebot3_navigation.png)
 
+> Before proceeding, make sure you have the `webots_ros2` package installed — [Getting Started](Getting-Started).
+
 In this tutorial, we want to show you how to navigate TurtleBot3 Burger in Webots simulation.
 You will see that Webots uses a standard ROS2 interface that can be used with the TurtleBot3 Navigation2 package without modifications.
 
