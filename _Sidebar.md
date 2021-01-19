@@ -10,6 +10,7 @@
 - [Using URDF or Xacro](Using-URDF-or-Xacro)
 - [Navigate TurtleBot3](Navigate-TurtleBot3)
 - [SLAM with TurtleBot3](SLAM-with-TurtleBot3)
+- [Video tutorials by Soft illusion](https://www.youtube.com/watch?v=jU_FD1_zAqo&list=PLt69C9MnPchkP0ZXZOqmIGRTOch8o9GiQ&index=1)
 
 #### [Examples](Examples)
 - Wheeled robots
