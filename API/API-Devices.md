@@ -191,6 +191,8 @@ Kwargs:
 
     params (dict): Inherited from SensorDevice
 
+### RangeFinder Device
+
 ### Distance Sensor Device
 
 Webots DistanceSensor device wrapper for ROS2.
