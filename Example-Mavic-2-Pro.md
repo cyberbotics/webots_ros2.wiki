@@ -1,18 +1,12 @@
-A drone simulation example based on [DJI Mavic 2 Pro](https://cyberbotics.com/doc/guide/mavic-2-pro).
+A car simulation example based on [Tesla Model 3](https://www.tesla.com/model3).
 
-> Available from webots_ros2 1.1.0
+> Available from webots_ros2 1.0.6
 
-![](assets/mavic.png)
+![](assets/tesla.png)
 
 Run the example:
 ```bash
-ros2 launch webots_ros2_mavic robot_launch.py
+ros2 launch webots_ros2_tesla robot_launch.py
 ```
 
-You can control it with [teleop_twist_keyboard](https://index.ros.org/p/teleop_twist_keyboard/github-ros2-teleop_twist_keyboard/). Use the following keys:
-- Forward: <kbd>i</kbd>
-- Backward: <kbd>,</kbd>
-- Left: <kbd>SHIFT</kbd> + <kbd>J</kbd>
-- Right: <kbd>SHIFT</kbd> + <kbd>L<</kbd>
-- Up: <kbd>t</kbd>
-- Right: <kbd>b</kbd>
+In the example, there is a `lane_follower` node that consumes images from the camera, detects the lane, and publishes steering commands (type `ackermann_msgs/AckermannDrive`) to the car.
