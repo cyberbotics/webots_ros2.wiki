@@ -13,6 +13,6 @@ You can control it with [teleop_twist_keyboard](https://index.ros.org/p/teleop_t
 - Forward: <kbd>i</kbd>
 - Backward: <kbd>,</kbd>
 - Left: <kbd>SHIFT</kbd> + <kbd>J</kbd>
-- Right: <kbd>SHIFT</kbd> + <kbd>L<</kbd>
+- Right: <kbd>SHIFT</kbd> + <kbd>L</kbd>
 - Up: <kbd>t</kbd>
 - Right: <kbd>b</kbd>
