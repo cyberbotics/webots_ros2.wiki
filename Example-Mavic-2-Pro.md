@@ -1,5 +1,7 @@
 A drone simulation example based on [DJI Mavic 2 Pro](https://cyberbotics.com/doc/guide/mavic-2-pro).
 
+> Available from webots_ros2 1.1.0
+
 ![](assets/mavic.png)
 
 Run the example:
