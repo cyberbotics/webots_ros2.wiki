@@ -36,7 +36,7 @@ source install/local_setup.bash
 
 #### Windows
 ```bash
-call C:\dev\ros2\local_setup.bat
+C:\opt\ros\foxy\x64\setup.bat
 
 # Retrieve the sources
 cd /path/to/ros2_ws
