@@ -90,3 +90,8 @@ ros2 launch webots_ros2_turtlebot robot_launch.py
 ros2 launch turtlebot3_cartographer cartographer.launch.py \
     use_sim_time:=true
 ```
+
+**webots_ros2_tesla**
+```bash
+ros2 launch webots_ros2_tesla robot_launch.py
+```
