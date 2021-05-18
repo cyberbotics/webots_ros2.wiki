@@ -15,4 +15,4 @@ ros2 launch webots_ros2_core robot_launch.py \
 ### Related Tutorials
 You may find the following tutorials useful:
 - [SLAM with TurtleBot3](SLAM-with-TurtleBot3)
-- [Navigation with TurtleBot3](Navigation-with-TurtleBot3)
+- [Navigation with TurtleBot3](Navigate-TurtleBot3)
