@@ -43,7 +43,7 @@ def generate_launch_description():
     ros2_control_params = os.path.join(package_dir, 'resource', 'ros2_control_configuration.yml')
 
     # The WebotsLauncher is a Webots custom action that allows you to start a Webots simulation instance.
-    # It will search for Webots installation in the path specified by the `WEBOTS_HOME` environment variable and default installation paths.
+    # It searches for the Webots installation in the path specified by the `WEBOTS_HOME` environment variable and default installation paths.
     # The accepted arguments are:
     # - `world` (str): Path to the world to launch.
     # - `gui` (bool): Whether to display GUI or not.
