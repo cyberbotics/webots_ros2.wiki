@@ -21,13 +21,82 @@ We recommend the following project structure when creating a custom ROS 2 packag
 ```
 > Your ROS 2 package may have more files (or even less), but these files are the most relevant for the typical Webots ROS 2 simulations.
 
-- The `launch/robot_launch.py` file contains ROS 2 launch instructions.
+- The `launch/robot_launch.py` file contains ROS 2 launch instructions (see the [Launch File](#launch-file) section).
 - The `resource/webots_robot_description.urdf` file contains ROS 2 interface configuration (see the [URDF `<webots>` Tag](#urdf-webots-tag) section).
 - The `resource/ros2_control_configuration.yml` file contains [`ros2_control` configuration](https://ros-controls.github.io/control.ros.org/getting_started.html#hardware-description-in-urdf).
 - The `worlds/webots_world_file.wbt` file contains the Webots world description. The file is typically created in [the Webots world editor](https://cyberbotics.com/doc/guide/the-scene-tree).
 
 ## Launch File
+In the following launch file, we provide an explanation of the most often used elements in Webots ROS 2 simulations:
+```py
+import os
+import pathlib
+import launch
+from launch_ros.actions import Node
+from ament_index_python.packages import get_package_share_directory
+from webots_ros2_core.webots_launcher import WebotsLauncher
 
+
+def generate_launch_description():
+    package_dir = get_package_share_directory('webots_ros2_turtlebot')
+    robot_description = pathlib.Path(os.path.join(package_dir, 'resource', 'webots_robot_description.urdf')).read_text()
+    ros2_control_params = os.path.join(package_dir, 'resource', 'ros2_control_configuration.yml')
+
+    # The WebotsLauncher is a Webots custom action that allows you to start a Webots simulation instance.
+    # It will search for Webots installation in the path specified by the `WEBOTS_HOME` environment variable and default installation paths.
+    # The accepted arguments are:
+    # - `world` (str): Path to the world to launch.
+    # - `gui` (bool): Whether to display GUI or not.
+    # - `mode` (str): Can be `pause`, `realtime`, or `fast`.
+    webots = WebotsLauncher(
+        world=os.path.join(package_dir, 'worlds', 'webots_world_file.wbt')
+    )
+
+    # The node which interacts with a robot in the Webots simulation is located in the `webots_ros2_driver` package under name `driver`.
+    # It is necessary to run such a node for each robot in the simulation.
+    # Typically, we provide it the `robot_description` parameters from a URDF file and `ros2_control_params` from the `ros2_control` configuration file.
+    webots_robot_driver = Node(
+        package='webots_ros2_driver',
+        executable='driver',
+        parameters=[
+            {'robot_description': robot_description},
+            ros2_control_params
+        ],
+    )
+
+    # Often we want to publish robot transforms, so we use the `robot_state_publisher` node for that.
+    # If robot model is not specified in the URDF file then Webots can help us with the URDF exportation feature.
+    # Since the exportation feature is available only once the simulation has started and the `robot_state_publisher` node requires a `robot_description` parameter before we have to specify a dummy robot.
+    robot_state_publisher = Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        output='screen',
+        parameters=[{
+            'robot_description': '<robot name=""><link name=""/></robot>'
+        }],
+    )
+
+    # Standard ROS 2 launch description
+    return launch.LaunchDescription([
+
+        # Start the Webots node
+        webots,
+
+        # Start the Webots robot driver
+        webots_robot_driver,
+
+        # Start the robot_state_publisher
+        robot_state_publisher,
+
+        # This action will kill all nodes once the Webots simulation has exited
+        launch.actions.RegisterEventHandler(
+            event_handler=launch.event_handlers.OnProcessExit(
+                target_action=webots,
+                on_exit=[launch.actions.EmitEvent(event=launch.events.Shutdown())],
+            )
+        )
+    ])
+```
 
 ## URDF `<webots>` Tag
 An example of a Webots ROS 2 interface configuration file is provided below:
