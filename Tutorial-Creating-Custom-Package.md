@@ -26,6 +26,8 @@ We recommend the following project structure when creating a custom ROS 2 packag
 - The `resource/ros2_control_configuration.yml` file contains [`ros2_control` configuration](https://ros-controls.github.io/control.ros.org/getting_started.html#hardware-description-in-urdf).
 - The `worlds/webots_world_file.wbt` file contains the Webots world description. The file is typically created in [the Webots world editor](https://cyberbotics.com/doc/guide/the-scene-tree).
 
+## Launch File
+
 
 ## URDF `<webots>` Tag
 An example of a Webots ROS 2 interface configuration file is provided below:
