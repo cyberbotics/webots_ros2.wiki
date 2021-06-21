@@ -27,10 +27,10 @@ The tree below depicts the minimal file structure for a custom plugin.
 └── package.xml
 ```
 
-- The `include/webots_ros2_plugin_example/WebotsRos2PluginExample.hpp` file, see the [Plugin C++ Header File]() section.
-- The `src/WebotsRos2PluginExample` file, see the [Plugin C++ Implementation File]() section.
-- The `webots_ros2_plugin_example.xml` `pluginlib` description file (see the [`pluginlib` Description File]() section).
-- The `CMakeLists.txt` file (see the [Plugin CMake File]() section).
+- The `include/webots_ros2_plugin_example/WebotsRos2PluginExample.hpp` file, see the [Plugin C++ Header File](#plugin-c-header-file) section.
+- The `src/WebotsRos2PluginExample` file, see the [Plugin C++ Implementation File](#plugin-c-implementation-file) section.
+- The `webots_ros2_plugin_example.xml` `pluginlib` description file (see the [`pluginlib` Description File](#pluginlib-description-file) section).
+- The `CMakeLists.txt` file (see the [Plugin CMake File](#plugin-cmake-file) section).
 
 ## Plugin Files
 
