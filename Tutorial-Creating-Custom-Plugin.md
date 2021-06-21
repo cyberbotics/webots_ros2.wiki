@@ -7,7 +7,7 @@ In this tutorial, we will explain how to create a custom plugin that utilizes th
 
 ## `webots_ros2_driver` Architecture
 
-Please take a look at the picture below to get a better idea about the plugin system architecture.
+Please take a look at the picture below to get a better idea of the plugin system architecture.
 
 ![webots_ros2_driver architecture](https://docs.google.com/drawings/d/e/2PACX-1vR-HlrmZuu3gKzd2FCSD9SgflYa_2IEaCY8zwkr8_w3VNzBy-UoyidiCCiHSGuS4dIjSMFZewPi9R0z/pub?w=1471)
 
@@ -27,7 +27,9 @@ The tree below depicts the minimal file structure for a custom plugin.
 └── webots_ros2_plugin_example.xml
 ```
 
-## Plugin Source
+## Plugin Files
+
+### Plugin C++ Header
 ```c++
 #ifndef WEBOTS_ROS2_PLUGIN_EXAMPLE_HPP
 #define WEBOTS_ROS2_PLUGIN_EXAMPLE_HPP
@@ -41,12 +43,15 @@ namespace webots_ros2_plugin_example
   class WebotsRos2PluginExample : public webots_ros2_driver::PluginInterface
   {
   public:
+    // Your plugin has to override step() and init() methods
     void step() override;
     void init(webots_ros2_driver::WebotsNode *node, std::unordered_map<std::string, std::string> &parameters) override;
   };
 }
 #endif
 ```
+
+### Plugin C++ Implementation
 
 ```c++
 #include "webots_ros2_plugin_example/WebotsRos2PluginExample.hpp"
@@ -63,9 +68,13 @@ namespace webots_ros2_plugin_example
   }
 }
 
+// The class has to be exported with `PLUGINLIB_EXPORT_CLASS` macro.
+// The first argument is the name of your class, while the second is always `webots_ros2_driver::PluginInterface`
 #include "pluginlib/class_list_macros.hpp"
 PLUGINLIB_EXPORT_CLASS(webots_ros2_plugin_example::WebotsRos2PluginExample, webots_ros2_driver::PluginInterface)
 ```
+
+### Plugin Description File
 
 ```xml
 <library path="webots_ros2_plugin_example">
@@ -79,6 +88,8 @@ PLUGINLIB_EXPORT_CLASS(webots_ros2_plugin_example::WebotsRos2PluginExample, webo
 </library>
 ```
 
+### Plugin CMake File
+
 ```cmake
 cmake_minimum_required(VERSION 3.5)
 project(webots_ros2_plugin_example)
@@ -87,7 +98,7 @@ if(NOT CMAKE_CXX_STANDARD)
   set(CMAKE_CXX_STANDARD 14)
 endif()
 
-# Besides the packages specific dependencies we also need the `pluginlib` and `webots_ros2_driver`
+# Besides the package specific dependencies we also need the `pluginlib` and `webots_ros2_driver`
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(pluginlib REQUIRED)
