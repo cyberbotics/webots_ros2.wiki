@@ -34,6 +34,8 @@ The tree below depicts the minimal file structure for a custom plugin.
 
 ## Plugin Files
 
+This section shows the critical files used for creating a Webots plugin package (and `pluginlib` packages in general).
+
 ### Plugin C++ Header File
 ```c++
 #ifndef WEBOTS_ROS2_PLUGIN_EXAMPLE_HPP
@@ -65,7 +67,9 @@ namespace webots_ros2_plugin_example
 {
   void WebotsRos2PluginExample::init(webots_ros2_driver::WebotsNode *node, std::unordered_map<std::string, std::string> &parameters)
   {
-    // This method is executed once the plugin is loaded by the `webots_ros2_driver` package
+    // This method is executed once the plugin is loaded by the `webots_ros2_driver` package.
+    // The `webots_ros2_driver::WebotsNode` inherits the `rclcpp::Node`, so you have all methods available from there.
+    // In addition, from the `webots_ros2_driver::WebotsNode` instance you can also get a `webots::Robot` reference (`node.robot()`).
   }
   void WebotsRos2PluginExample::step()
   {
@@ -81,11 +85,13 @@ PLUGINLIB_EXPORT_CLASS(webots_ros2_plugin_example::WebotsRos2PluginExample, webo
 
 ### `pluginlib` Description File
 
+This file is necessary for the `pluginlib` to be able to find your Webots ROS 2 plugin.
+
 ```xml
 <library path="webots_ros2_plugin_example">
-  <class
-    type="webots_ros2_plugin_example::WebotsRos2PluginExample"
-    base_class_type="webots_ros2_driver::PluginInterface">
+  <!-- The `type` attribute is a reference to the plugin class. -->
+  <!-- The `base_class_type` attribute is always `webots_ros2_driver::PluginInterface`. -->
+  <class type="webots_ros2_plugin_example::WebotsRos2PluginExample" base_class_type="webots_ros2_driver::PluginInterface">
     <description>
       This is a Webots ROS 2 plugin example
     </description>
@@ -94,6 +100,8 @@ PLUGINLIB_EXPORT_CLASS(webots_ros2_plugin_example::WebotsRos2PluginExample, webo
 ```
 
 ### Plugin CMake File
+
+The CMake file slightly differs from typical ROS 2 CMake files as it includes Webots header files and `pluginlib`.
 
 ```cmake
 cmake_minimum_required(VERSION 3.5)
