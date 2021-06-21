@@ -3,6 +3,24 @@ Since `webots_ros2` 2.0.0 the package includes the `webots_ros2_driver`. The mai
 - It allows users to configure the ROS 2 interface in URDF files.
 - It allows users to extend the interface using the [`pluginlib`](https://github.com/ros/pluginlib/tree/ros2) plugin mechanism.
 
+## Project Structure
+We recommend the following project structure when creating a custom ROS 2 package with a Webots simulation:
+```
+.
+├── launch
+│   └── robot_launch.py
+├── resource
+│   ├── ros2_control_configuration.yml
+│   ├── webots_robot_description.urdf
+│   └── webots_ros2_package_example
+├── worlds
+    └── webots_world_file.wbt
+├── webots_ros2_package_example
+│   └── __init__.py
+├── package.xml
+└── setup.py
+```
+
 ## URDF <webots> Tag
 An example of a Webots ROS 2 interface configuration file is provided below:
 
