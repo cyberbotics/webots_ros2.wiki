@@ -98,6 +98,9 @@ def generate_launch_description():
     ])
 ```
 
+> Your simulation may be more or less complex depending on the simulations you are running.
+However, the provided launch file depicts the most often used launch elements in Webots simulations.
+
 ## URDF `<webots>` Tag
 An example of a Webots ROS 2 interface configuration file is provided below:
 
