@@ -17,19 +17,24 @@ The tree below depicts the minimal file structure for a custom plugin.
 
 ```
 .
-├── CMakeLists.txt
 ├── include
 │   └── webots_ros2_plugin_example
 │       └── WebotsRos2PluginExample.hpp
-├── package.xml
 ├── src
 │   └── WebotsRos2PluginExample.cpp
-└── webots_ros2_plugin_example.xml
+├── webots_ros2_plugin_example.xml
+├── CMakeLists.txt
+└── package.xml
 ```
+
+- The `include/webots_ros2_plugin_example/WebotsRos2PluginExample.hpp` file, see the [Plugin C++ Header File]() section.
+- The `src/WebotsRos2PluginExample` file, see the [Plugin C++ Implementation File]() section.
+- The `webots_ros2_plugin_example.xml` `pluginlib` description file (see the [`pluginlib` Description File]() section).
+- The `CMakeLists.txt` file (see the [Plugin CMake File]() section).
 
 ## Plugin Files
 
-### Plugin C++ Header
+### Plugin C++ Header File
 ```c++
 #ifndef WEBOTS_ROS2_PLUGIN_EXAMPLE_HPP
 #define WEBOTS_ROS2_PLUGIN_EXAMPLE_HPP
@@ -51,7 +56,7 @@ namespace webots_ros2_plugin_example
 #endif
 ```
 
-### Plugin C++ Implementation
+### Plugin C++ Implementation File
 
 ```c++
 #include "webots_ros2_plugin_example/WebotsRos2PluginExample.hpp"
@@ -74,7 +79,7 @@ namespace webots_ros2_plugin_example
 PLUGINLIB_EXPORT_CLASS(webots_ros2_plugin_example::WebotsRos2PluginExample, webots_ros2_driver::PluginInterface)
 ```
 
-### Plugin Description File
+### `pluginlib` Description File
 
 ```xml
 <library path="webots_ros2_plugin_example">
@@ -113,7 +118,7 @@ include_directories(
 # Export the plugin configuration file
 pluginlib_export_plugin_description_file(webots_ros2_driver webots_ros2_plugin_example.xml)
 
-# Standard ROS 2 packaging
+# The rest is standard ROS 2 packaging description
 add_library(
   ${PROJECT_NAME}
   SHARED
