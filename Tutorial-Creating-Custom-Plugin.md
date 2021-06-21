@@ -4,3 +4,132 @@ Since `webots_ros2` 2.0.0 the package includes the `webots_ros2_driver`. The mai
 - It allows users to extend the interface using the [`pluginlib`](https://github.com/ros/pluginlib/tree/ros2) plugin mechanism.
 
 In this tutorial, we will explain how to create a custom plugin that utilizes the `webots_ros2_driver` plugin mechanism.
+
+## `webots_ros2_driver` Architecture
+
+Please take a look at the picture below to get a better idea about the plugin system architecture.
+
+![webots_ros2_driver architecture](https://docs.google.com/drawings/d/e/2PACX-1vR-HlrmZuu3gKzd2FCSD9SgflYa_2IEaCY8zwkr8_w3VNzBy-UoyidiCCiHSGuS4dIjSMFZewPi9R0z/pub?w=1471)
+
+## Plugin File Structure
+
+The tree below depicts the minimal file structure for a custom plugin. 
+
+```
+.
+├── CMakeLists.txt
+├── include
+│   └── webots_ros2_plugin_example
+│       └── WebotsRos2PluginExample.hpp
+├── package.xml
+├── src
+│   └── WebotsRos2PluginExample.cpp
+└── webots_ros2_plugin_example.xml
+```
+
+## Plugin Source
+```c++
+#ifndef WEBOTS_ROS2_PLUGIN_EXAMPLE_HPP
+#define WEBOTS_ROS2_PLUGIN_EXAMPLE_HPP
+
+#include "rclcpp/macros.hpp"
+#include "webots_ros2_driver/PluginInterface.hpp"
+#include "webots_ros2_driver/WebotsNode.hpp"
+
+namespace webots_ros2_plugin_example
+{
+  class WebotsRos2PluginExample : public webots_ros2_driver::PluginInterface
+  {
+  public:
+    void step() override;
+    void init(webots_ros2_driver::WebotsNode *node, std::unordered_map<std::string, std::string> &parameters) override;
+  };
+}
+#endif
+```
+
+```c++
+#include "webots_ros2_plugin_example/WebotsRos2PluginExample.hpp"
+
+namespace webots_ros2_plugin_example
+{
+  void WebotsRos2PluginExample::init(webots_ros2_driver::WebotsNode *node, std::unordered_map<std::string, std::string> &parameters)
+  {
+    // This method is executed once the plugin is loaded by the `webots_ros2_driver` package
+  }
+  void WebotsRos2PluginExample::step()
+  {
+    // This method is executed on each Webots step
+  }
+}
+
+#include "pluginlib/class_list_macros.hpp"
+PLUGINLIB_EXPORT_CLASS(webots_ros2_plugin_example::WebotsRos2PluginExample, webots_ros2_driver::PluginInterface)
+```
+
+```xml
+<library path="webots_ros2_plugin_example">
+  <class
+    type="webots_ros2_plugin_example::WebotsRos2PluginExample"
+    base_class_type="webots_ros2_driver::PluginInterface">
+    <description>
+      This is a Webots ROS 2 plugin example
+    </description>
+  </class>
+</library>
+```
+
+```cmake
+cmake_minimum_required(VERSION 3.5)
+project(webots_ros2_plugin_example)
+
+if(NOT CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 14)
+endif()
+
+# Besides the packages specific dependencies we also need the `pluginlib` and `webots_ros2_driver`
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(pluginlib REQUIRED)
+find_package(webots_ros2_driver REQUIRED)
+
+# Include the Webots header files
+list(GET webots_ros2_driver_INCLUDE_DIRS 0 webots_ros2_driver_INCLUDE)
+include_directories(
+  ${webots_ros2_driver_INCLUDE}/webots/cpp
+)
+
+# Export the plugin configuration file
+pluginlib_export_plugin_description_file(webots_ros2_driver webots_ros2_plugin_example.xml)
+
+# Standard ROS 2 packaging
+add_library(
+  ${PROJECT_NAME}
+  SHARED
+  src/WebotsRos2PluginExample.cpp
+)
+target_include_directories(
+  ${PROJECT_NAME}
+  PRIVATE
+  include
+)
+ament_target_dependencies(
+  ${PROJECT_NAME}
+  pluginlib
+  rclcpp
+  webots_ros2_driver
+)
+install(TARGETS
+  ${PROJECT_NAME}
+  ARCHIVE DESTINATION lib
+  LIBRARY DESTINATION lib
+  RUNTIME DESTINATION bin
+)
+ament_export_include_directories(
+  include
+)
+ament_export_libraries(
+  ${PROJECT_NAME}
+)
+ament_package()
+```
