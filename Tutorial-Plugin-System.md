@@ -3,16 +3,15 @@ Since `webots_ros2` 2.0.0 the package includes the `webots_ros2_driver`. The mai
 - It allows users to configure the ROS 2 interface in URDF files.
 - It allows users to extend the interface using the [`pluginlib`](https://github.com/ros/pluginlib/tree/ros2) plugin mechanism.
 
-## Project Structure
+## Simulation Project Structure
 We recommend the following project structure when creating a custom ROS 2 package with a Webots simulation:
 ```
 .
 ├── launch
 │   └── robot_launch.py
 ├── resource
-│   ├── ros2_control_configuration.yml
 │   ├── webots_robot_description.urdf
-│   └── webots_ros2_package_example
+│   └── ros2_control_configuration.yml
 ├── worlds
     └── webots_world_file.wbt
 ├── webots_ros2_package_example
@@ -20,8 +19,15 @@ We recommend the following project structure when creating a custom ROS 2 packag
 ├── package.xml
 └── setup.py
 ```
+> Your ROS 2 package may have more files (or even less), but these files are the most relevant for the typical Webots ROS 2 simulations.
 
-## URDF <webots> Tag
+- The `launch/robot_launch.py` file contains ROS 2 launch instructions.
+- The `resource/webots_robot_description.urdf` file contains ROS 2 interface configuration (see the [URDF `<webots>` Tag](#urdf-webots-tag) section).
+- The `resource/ros2_control_configuration.yml` file contains [`ros2_control` configuration](https://ros-controls.github.io/control.ros.org/getting_started.html#hardware-description-in-urdf).
+- The `worlds/webots_world_file.wbt` file contains the Webots world description. The file is typically created in [the Webots world editor](https://cyberbotics.com/doc/guide/the-scene-tree).
+
+
+## URDF `<webots>` Tag
 An example of a Webots ROS 2 interface configuration file is provided below:
 
 ```xml
