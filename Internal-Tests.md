@@ -95,3 +95,8 @@ ros2 launch turtlebot3_cartographer cartographer.launch.py \
 ```bash
 ros2 launch webots_ros2_tesla robot_launch.py
 ```
+
+**webots_ros2_mavic**
+```bash
+ros2 launch webots_ros2_mavic robot_launch.py
+```
