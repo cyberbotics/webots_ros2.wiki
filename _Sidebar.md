@@ -26,7 +26,7 @@
 - Automobiles
   - [Tesla Model 3](Example-Tesla-Model-3)
 - Drones
-  - [DJI Mavic 2 Pro](Example-Mavic-2-Pro) [dev]
+  - [DJI Mavic 2 Pro](Example-Mavic-2-Pro)
 
 #### [References](References)
 - [Devices](API-Devices)
