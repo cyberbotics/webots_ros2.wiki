@@ -7,3 +7,5 @@ List of tutorials currently available:
 - [Using URDF or Xacro](Using-URDF-or-Xacro)
 - [Navigate TurtleBot3](Navigate-TurtleBot3)
 - [SLAM with TurtleBot3](SLAM-with-TurtleBot3)
+- [Creating a Custom Package](Tutorial-Creating-a-Custom-Package)
+- [Creating a Custom C++ Plugin](Tutorial-Creating-a-Custom-Plugin)
