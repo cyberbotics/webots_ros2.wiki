@@ -33,3 +33,13 @@ You can say yes to all the default options (except for last one), which should b
 
 ### ROS-Distro update
 Create a PR on https://github.com/ros/rosdistro (the diff is shown at the end of the `bloom-release` procedure).
+
+## Debugging
+To create a test Debian package navigate to the target package and:
+```
+source /opt/ros/${ROS_DISTRO}/local_setup.bash
+bloom-generate rosdebian
+fakeroot debian/rules binary
+```
+
+The Debian package will be generated in the parent directory.
