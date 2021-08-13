@@ -21,20 +21,18 @@ class PluginClassNameExample:
     # - The `webots_node` contains a reference on a Supervisor instance.
     # - The `properties` is a dictionary created from the XML tags.
     def init(self, webots_node, properties):
-        print('PluginExample: The init() method is called')
-
         # This will print the parameter from the URDF file.
         #
         #     `{ 'parameterExample': 'someValue' }`
         #
-        print('  - properties:', properties)
+        print('properties:', properties)
 
         # The robot property is a reference to a Supervisor instance.
         # It allows you to access the standard Webots API.
         # See: https://cyberbotics.com/doc/reference/supervisor
-        print('  - basic timestep:', int(webots_node.robot.getBasicTimeStep()))
-        print('  - robot name:', webots_node.robot.getName())
-        print('  - is robot?', webots_node.robot.getType() == Node.ROBOT)
+        print('basic timestep:', int(webots_node.robot.getBasicTimeStep()))
+        print('robot name:', webots_node.robot.getName())
+        print('is robot?', webots_node.robot.getType() == Node.ROBOT)
 
         self.__robot = webots_node.robot
 
@@ -42,9 +40,7 @@ class PluginClassNameExample:
         # However, we can create a new one.
         rclpy.init(args=None)
         self.__node = rclpy.node.Node('plugin_node_example')
-        print('PluginExample: Node created')
         self.__publisher = self.__node.create_publisher(Float32, 'custom_time', 1)
-        print('PluginExample: Publisher created')
 
     # The `step` method is called at every step.
     def step(self):
