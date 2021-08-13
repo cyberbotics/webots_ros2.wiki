@@ -1,6 +1,6 @@
 Since `webots_ros2` 1.1.1 one can create Python plugins with `webots_ros2_driver` package.
 
-> See the [Creating a Custom C++ Plugin](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Creating-a-Custom-Plugin) tutorial for C++ plugins.
+> See the [Creating a Custom C++ Plugin](Tutorial-Creating-a-Custom-Plugin) tutorial for C++ plugins.
 
 > Before going further, please check [the `webots_ros2_driver` architecture](https://docs.google.com/drawings/d/e/2PACX-1vR-HlrmZuu3gKzd2FCSD9SgflYa_2IEaCY8zwkr8_w3VNzBy-UoyidiCCiHSGuS4dIjSMFZewPi9R0z/pub?w=1471) to better understand the plugin system.
 
