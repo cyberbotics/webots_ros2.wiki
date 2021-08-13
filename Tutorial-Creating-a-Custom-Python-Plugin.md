@@ -18,8 +18,8 @@ import rclpy.node
 class PluginClassNameExample:
     # The `init` method is called only once the driver is initialized.
     # You will always get two arguments in the `init` method.
-    # - The `webots_node` contains a reference on a Supervisor instance.
-    # - The `properties` is a dictionary created from the XML tags.
+    # - The `webots_node` argument contains a reference on a Supervisor instance.
+    # - The `properties` argument is a dictionary created from the XML tags.
     def init(self, webots_node, properties):
         # This will print the parameter from the URDF file.
         #
@@ -51,7 +51,7 @@ The plugin should be saved under the Python module of your package. For example:
 ```
 .
 ├── package_name_example
-│   └── plugin_file_name_example.py (our plugin for above)
+│   └── plugin_file_name_example.py (the plugin from above)
 ├── setup.py
 ├── resource
 |   ├── your_robot_description.urdf
