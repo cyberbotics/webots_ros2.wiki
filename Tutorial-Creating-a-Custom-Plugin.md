@@ -5,6 +5,8 @@ Since `webots_ros2` 1.1.0 the package includes the `webots_ros2_driver`. The mai
 
 In this tutorial, we will explain how to create a custom plugin that utilizes the `webots_ros2_driver` plugin mechanism.
 
+> See the [Creating a Custom Python Plugin](Tutorial-Creating-a-Custom-Python-Plugin) tutorial for Python plugins.
+
 ## `webots_ros2_driver` Architecture
 
 Please take a look at the picture below to get a better idea of the plugin system architecture.
