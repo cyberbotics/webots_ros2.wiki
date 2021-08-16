@@ -9,7 +9,7 @@ Since `webots_ros2` 1.1.1 one can create Python plugins with `webots_ros2_driver
 A simple plugin publishing time can be implemented as follows:
 ```py
 # Compared to the typical `from controller import Node` we added parent modules.
-from webots_ros2_driver.webots.controller import Node
+from webots_ros2_driver_webots.controller import Node
 from std_msgs.msg import Float32
 import rclpy
 import rclpy.node
