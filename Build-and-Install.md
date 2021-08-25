@@ -49,6 +49,27 @@ colcon build
 call install\local_setup.bat
 ```
 
+#### Dependencies
+
+On Windows, you have to compile dependencies manually.
+If you use Foxy you can clone the following:
+```
+git clone --branch=ros2 https://github.com/ros-perception/vision_msgs.git src/vision_msgs
+git clone --branch=ros2 https://github.com/ros-drivers/ackermann_msgs.git src/ackermann_msgs
+git clone https://github.com/ros-controls/ros2_control.git src/ros2_control
+git clone https://github.com/ros-controls/ros2_controllers.git src/ros2_controllers
+git clone --branch=foxy-devel https://github.com/ros-controls/control_msgs.git src/control_msgs
+git clone --branch=ros2 https://github.com/ros/angles.git src/angles
+git clone --branch=foxy-devel https://github.com/ros-controls/realtime_tools.git src/realtime_tools
+```
+
+Otherwise, the `rosinstall_generator` tool can help us:
+```
+pip install rosinstall_generator
+rosinstall_generator vision_msgs ackermann_msgs ros2_control ros2_controllers control_msgs angles realtime_tools --deps --rosdistro ${ROS_DISTRO} > deps.repos
+vcs import src < deps.repos
+```
+
 ### macOS
 ```bash
 source ~/ros2/local_setup.zsh
