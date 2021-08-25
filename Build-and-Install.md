@@ -66,7 +66,7 @@ git clone --branch=foxy-devel https://github.com/ros-controls/realtime_tools.git
 Otherwise, the `rosinstall_generator` tool can help us:
 ```
 pip install rosinstall_generator
-rosinstall_generator vision_msgs ackermann_msgs ros2_control ros2_controllers control_msgs angles realtime_tools --deps --rosdistro ${ROS_DISTRO} > deps.repos
+rosinstall_generator vision_msgs ackermann_msgs ros2_control ros2_controllers control_msgs angles realtime_tools --rosdistro ${ROS_DISTRO} > deps.repos
 vcs import src < deps.repos
 ```
 
