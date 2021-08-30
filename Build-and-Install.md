@@ -13,7 +13,7 @@ If you have more than one installation of Webots, ROS2 will look for Webots at t
 5. If Webots couldn't be found, `webots_ros2` will show a window and offer automatic Webots installation.
 
 ## Building `webots_ros2` Package
-The following instructions assume that a [ROS2 workspace](https://index.ros.org//doc/ros2/Tutorials/Colcon-Tutorial) is already available.
+The following instructions assume that a [ROS2 workspace](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Binary.html) is already available.
 
 ### Linux
 ```bash
