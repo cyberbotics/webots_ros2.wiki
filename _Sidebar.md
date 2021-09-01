@@ -32,7 +32,7 @@
 - Drones
   - [DJI Mavic 2 Pro](Example-Mavic-2-Pro)
 
-#### [References](References)
+#### [References](References) [deprecated]
 - [Devices](API-Devices)
   - [Robot](API-Devices#robot-device)
   - [LED](API-Devices#led-device)
