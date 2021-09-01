@@ -3,8 +3,8 @@ However, if you want to create a new one from scratch for your ROS2 application 
 Please follow the tutorial and after you ensured the new robot model is working properly:
 1. Change the robot's `controller` field value to `<extern>`.
 2. Save the world.
-3. Execute `ros2 launch webots_ros2_core robot_launch.py world:=/path/to/your/world.wbt`
+3. Execute `ros2 run webots_ros2_driver driver`
 
-Launcher `robot_launch.py` automatically creates a ROS2 interface, so you can get sensor readings.
+The `driver` node will attach to the Webots robot and create a ROS 2 interface for it.
 
-For more details on how to improve the ROS2 interface please follow the tutorial [Write ROS2 Driver](Tutorial-Write-ROS2-Driver).
+For more details on how to improve the ROS2 interface please follow the tutorial [Creating a Custom Package](Tutorial-Creating-a-Custom-Package).
