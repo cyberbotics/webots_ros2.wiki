@@ -4,15 +4,16 @@
 #### [Tutorials](Tutorials)
 - [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
 - [Create Webots Robot](Tutorial-Create-Webots-Robot)
-- [Write ROS2 Driver](Tutorial-Write-ROS2-Driver)
-  - [Universal Launcher](Tutorial-Write-ROS2-Driver#universal-launcher)
-  - [Custom ROS2 Driver and Package](Tutorial-Write-ROS2-Driver#custom-ros2-driver-and-package)
 - [Using URDF or Xacro](Using-URDF-or-Xacro)
 - [Navigate TurtleBot3](Navigate-TurtleBot3)
 - [SLAM with TurtleBot3](SLAM-with-TurtleBot3)
 - [Creating a Custom Package](Tutorial-Creating-a-Custom-Package)
 - [Creating a Custom C++ Plugin](Tutorial-Creating-a-Custom-Plugin)
 - [Creating a Custom Python Plugin](Tutorial-Creating-a-Custom-Python-Plugin)
+
+- [Write ROS2 Driver](Tutorial-Write-ROS2-Driver) [deprecated]
+  - [Universal Launcher](Tutorial-Write-ROS2-Driver#universal-launcher)
+  - [Custom ROS2 Driver and Package](Tutorial-Write-ROS2-Driver#custom-ros2-driver-and-package)
 ---
 - [Video tutorials by Soft illusion](https://www.youtube.com/watch?v=jU_FD1_zAqo&list=PLt69C9MnPchkP0ZXZOqmIGRTOch8o9GiQ&index=1)
 
