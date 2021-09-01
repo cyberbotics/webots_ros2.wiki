@@ -7,4 +7,4 @@ Please follow the tutorial and after you ensured the new robot model is working 
 
 The `driver` node will attach to the Webots robot and create a ROS 2 interface for it.
 
-For more details on how to improve the ROS2 interface please follow the tutorial [Creating a Custom Package](Tutorial-Creating-a-Custom-Package).
+For more details on how to improve the ROS 2 interface please follow the tutorial [Creating a Custom Package](Tutorial-Creating-a-Custom-Package).
