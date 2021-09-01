@@ -10,7 +10,7 @@
 - [Creating a Custom Package](Tutorial-Creating-a-Custom-Package)
 - [Creating a Custom C++ Plugin](Tutorial-Creating-a-Custom-Plugin)
 - [Creating a Custom Python Plugin](Tutorial-Creating-a-Custom-Python-Plugin)
-- [Write ROS2 Driver](Tutorial-Write-ROS2-Driver) [deprecated]
+- [Write ROS2 Driver](Tutorial-Write-ROS2-Driver) (deprecated)
   - [Universal Launcher](Tutorial-Write-ROS2-Driver#universal-launcher)
   - [Custom ROS2 Driver and Package](Tutorial-Write-ROS2-Driver#custom-ros2-driver-and-package)
 ---
@@ -32,7 +32,7 @@
 - Drones
   - [DJI Mavic 2 Pro](Example-Mavic-2-Pro)
 
-#### [References](References) [deprecated]
+#### [References](References) (deprecated)
 - [Devices](API-Devices)
   - [Robot](API-Devices#robot-device)
   - [LED](API-Devices#led-device)
