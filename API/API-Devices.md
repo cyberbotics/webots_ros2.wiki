@@ -19,18 +19,9 @@ Creates suitable ROS2 interface based on Webots [Robot]([https://cyberbotics.com
 It allows the following functinalities:
 - Updates robot_description parameter of robot_state_publisher node based on obtained URDF.
 
-
-* **Parameters**
-
-    
-    * **node** (*WebotsNode*) – The ROS2 node.
-
-
-    * **device_key** (*str*) – Unique identifier of the device used for configuration.
-
-
-    * **wb_device** (*Robot*) – Webots node of type Robot.
-
+> node (WebotsNode): The ROS2 node.
+> device_key (str): Unique identifier of the device used for configuration.
+> wb_device (Robot): Webots node of type Robot.
 
 Kwargs:
 
@@ -58,18 +49,9 @@ Creates suitable ROS2 interface based on Webots [LED]([https://cyberbotics.com/d
 It allows the following functinalities:
 - Subscribes to std_msgs/Int32 and controls LEDs on the robot
 
-
-* **Parameters**
-
-    
-    * **node** (*WebotsNode*) – The ROS2 node.
-
-
-    * **device_key** (*str*) – Unique identifier of the device used for configuration.
-
-
-    * **wb_device** (*LED*) – Webots node of type LED.
-
+> node (WebotsNode): The ROS2 node.
+> device_key (str): Unique identifier of the device used for configuration.
+> wb_device (LED): Webots node of type LED.
 
 Kwargs:
 
@@ -91,18 +73,9 @@ Bases: `webots_ros2_core.devices.device.Device`
 
 ROS2 wrapper for Webots sensor nodes.
 
-
-* **Parameters**
-
-    
-    * **node** (*WebotsNode*) – The ROS2 node.
-
-
-    * **device_key** (*str*) – Unique identifier of the device used for configuration.
-
-
-    * **wb_device** (*Device*) – Webots device node.
-
+> node (WebotsNode): The ROS2 node.
+> device_key (str): Unique identifier of the device used for configuration.
+> wb_device (Device): Webots device node.
 
 Kwargs:
 
@@ -134,18 +107,9 @@ It allows the following functinalities:
 - Publishes range measurements of type sensor_msgs/LaserScan if 2D Lidar is present
 - Publishes range measurements of type sensor_msgs/PointCloud2 if 3D Lidar is present
 
-
-* **Parameters**
-
-    
-    * **node** (*WebotsNode*) – The ROS2 node.
-
-
-    * **device_key** (*str*) – Unique identifier of the device used for configuration.
-
-
-    * **wb_device** (*Lidar*) – Webots node of type Lidar.
-
+> node (WebotsNode): The ROS2 node.
+> device_key (str): Unique identifier of the device used for configuration.
+> wb_device (Lidar): Webots node of type Lidar.
 
 Kwargs:
 
@@ -177,18 +141,9 @@ Creates suitable ROS2 interface based on Webots [DistanceSensor]([https://cyberb
 It allows the following functinalities:
 - Publishes range measurements of type sensor_msgs/Range
 
-
-* **Parameters**
-
-    
-    * **node** (*WebotsNode*) – The ROS2 node.
-
-
-    * **device_key** (*str*) – Unique identifier of the device used for configuration.
-
-
-    * **wb_device** (*DistanceSensor*) – Webots node of type DistanceSensor.
-
+> node (WebotsNode): The ROS2 node.
+> device_key (str): Unique identifier of the device used for configuration.
+> wb_device (DistanceSensor): Webots node of type DistanceSensor.
 
 Kwargs:
 
@@ -212,19 +167,11 @@ Creates suitable ROS2 interface based on Webots
 It allows the following functinalities:
 - Combines readings from Accelerometer, Gyro and InertialUnit to ROS topic of type sensor_msgs/Imu
 
+> node (WebotsNode): The ROS2 node.
+> device_key (str): Unique identifier of the device used for configuration.
+> wb_devices (array): Webots nodes in the following orderd, Accelerometer, Gyro and InertialUnit.
 
-* **Parameters**
-
-    
-    * **node** (*WebotsNode*) – The ROS2 node.
-
-
-    * **device_key** (*str*) – Unique identifier of the device used for configuration.
-
-
-    * **wb_devices** (*array*) – Webots nodes in the following orderd, Accelerometer, Gyro and InertialUnit.
-    If device is not available None should be put.
-
+> > If device is not available None should be put.
 
 Kwargs:
 
@@ -245,18 +192,9 @@ Creates suitable ROS2 interface based on Webots [LightSensor]([https://cyberboti
 It allows the following functinalities:
 - Publishes range measurements of type sensor_msgs/Illuminance
 
-
-* **Parameters**
-
-    
-    * **node** (*WebotsNode*) – The ROS2 node.
-
-
-    * **device_key** (*str*) – Unique identifier of the device used for configuration.
-
-
-    * **wb_device** (*LightSensor*) – Webots node of type LightSensor.
-
+> node (WebotsNode): The ROS2 node.
+> device_key (str): Unique identifier of the device used for configuration.
+> wb_device (LightSensor): Webots node of type LightSensor.
 
 Kwargs:
 
