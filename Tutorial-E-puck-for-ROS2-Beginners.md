@@ -92,10 +92,10 @@ ros2 launch webots_ros2_epuck robot_tools_launch.py rviz:=true
 ```
 
 ### Camera
-Camera data and details are described through `image_raw` (type [sensor_msgs/Image](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/Image.msg)) and `camera_info` (type [sensor_msgs/CameraInfo](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/CameraInfo.msg)) topics.
+Camera data and details are described through `camera` (type [sensor_msgs/Image](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/Image.msg)) and `camera/camera_info` (type [sensor_msgs/CameraInfo](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/CameraInfo.msg)) topics.
 Compared to the physical robot driver there is no [sensor_msgs/CompressedImage](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/CompressedImage.msg) since the images are not meant to be transferred through a network.
 
-You can run `rqt` , navigate to `Plugins > Visualization > Image View` and for topic choose `/image_raw`.
+You can run `rqt` , navigate to `Plugins > Visualization > Image View` and for topic choose `/camera`.
 Note that the image encoding is BGRA.
 
 ### IMU
