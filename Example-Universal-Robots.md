@@ -20,7 +20,7 @@ Run the the following launch file to test it:
 ```bash
 ros2 launch webots_ros2_universal_robot moveit_demo_launch.py
 ```
-Then you will be able to move the robotic arm in RViz and then press `Plan & Execute` to see the it move in the Webots simulation.
+Then you will be able to move the robotic arm in RViz and press `Plan & Execute` to see the same movement in the Webots simulation.
 
 ![](./assets/universal_robot_RViz.png)
 
