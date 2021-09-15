@@ -3,7 +3,7 @@
 This package provides an interface between ROS 2 and the [UR3e, UR5e, and UR10e simulation models](https://cyberbotics.com/doc/guide/ure) of the [Universal Robots](https://www.universal-robots.com) running in Webots.
 It includes several simulations of these robots.
 
-## Universal Robot
+## UR5e Simple Example
 
 This simulation can be started with the following launch file:
 ```
