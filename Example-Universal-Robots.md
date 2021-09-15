@@ -1,33 +1,38 @@
+![Universal Robot Image](./assets/universal_robot_RViz.png)
 
-This package provides an interface between ROS2 and the [UR3e, UR5e, and UR10e simulation models](https://cyberbotics.com/doc/guide/ure) of the [Universal Robots](https://www.universal-robots.com) running in Webots.
+This package provides an interface between ROS 2 and the [UR3e, UR5e, and UR10e simulation models](https://cyberbotics.com/doc/guide/ure) of the [Universal Robots](https://www.universal-robots.com) running in Webots.
 It includes several simulations of these robots.
 
-## Simulations
-### universal_robot
+## Universal Robot
 
 This simulation can be started with the following launch file:
 ```
-ros2 launch webots_ros2_universal_robot universal_robot.launch.py
+ros2 launch webots_ros2_universal_robot robot_launch.py
 ```
 
-![Universal Robot Image](./assets/universal_robot.png)
+<details>
+<summary>before webots_ros2 1.1.2</summary>
+
+```
+ros2 launch webots_ros2_universal_robot universal_robot.launch.py
+```
+</details>
+
 This simulation contains one UR5e robot in a very simple environment.
 
-### Interactive movement in RViz
+## MoveIt2 Integration
 This example shows how you can control the robotic arm by moving it in RViz with the help of `MoveIt2`.
 
-Run the the following launch file to test it:
+Run the following launch file to test it:
 ```bash
 ros2 launch webots_ros2_universal_robot moveit_demo_launch.py
 ```
 Then you will be able to move the robotic arm in RViz and press `Plan & Execute` to see the same movement in the Webots simulation.
 
-![](./assets/universal_robot_RViz.png)
-
 ![](./assets/universal_robot_webots_mirror_Rviz.png)
 
 
-### UR5e and IRB 4600
+## Multirobot Example
 This example shows how you can make control multiple robots to collaborate in a single simulation.
 
 ![](./assets/armed_robots.png)
@@ -82,9 +87,9 @@ ros2 action send_goal /follow_joint_trajectory control_msgs/action/FollowJointTr
   trajectory: {
     joint_names: [shoulder_pan_joint, shoulder_lift_joint, elbow_joint, wrist_1_joint, wrist_2_joint, wrist_3_joint],
     points: [
-      { positions: [3.02, -1.63, -1.88, 1.01, 1.51, 1.13], velocities: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1], accelerations: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1], time_from_start: { sec: 5, nanosec: 500 } },
-      { positions: [-1.01, 0.38, -0.63, -0.88, 0.25, -1.63], velocities: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1], accelerations: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1], time_from_start: { sec: 6, nanosec: 500 } },
-      { positions: [-1.01, 0.38, -0.63, -0.88, 0.25, 6.2], velocities: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1], accelerations: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1], time_from_start: { sec: 50, nanosec: 500 } }
+      { positions: [3.02, -1.63, -1.88, 1.01, 1.51, 1.13], time_from_start: { sec: 5, nanosec: 500 } },
+      { positions: [-1.01, 0.38, -0.63, -0.88, 0.25, -1.63], time_from_start: { sec: 6, nanosec: 500 } },
+      { positions: [-1.01, 0.38, -0.63, -0.88, 0.25, 6.2], time_from_start: { sec: 50, nanosec: 500 } }
     ]
   },
   goal_tolerance: [
