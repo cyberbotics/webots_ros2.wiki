@@ -1,6 +1,8 @@
+
 This package provides an interface between ROS2 and the [UR3e, UR5e, and UR10e simulation models](https://cyberbotics.com/doc/guide/ure) of the [Universal Robots](https://www.universal-robots.com) running in Webots.
 It includes several simulations of these robots.
 
+## Simulations
 ### universal_robot
 
 This simulation can be started with the following launch file:
@@ -10,6 +12,33 @@ ros2 launch webots_ros2_universal_robot universal_robot.launch.py
 
 ![Universal Robot Image](./assets/universal_robot.png)
 This simulation contains one UR5e robot in a very simple environment.
+
+### Interactive movement in RViz
+This example shows how you can control the robotic arm by moving it in RViz with the help of `MoveIt2`.
+
+Run the the following launch file to test it:
+```bash
+ros2 launch webots_ros2_universal_robot moveit_demo_launch.py
+```
+Then you will be able to move the robotic arm in RViz and then press `Plan & Execute` to see the it move in the Webots simulation.
+
+![](./assets/universal_robot_RViz.png)
+
+![](./assets/universal_robot_webots_mirror_Rviz.png)
+
+
+### UR5e and IRB 4600
+This example shows how you can make control multiple robots to collaborate in a single simulation.
+
+![](./assets/armed_robots.png)
+
+Run the UR5e and IRB 4600 simulation in Webots using:
+```bash
+ros2 launch webots_ros2_universal_robot multirobot_launch.py
+```
+
+<details>
+<summary>before webots_ros2 1.1.2</summary>
 
 ### universal_robot_rviz_dynamic
 
@@ -43,10 +72,11 @@ ros2 launch webots_ros2_core robot_launch.py \
     executable:=webots_robotic_arm_node \
     world:=$(ros2 pkg prefix webots_ros2_universal_robot --share)/worlds/universal_robot_lidar.wbt
 ```
+</details>
 
 ## Interact with the Robot
 ### Move the Robot
-The `/follow_joint_trajectory` action server can be tested directly using the [ROS2 action CLI](https://index.ros.org/doc/ros2/Tutorials/Introspection-with-command-line-tools) interface to move the robot (if more than one robot is present in the simulation, the action name should be changed, e.g. `/UR3e/follow_joint_trajectory`):
+The `/ur_joint_trajectory_controller/follow_joint_trajectory` action server can be tested directly using the [ROS2 action CLI](https://index.ros.org/doc/ros2/Tutorials/Introspection-with-command-line-tools) interface to move the robot (if more than one robot is present in the simulation, the action name should be changed, e.g. `/UR3e/ur_joint_trajectory_controller/follow_joint_trajectory`):
 ```
 ros2 action send_goal /follow_joint_trajectory control_msgs/action/FollowJointTrajectory "{
   trajectory: {
@@ -67,6 +97,11 @@ ros2 action send_goal /follow_joint_trajectory control_msgs/action/FollowJointTr
   ]
 }"
 ```
+<details>
+<summary>before webots_ros2 1.1.2</summary>
+
+Use `/follow_joint_trajectory` instead of `/ur_joint_trajectory_controller/follow_joint_trajectory` and `/UR3e/follow_joint_trajectory` instead `/UR3e/ur_joint_trajectory_controller/follow_joint_trajectory` in case more than one robot is present in the simulation.
+</details>
 
 ### Display the Joint State
 The joint state (`/joint_states` topic) can be displayed directly using the [ROS2 topic CLI](https://index.ros.org/doc/ros2/Tutorials/Introspection-with-command-line-tools) interface (if more than one robot is present in the simulation, the action name should be changed, e.g. `/UR3e/joint_states`):
