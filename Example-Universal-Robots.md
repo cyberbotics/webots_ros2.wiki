@@ -1,4 +1,4 @@
-![Universal Robot Image](./assets/universal_robot_RViz.png)
+![](./assets/universal_robot_webots_mirror_Rviz.png)
 
 This package provides an interface between ROS 2 and the [UR3e, UR5e, and UR10e simulation models](https://cyberbotics.com/doc/guide/ure) of the [Universal Robots](https://www.universal-robots.com) running in Webots.
 It includes several simulations of these robots.
@@ -29,8 +29,7 @@ ros2 launch webots_ros2_universal_robot moveit_demo_launch.py
 ```
 Then you will be able to move the robotic arm in RViz and press `Plan & Execute` to see the same movement in the Webots simulation.
 
-![](./assets/universal_robot_webots_mirror_Rviz.png)
-
+![Universal Robot Image](./assets/universal_robot_RViz.png)
 
 ## Multirobot Example
 This example shows how you can make control multiple robots to collaborate in a single simulation.
