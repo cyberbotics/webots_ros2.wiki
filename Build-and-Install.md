@@ -52,21 +52,26 @@ call install\local_setup.bat
 #### Dependencies
 
 On Windows, you have to compile dependencies manually.
-If you use Foxy you can clone the following:
+
+If you use Foxy you have to clone the following:
+```
+git clone --branch foxy https://github.com/ros-controls/ros2_control.git src/ros2_control
+git clone --branch foxy https://github.com/ros-controls/ros2_controllers.git src/ros2_controllers
+```
+
+Then you can chose to clone the next packages:
 ```
 git clone --branch=ros2 https://github.com/ros-perception/vision_msgs.git src/vision_msgs
 git clone --branch=ros2 https://github.com/ros-drivers/ackermann_msgs.git src/ackermann_msgs
-git clone https://github.com/ros-controls/ros2_control.git src/ros2_control
-git clone https://github.com/ros-controls/ros2_controllers.git src/ros2_controllers
-git clone --branch=foxy-devel https://github.com/ros-controls/control_msgs.git src/control_msgs
-git clone --branch=ros2 https://github.com/ros/angles.git src/angles
+git clone --branch=release/foxy/control_msgs https://github.com/ros-gbp/control_msgs-release.git src/control_msgs
+git clone --branch=release/foxy/angleshttps://github.com/ros2-gbp/angles-release.git src/angles
 git clone --branch=foxy-devel https://github.com/ros-controls/realtime_tools.git src/realtime_tools
 ```
 
 Otherwise, the `rosinstall_generator` tool can help us:
 ```
 pip install rosinstall_generator
-rosinstall_generator vision_msgs ackermann_msgs ros2_control ros2_controllers control_msgs angles realtime_tools --rosdistro ${ROS_DISTRO} > deps.repos
+rosinstall_generator vision_msgs ackermann_msgs control_msgs angles realtime_tools --rosdistro ${ROS_DISTRO} > deps.repos
 vcs import src < deps.repos
 ```
 
