@@ -55,8 +55,8 @@ On Windows, you have to compile dependencies manually.
 
 If you use Foxy you have to clone the following:
 ```
-git clone --branch foxy https://github.com/ros-controls/ros2_control.git src/ros2_control
-git clone --branch foxy https://github.com/ros-controls/ros2_controllers.git src/ros2_controllers
+git clone --branch=foxy https://github.com/ros-controls/ros2_control.git src/ros2_control
+git clone --branch=foxy https://github.com/ros-controls/ros2_controllers.git src/ros2_controllers
 ```
 
 Then you can chose to clone the next packages:
