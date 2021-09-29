@@ -64,7 +64,7 @@ Then you can chose to clone the next packages:
 git clone --branch=ros2 https://github.com/ros-perception/vision_msgs.git src/vision_msgs
 git clone --branch=ros2 https://github.com/ros-drivers/ackermann_msgs.git src/ackermann_msgs
 git clone --branch=release/foxy/control_msgs https://github.com/ros-gbp/control_msgs-release.git src/control_msgs
-git clone --branch=release/foxy/angleshttps://github.com/ros2-gbp/angles-release.git src/angles
+git clone --branch=release/foxy/angles https://github.com/ros2-gbp/angles-release.git src/angles
 git clone --branch=foxy-devel https://github.com/ros-controls/realtime_tools.git src/realtime_tools
 ```
 
