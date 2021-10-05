@@ -75,6 +75,22 @@ rosinstall_generator vision_msgs ackermann_msgs control_msgs angles realtime_too
 vcs import src < deps.repos
 ```
 
+<details>
+<summary>Webots build from sources ?</summary>
+
+You will need to be able to launch Webots from terminal.
+
+Thus add the following at the beginning of `PATH`:
+```
+C:\msys64\home\user_name\webots\msys64\mingw64\bin
+C:\msys64\mingw64\bin
+C:\msys64\usr\bin
+```
+
+After sourcing the .bat files of your ROS distribution, you will have to put again `C:\msys64\mingw64\bin` at the beginning of the `PATH` as your distribution might link to another `Qt5Widgets.dll`.
+
+</details>
+
 ### macOS
 ```bash
 source ~/ros2/local_setup.zsh
