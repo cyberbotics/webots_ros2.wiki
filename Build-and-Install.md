@@ -80,14 +80,10 @@ vcs import src < deps.repos
 
 You will need to be able to launch Webots from terminal.
 
-Thus add the following at the beginning of `PATH`:
+After sourcing the .bat file of your ROS distribution, you will have to add the following at the beginning of `PATH as your distribution might link to another `Qt5Widgets.dll` and msys64 might link to another python version:
 ```
-C:\msys64\home\user_name\webots\msys64\mingw64\bin
-C:\msys64\mingw64\bin
-C:\msys64\usr\bin
+set PATH=C:\msys64\home\user\webots\msys64\mingw64\bin;C:\Python38\;C:\Python38\Scripts\;C:\msys64\mingw64\bin;C:\msys64\usr\bin;C:\Users\user\AppData\Roaming\Python\Python38\Scripts;%PATH%
 ```
-
-After sourcing the .bat files of your ROS distribution, you will have to put again `C:\msys64\mingw64\bin` at the beginning of the `PATH` as your distribution might link to another `Qt5Widgets.dll`.
 
 </details>
 
