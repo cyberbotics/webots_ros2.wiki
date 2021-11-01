@@ -8,7 +8,7 @@ Install `webots_ros2` package using a package manager:
 ```bash
 sudo apt-get install ros-$ROS_DISTRO-webots-ros2
 ```
-## Try Demo
+## Try the Demo
 
 There are many demos and examples shipped within the `webots_ros2` package, but you can try for example: 
 ```bash
