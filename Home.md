@@ -23,6 +23,16 @@ Some of the key features of Webots include:
 - [References](https://github.com/cyberbotics/webots_ros2/wiki/References)
 
 
+## Branches
+
+This repository contains several main branches:
+- [master](https://github.com/cyberbotics/webots_ros2) should match the [webots master](https://github.com/cyberbotics/webots) branch.
+- [develop](https://github.com/cyberbotics/webots_ros2/tree/develop) should march the [webots develop](https://github.com/cyberbotics/webots/tree/develop) branch.
+- [foxy](https://github.com/cyberbotics/webots_ros2/tree/foxy) corresponds to the released [foxy packages](https://index.ros.org/p/webots_ros2/github-cyberbotics-webots_ros2/#foxy).
+- [rolling](https://github.com/cyberbotics/webots_ros2/tree/foxy) corresponds to the released [foxy packages](https://index.ros.org/p/webots_ros2/github-cyberbotics-webots_ros2/#rolling).
+
+
+
 ## Contact us / Technical support
 For questions about this package or Webots in general, get in touch with the developers on [Discord](https://discord.gg/fyPuMM4).
 
