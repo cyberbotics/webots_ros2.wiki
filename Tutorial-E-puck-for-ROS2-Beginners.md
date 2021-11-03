@@ -53,11 +53,13 @@ Notice in the image above, there are 8 LEDs as well-positioned around the robot.
 LEDs `led0`, `led2`, `led4` and `led6` can be only turned on or off, while LEDs `led1`, `led3`, `led5` and `led7` have controllable RGB components.
 Therefore, in the case of binary LEDs, you can test them as:
 ``` 
-ros2 topic pub /led0 std_msgs/Bool '{ "data": true }'
+ros2 topic pub /led0 std_msgs/UInt32 '{ "data": 1 }'
+ros2 topic pub /led0 std_msgs/UInt32 '{ "data": 0 }'
 ```
 and RGB as:
 ```
-ros2 topic pub /led1 std_msgs/ColorRGBA '{ "r": 1, "g": 1, "b": 0, "a": 0 }'
+ros2 topic pub /led1 std_msgs/Uint32 '{ "data": 0xFF0000 }'
+ros2 topic pub /led1 std_msgs/Uint32 '{ "data": 0x000000 }'
 ```
 where 3 lower bytes of Int32 represent 3 bytes of R, G, and B components.
 
