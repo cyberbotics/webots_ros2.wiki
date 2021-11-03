@@ -57,7 +57,7 @@ ros2 topic pub /led0 std_msgs/Bool '{ "data": true }'
 ```
 and RGB as:
 ```
-ros2 topic pub /led1 std_msgs/Int32 '{ "data": 0xFF0000 }'
+ros2 topic pub /led1 std_msgs/ColorRGBA '{ "r": 1, "g": 1, "b": 0, "a": 0 }'
 ```
 where 3 lower bytes of Int32 represent 3 bytes of R, G, and B components.
 
