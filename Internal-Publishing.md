@@ -13,7 +13,7 @@ git push origin 1.0.0
 
 > Use `pip3 install bloom` to install bloom.
 
-Launch bloom release to update the content of the [webots_ros2-release](https://github.com/cyberbotics/webots_ros2-release) repo. Here is an example for Foxy but the same procedure is valid for other versions of ROS (e.g. Eloquent), we ask for the `webots_ros2` package because this is the root package.
+Launch bloom release to update the content of the [webots_ros2-release](https://github.com/cyberbotics/webots_ros2-release) repo. Here is an example for Foxy but the same procedure is valid for other versions of ROS (e.g., Galaxy), we ask for the `webots_ros2` package because this is the root package.
 ```
 bloom-release --rosdistro foxy webots_ros2 --edit
 ```
@@ -30,6 +30,11 @@ You can say yes to all the default options (except for last one), which should b
 * **Release Repository Push URL:** None (This indicates that the default release url should be used.)
 * **Releasing complete, push to release repository?**: Y
 * **Would you like to create an OAuth token now**: **n**
+
+**Note**: if it doesn't ask for the release repository url, you can enforce it with:
+```
+bloom-release --rosdistro galactic webots_ros2 --edit --override-release-repository-url https://github.com/cyberbotics/webots_ros2-release.git
+```
 
 ### ROS-Distro update
 Create a PR on https://github.com/ros/rosdistro (the diff is shown at the end of the `bloom-release` procedure).
