@@ -38,7 +38,7 @@ bloom-release --rosdistro galactic webots_ros2 --edit --override-release-reposit
 
 **Note**: new command to use (confirm it works):
 ```
-bloom-release -r galactic --pull-request-only webots_ros2 --override-release-repository-url https://github.com/ros2-gbp/webots_ros2-release
+bloom-release -r galactic -t master --pull-request-only webots_ros2 --override-release-repository-url https://github.com/ros2-gbp/webots_ros2-release
 ```
 
 
