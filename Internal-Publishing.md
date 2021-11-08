@@ -36,6 +36,12 @@ You can say yes to all the default options (except for last one), which should b
 bloom-release --rosdistro galactic webots_ros2 --edit --override-release-repository-url https://github.com/cyberbotics/webots_ros2-release.git
 ```
 
+**Note**: new command to use (confirm it works):
+```
+bloom-release -r galactic --pull-request-only webots_ros2 --override-release-repository-url https://github.com/ros2-gbp/webots_ros2-release
+```
+
+
 ### ROS-Distro update
 Create a PR on https://github.com/ros/rosdistro (the diff is shown at the end of the `bloom-release` procedure).
 
