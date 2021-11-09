@@ -15,14 +15,14 @@ git push origin 1.0.0
 
 Launch bloom release to update the content of the [webots_ros2-release](https://github.com/cyberbotics/webots_ros2-release) repo. Here is an example for Foxy but the same procedure is valid for other versions of ROS (e.g., Galaxy), we ask for the `webots_ros2` package because this is the root package.
 ```
-bloom-release -r foxy --pull-request-only webots_ros2 --override-release-repository-url https://github.com/ros2-gbp/webots_ros2-release.git
+bloom-release -r foxy webots_ros2 --override-release-repository-url https://github.com/ros2-gbp/webots_ros2-release.git
 ```
 You can say yes to all the default options (except for last one), which should be:
 * **Repository Name:** webots_ros2
 * **Upstream Repository URI:** https://github.com/cyberbotics/webots_ros2.git
 * **Upstream VCS Type:** git
 * **Version:** should match the version, e.g, 1.0.1 (or `{auto}`)
-* **Release Tag:** [master, foxy, eloquent, or hash]
+* **Release Tag:** [master, foxy, eloquent, or hash] (or it can also be a tag such as 1.0.1)
 * **Upstream Devel Branch:** master
 * **ROS Distro:** foxy
 * **Patches Directory:** None
