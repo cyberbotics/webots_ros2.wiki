@@ -22,7 +22,7 @@ You can say yes to all the default options (except for last one), which should b
 * **Upstream Repository URI:** https://github.com/cyberbotics/webots_ros2.git
 * **Upstream VCS Type:** git
 * **Version:** should match the version, e.g, 1.0.1 (or `{auto}`)
-* **Release Tag:** should be the same than `Version`
+* **Release Tag:** [master, foxy, eloquent, or hash]
 * **Upstream Devel Branch:** master
 * **ROS Distro:** foxy
 * **Patches Directory:** None
