@@ -6,4 +6,4 @@ This launcher simply start Webots.
 
 
 ### class webots_ros2_core.webots_launcher.WebotsLauncher(\*args: Any, \*\*kwargs: Any)
-Bases: `launch.actions.`
+Bases: `launch.actions.ExecuteProcess`
