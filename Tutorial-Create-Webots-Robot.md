@@ -1,6 +1,10 @@
 Webots offers a huge number of high-quality premade robot models.
 However, if you want to create a new one from scratch for your ROS 2 application then you can follow this tutorial.
 
+You have the choice to either [build by yourself](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Create-Webots-Robot#build-the-robot) a simple robot or directly [download it here](./assets/tutorialCreateWebotsRobot/my_world.zip).
+
+In case you download the world file, open it in Webots and take a look how the robot is composed. Then you can directly jump to part [Launch the driver node](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Create-Webots-Robot#launch-the-driver-node).
+
 # Build the robot
 
 ## Create the simulation world in Webots
@@ -56,7 +60,7 @@ Also set the roughness to 1 and metalness to 0 to have a better visual aspect.
 Expand the `Shape` node, select `geometry` and add a `Cylinder` node.
 In the `Cylinder` node set the height to `0.08` and the radius to `0.045`.
 Click on the `Cylinder` node and in the `DEF` field (under the scene tree) type `BODY`.
-This mechanism of Webots will permit us to reuse the parameters of this cylinder later.
+This mechanism of Webots will permit you to reuse the parameters of this cylinder later.
 
 You should have the following setup at this point:
 
@@ -84,11 +88,11 @@ Select `Robot` > `children` and then add a `HingeJoint` node.
 ![hinge_joint](./assets/tutorialCreateWebotsRobot/hinge_joint.png)
 
 Then select `jointParameters` and add a `HingeJointParameters` node.
-Select `device`, add a `RotationalMotor` node and then configure the `HingeJointParameters` add `RotationalMotor` nodes like below.
+Select `device`, add a `RotationalMotor` node and then configure the `HingeJointParameters` and `RotationalMotor` nodes like below.
 
 ![left_motor](./assets/tutorialCreateWebotsRobot/left_motor.png)
 
-This will indicate around which `axis` the wheel should rotate and the `anchor` indicates an offset.
+`axis` will indicate around which axis the wheel should rotate and `anchor` indicates an offset.
 Next select `endPoint`, add a `Solid` node and set it up like here in a similar manner you did for the body of the robot:
 
 ![left_wheel_solid](./assets/tutorialCreateWebotsRobot/left_wheel_solid.png)
@@ -123,7 +127,7 @@ Do not forget to save your file with `Ctrl+S`.
 
 ![robot_body_wheel](./assets/tutorialCreateWebotsRobot/robot_body_wheel.png)
 
-## Adding sensors
+## Add sensors to your robot
 
 Your robot is now able to move but it will not be able to avoid obstacle.
 
@@ -148,6 +152,7 @@ You should see two white lines per sensor in a horizontal plan in front of your 
 ![Sensor_view_ray](./assets/tutorialCreateWebotsRobot/Sensor_view_ray.png)
 
 Perfect, your robot is ready! Do not forget to save your world with `Ctrl+S`.
+You can check your implementation by downloading [here](./assets/tutorialCreateWebotsRobot/my_world.zip) the world file.
 
 # Launch the driver node
 
