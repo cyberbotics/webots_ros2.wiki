@@ -20,7 +20,7 @@ This launch file has the same parameters as `robot_tools_launch.py`.
 > In RViz2, you may want to change `Global Options > Fixed Frame` to `odom` if you don't have a publisher publishing transforms between `odom` and `map` frames.
 
 ### Physical Robot
-This launch file starts the e-puck driver for the physical robot:
+This launch file starts the [e-puck driver](https://github.com/cyberbotics/epuck_ros2) for the physical robot:
 ```
 ros2 launch epuck_ros2 robot_launch.py
 ```

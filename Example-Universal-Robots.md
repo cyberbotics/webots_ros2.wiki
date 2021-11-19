@@ -10,14 +10,6 @@ This simulation can be started with the following launch file:
 ros2 launch webots_ros2_universal_robot robot_launch.py
 ```
 
-<details>
-<summary>before webots_ros2 1.1.2</summary>
-
-```
-ros2 launch webots_ros2_universal_robot universal_robot.launch.py
-```
-</details>
-
 This simulation contains one UR5e robot in a very simple environment.
 
 ## MoveIt2 Integration
@@ -40,43 +32,6 @@ Run the UR5e and IRB 4600 simulation in Webots using:
 ```bash
 ros2 launch webots_ros2_universal_robot multirobot_launch.py
 ```
-
-<details>
-<summary>before webots_ros2 1.1.2</summary>
-
-### universal_robot_rviz_dynamic
-
-This simulation uses a new Webots feature to export URDF.
-Therefore, you will be able to change the robot model in Webots and to see the changes in RViz.
-
-```
-ros2 launch webots_ros2_universal_robot universal_robot_rviz_dynamic.launch.py
-```
-
-> Note that the visual elements are still not supported, only the transforms will be shown.
-
-### universal_robot_multiple
-
-This simulation can be started with the following launch file:
-```
-ros2 launch webots_ros2_universal_robot universal_robot_multiple.launch.py
-```
-
-![Multiple Universal Robots](./assets/universal_robot_multiple.png)
-This simulation contains a UR3e and a UR5e robot in a simple factory environment.
-This is a very good example showcasing how to use the multi-robots support with the Webots-ROS2 interface.
-
-
-### universal_robot_lidar
-
-This world contains UR5e robot with 3D LiDAR.
-
-```bash
-ros2 launch webots_ros2_core robot_launch.py \
-    executable:=webots_robotic_arm_node \
-    world:=$(ros2 pkg prefix webots_ros2_universal_robot --share)/worlds/universal_robot_lidar.wbt
-```
-</details>
 
 ## Interact with the Robot
 ### Move the Robot
@@ -101,11 +56,6 @@ ros2 action send_goal /follow_joint_trajectory control_msgs/action/FollowJointTr
   ]
 }"
 ```
-<details>
-<summary>before webots_ros2 1.1.2</summary>
-
-Use `/follow_joint_trajectory` instead of `/ur_joint_trajectory_controller/follow_joint_trajectory` and `/UR3e/follow_joint_trajectory` instead `/UR3e/ur_joint_trajectory_controller/follow_joint_trajectory` in case more than one robot is present in the simulation.
-</details>
 
 ### Display the Joint State
 The joint state (`/joint_states` topic) can be displayed directly using the [ROS2 topic CLI](https://index.ros.org/doc/ros2/Tutorials/Introspection-with-command-line-tools) interface (if more than one robot is present in the simulation, the action name should be changed, e.g. `/UR3e/joint_states`):
