@@ -36,3 +36,7 @@ The robot will plan a trajectory and move to the position you defined.
 ![TIAGo Navigation](assets/tiago_navigation.gif)
 
 <img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="600">
+<img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="700">
+<img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="800">
+<img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="900">
+<img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="850">
