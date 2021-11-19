@@ -35,4 +35,5 @@ The robot will plan a trajectory and move to the position you defined.
 
 <img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="700">
 
+
 ![TIAGo Navigation](assets/tiago_navigation.mp4)
