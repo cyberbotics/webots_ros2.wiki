@@ -1,7 +1,9 @@
 Webots offers a huge number of high-quality premade robot models.
 However, if you want to create a new one from scratch for your ROS 2 application then you can follow this tutorial.
 
-You have the choice to either [build by yourself](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Create-Webots-Robot#build-the-robot) a simple robot or directly [download it here](./assets/tutorialCreateWebotsRobot/my_world.wbt).
+You have the choice to either [build by yourself](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Create-Webots-Robot#build-the-robot) a simple robot or directly <a href="./assets/tutorialCreateWebotsRobot/my_world.wbt" download="my_world">download it here</a>.
+
+
 
 In case you download the world file, open it in Webots and take a look how the robot is composed. Then you can directly jump to part [Launch the driver node](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Create-Webots-Robot#launch-the-driver-node).
 
