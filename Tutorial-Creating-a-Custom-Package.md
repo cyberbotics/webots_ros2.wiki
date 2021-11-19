@@ -29,7 +29,7 @@ We recommend the following project structure when creating a custom ROS 2 packag
 - The `worlds/webots_world_file.wbt` file contains the Webots world description. The file is typically created in [the Webots world editor](https://cyberbotics.com/doc/guide/the-scene-tree).
 
 ## URDF `<webots>` Tag
-An example of a Webots ROS 2 interface configuration file is provided below:
+An example of a Webots ROS 2 interface configuration file (`webots_robot_description.urdf`) is provided below:
 
 ```xml
 <?xml version="1.0" ?>
