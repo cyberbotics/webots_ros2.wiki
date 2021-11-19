@@ -34,3 +34,5 @@ Then set the initial pose by clicking on the `2D Pose Estimate` button in RViz2 
 The robot will plan a trajectory and move to the position you defined.
 
 ![TIAGo Navigation](assets/tiago_navigation.gif)
+
+<img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="100">
