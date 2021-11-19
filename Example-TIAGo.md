@@ -21,7 +21,7 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 You are now able to move the robot in the scene while the map is drawn RViz.
 
-<img src="assets/tiago_slam.gif" alt="TIAGo Slam" width="700">
+<img src="assets/tiago_slam.gif" alt="TIAGo Slam" width="800">
 
 ### TIAGo Navigation
 
@@ -33,8 +33,4 @@ ros2 launch webots_ros2_tiago robot_launch.py rviz:=true nav:=true
 Then set the initial pose by clicking on the `2D Pose Estimate` button in RViz2 and finally chose a goal position with the `Navigation2 Goal` button.
 The robot will plan a trajectory and move to the position you defined.
 
-<img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="700">
-
-<video>
-    <source src="assets/tiago_navigation.mp4" alt="TIAGo Navigation" type="video/mp4" width="700">
-</video>
+<img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="800">
