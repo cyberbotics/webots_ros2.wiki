@@ -21,7 +21,7 @@ A new empty world will be created.
 ![empty_world](./assets/tutorialCreateWebotsRobot/empty_world.png)
 
 Now you will add some light, a background and an arena.
-Press `Ctrl+Shift+A` to add an object or press the `Add` button (the 2nd button of the top toolbar, the `+` icon).
+Press `Ctrl+Shift+A` to add an object or press the `Add` button (the second button of the top toolbar, the `+` icon).
 Then use the search bar, type `TexturedBackground`, click on the corresponding object and then press the `Add` button.
 
 ![add_background](./assets/tutorialCreateWebotsRobot/add_background.png)
@@ -61,7 +61,7 @@ Click on the `Cylinder` node and in the `DEF` field (under the scene tree) type 
 
 This `DEF_USE` mechanism permit you to define the parameters of this cylinder with `DEF` and to reuse these parameters later with `USE`.
 
-Select `appearance` of the `Shape` node and add a `PBRAppearance` node.
+Select the `appearance` field of the `Shape` node and add a `PBRAppearance` node.
 Expand the `PBRAppearance` node, click on `baseColor` and chose a color for the body of your robot, so you will be able to distinguish this part.
 Also set the roughness to 1 and metalness to 0 to have a better visual aspect.
 
@@ -71,7 +71,7 @@ You should have the following setup at this point:
 
 To the `boundingObject` field of your robot add a `Transform` node.
 Set also the translation of this `Tranform` to `0 0 0.0415`.
-Inside this new node add to the `children` field the `BODY` node you defined previously (you will find it in the `USE` field).
+Inside this new node add to the `children` field the `BODY` node you defined previously (you will find it in the `USE` list).
 
 ![cylinder_DEF](./assets/tutorialCreateWebotsRobot/cylinder_DEF.png)
 
@@ -84,23 +84,23 @@ You should end with this setup for the second part of the body of your robot:
 
 ### Left wheel of the robot
 
-Now you will add the wheels to your robot.
+Now you will add the wheels to your robot so it can move.
 Let's start with the left one.
 Select `Robot` > `children` and then add a `HingeJoint` node.
 
 ![hinge_joint](./assets/tutorialCreateWebotsRobot/hinge_joint.png)
 
 Next select `jointParameters` and add a `HingeJointParameters` node.
-Select `device`, add a `RotationalMotor` node and configure the `HingeJointParameters` and `RotationalMotor` nodes like below.
+Select `device`, add a `RotationalMotor` node and configure the `HingeJointParameters` and `RotationalMotor` nodes in the same it is depicated below.
 
 ![left_motor](./assets/tutorialCreateWebotsRobot/left_motor.png)
 
-`axis` will indicate around which axis the wheel should rotate and `anchor` indicates an offset between the axis and the base of the robot.
+`axis` will indicate around which axis the wheel should rotate and `anchor` indicates an offset between the axis of the wheel and the base of the robot.
 Select `endPoint`, add a `Solid` node and set it up like here in a similar manner you did for the body of the robot:
 
 ![left_wheel_solid](./assets/tutorialCreateWebotsRobot/left_wheel_solid.png)
 
-Change the name to `left wheel` and add to the `boundingObject` a `WHEEL` node (you will find it again in the `USE` field).
+Change the name to `left wheel` and add to the `boundingObject` a `WHEEL` node (you will find it again in the `USE` list).
 Add to your `endPoint Solid` a `Physics` node to its field `physics` once again in order to enable the collisions.
 You should end with the following for the `endPoint Solid` node.
 
@@ -110,6 +110,7 @@ You should end with the following for the `endPoint Solid` node.
 
 Creating the second wheel is easier as you can use the `DEF-USE` mechanism of Webots.
 Select `Robot` > `children` > `HingeJoint` and add a `HingeJoint` node.
+
 You have to select the first `HingeJoint` in order to have the second `HingeJoint` below.
 This will enable to correctly benefit of the `DEF-USE` mechanism as you can only have a `USE` if there is a corresponding `DEF` defined above in the scene tree.
 
