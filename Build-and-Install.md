@@ -20,9 +20,9 @@ source /opt/ros/$ROS_DISTRO/local_setup.bash
 
 # Retrieve the sources
 cd /path/to/ros2_ws
-git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
+git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
-# Check dependencies
+# Install dependencies
 rosdep update
 rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 
@@ -39,7 +39,12 @@ C:\opt\ros\foxy\x64\setup.bat
 
 # Retrieve the sources
 cd /path/to/ros2_ws
-git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
+git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
+
+# Install dependencies
+pip install rosinstall_generator
+rosinstall_generator --deps-only --deps --from-path=src --exclude-path=C:\opt\ros\foxy\x64 > deps.repos
+vcs import src < deps.repos
 
 # Building packages
 colcon build
@@ -48,34 +53,8 @@ colcon build
 call install\local_setup.bat
 ```
 
-#### Dependencies
-
-On Windows, you have to compile dependencies manually.
-
-If you use Foxy you have to clone the following:
-```
-git clone --branch=foxy https://github.com/ros-controls/ros2_control.git src/ros2_control
-git clone --branch=foxy https://github.com/ros-controls/ros2_controllers.git src/ros2_controllers
-```
-
-Then you can chose to clone the next packages:
-```
-git clone --branch=ros2 https://github.com/ros-perception/vision_msgs.git src/vision_msgs
-git clone --branch=ros2 https://github.com/ros-drivers/ackermann_msgs.git src/ackermann_msgs
-git clone --branch=release/foxy/control_msgs https://github.com/ros-gbp/control_msgs-release.git src/control_msgs
-git clone --branch=release/foxy/angles https://github.com/ros2-gbp/angles-release.git src/angles
-git clone --branch=foxy-devel https://github.com/ros-controls/realtime_tools.git src/realtime_tools
-```
-
-Otherwise, the `rosinstall_generator` tool can help us:
-```
-pip install rosinstall_generator
-rosinstall_generator vision_msgs ackermann_msgs control_msgs angles realtime_tools --rosdistro ${ROS_DISTRO} > deps.repos
-vcs import src < deps.repos
-```
-
 <details>
-<summary>Webots build from sources ?</summary>
+<summary>Webots build from sources?</summary>
 
 You will need to be able to launch Webots from terminal.
 
