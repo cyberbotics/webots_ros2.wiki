@@ -9,9 +9,6 @@ You will see that Webots uses a standard ROS2 interface that can be used with th
 
 ```bash
 sudo apt install ros-foxy-turtlebot3-navigation2
-
-# Patch the `turtlebot3_navigation2` package
-sudo sed -i 's/nav2\_bringup\_launch.\py/bringup\_launch.\py/g' /opt/ros/foxy/share/turtlebot3_navigation2/launch/navigation2.launch.py
 ```
 
 <details>

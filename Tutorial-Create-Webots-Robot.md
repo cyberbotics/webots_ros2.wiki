@@ -5,7 +5,7 @@ You have the choice to either [build by yourself](https://github.com/cyberbotics
 
 In case you download the world file, open it in Webots and take a look how the robot is composed. Then you can directly jump to part [Launch the driver node](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Create-Webots-Robot#launch-the-driver-node).
 
-Be aware: this tutorial has been made in the version R2022a of Webots with axis `Z` up.
+> NOTE: This tutorial has been made in the version R2022a of Webots with axis `Z` up.
 With older versions the positions, rotations and axis for the motors will not be the same.
 
 # Build the robot

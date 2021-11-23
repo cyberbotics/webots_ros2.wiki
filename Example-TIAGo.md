@@ -30,7 +30,7 @@ Run the launch file of the TIAGo with the following options:
 ros2 launch webots_ros2_tiago robot_launch.py rviz:=true nav:=true
 ```
 
-Then set the initial pose by clicking on the `2D Pose Estimate` button in RViz2 and finally chose a goal position with the `Navigation2 Goal` button.
-The robot will plan a trajectory and move to the position you defined.
+Then set the initial pose by clicking on the `2D Pose Estimate` button in RViz2 and finally choose a goal position with the `Navigation2 Goal` button.
+The robot will plan a trajectory and move to the pose you defined.
 
 <img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="800">
