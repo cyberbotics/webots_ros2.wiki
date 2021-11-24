@@ -35,10 +35,10 @@ source install/local_setup.bash
 
 #### Windows
 ```bash
-C:\opt\ros\foxy\x64\setup.bat
+call C:\opt\ros\foxy\x64\setup.bat
 
 # Retrieve the sources
-cd /path/to/ros2_ws
+cd \path\to\ros2_ws
 git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Install dependencies
