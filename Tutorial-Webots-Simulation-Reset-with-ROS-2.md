@@ -12,7 +12,7 @@ def generate_launch_description():
             {'robot_description': robot_description }
         ],
 
-        # The following line is important
+        # The following line is important!
         # Every time one resets the simulation the controller is automatically respawned
         respawn=True
     )
@@ -55,6 +55,7 @@ def generate_launch_description():
             {'robot_description': robot_description }
         ],
 
+        # The following line is important!
         # Every time one resets the simulation the controller is automatically respawned
         respawn=True
     )
@@ -71,6 +72,7 @@ def generate_launch_description():
             )
         ),
 
+        # The following line is important!
         # This event respawns ros2_controllers on the `driver` node shutdown.
         launch.actions.RegisterEventHandler(
             event_handler=launch.event_handlers.OnProcessExit(
