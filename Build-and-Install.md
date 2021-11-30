@@ -57,7 +57,7 @@ colcon build
 call install\local_setup.bat
 ```
 
-> Note: The MoveIt2 and Navigation2 dependencies will not be installed with the procedure above. Therefore, to run `webots_ros2` examples with MoveIt2 and Navigation2 dependencies you have to make sure to handle the installation manually.
+> Note: The MoveIt2 and Navigation2 dependencies will not be installed with the procedure above. Therefore, to run `webots_ros2` examples with MoveIt2 and Navigation2 dependencies you have to make sure to manage these dependencies.
 
 <details>
 <summary>Webots build from sources?</summary>
