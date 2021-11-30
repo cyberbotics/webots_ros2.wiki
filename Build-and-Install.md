@@ -34,16 +34,20 @@ source install/local_setup.bash
 ```
 
 #### Windows
+
+Make sure to run the following commands from the `x64 Native Tools Command Prompt for VS 2019` as an Administrator:
 ```bash
-call C:\opt\ros\foxy\x64\setup.bat
+# Install pip dependencies
+pip install rosinstall_generator colcon-common-extensions lark
+
+call C:\dev\ros2_foxy\local_setup.bat
 
 # Retrieve the sources
 cd \path\to\ros2_ws
 git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
-# Install dependencies
-pip install rosinstall_generator
-rosinstall_generator --deps-only --deps --from-path=src --exclude-path=C:\opt\ros\foxy\x64 > deps.repos
+# Install ROS 2 dependencies
+rosinstall_generator --deps-only --deps --from-path=src --exclude-path=C:\dev\ros2_foxy --exclude=moveit > deps.repos
 vcs import src < deps.repos
 
 # Building packages
@@ -52,6 +56,8 @@ colcon build
 # Source this workspace (careful when also sourcing others)
 call install\local_setup.bat
 ```
+
+> Note: The MoveIt2 and Navigation2 dependencies will not be installed with the procedure above. Therefore, to run `webots_ros2` examples with MoveIt2 and Navigation2 dependencies you have to make sure to handle the installation manually.
 
 <details>
 <summary>Webots build from sources?</summary>
