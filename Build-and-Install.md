@@ -79,6 +79,10 @@ source ~/ros2/local_setup.zsh
 cd /path/to/ros2_ws
 git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
+# Install ROS 2 dependencies
+rosinstall_generator --deps-only --deps --from-path=src --exclude-path=$HOME/ros2_foxy/ros2-osx --exclude=moveit > deps.repos
+vcs import src < deps.repos
+
 # Building packages
 colcon build
 
