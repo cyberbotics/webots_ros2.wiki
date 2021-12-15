@@ -38,7 +38,7 @@ source install/local_setup.bash
 Make sure to run the following commands from the `x64 Native Tools Command Prompt for VS 2019` as an Administrator:
 ```bash
 # Install pip dependencies
-pip install rosinstall_generator colcon-common-extensions lark
+pip install rosinstall_generator colcon-common-extensions lark vcstool
 
 call C:\dev\ros2_foxy\local_setup.bat
 
