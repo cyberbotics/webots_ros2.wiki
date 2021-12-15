@@ -77,7 +77,7 @@ source ~/ros2/local_setup.zsh
 
 # Retrieve the sources
 cd /path/to/ros2_ws
-git clone --recurse-submodules -b $ROS_DISTRO https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
+git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Building packages
 colcon build
