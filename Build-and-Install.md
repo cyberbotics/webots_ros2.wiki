@@ -75,7 +75,7 @@ set PATH=C:\msys64\home\user\webots\msys64\mingw64\bin;C:\Python38\;C:\Python38\
 ### macOS
 ```bash
 # Install pip dependencies
-pip install rosinstall_generator colcon-common-extensions lark vcstool
+pip3 install rosinstall_generator colcon-common-extensions lark vcstool
 
 # Source ROS 2 environment
 source ~/ros2_foxy/ros2-osx/local_setup.zsh
