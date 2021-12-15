@@ -40,6 +40,7 @@ Make sure to run the following commands from the `x64 Native Tools Command Promp
 # Install pip dependencies
 pip install rosinstall_generator colcon-common-extensions lark vcstool
 
+# Source ROS 2 environment
 call C:\dev\ros2_foxy\local_setup.bat
 
 # Retrieve the sources
@@ -73,7 +74,11 @@ set PATH=C:\msys64\home\user\webots\msys64\mingw64\bin;C:\Python38\;C:\Python38\
 
 ### macOS
 ```bash
-source ~/ros2/local_setup.zsh
+# Install pip dependencies
+pip install rosinstall_generator colcon-common-extensions lark vcstool
+
+# Source ROS 2 environment
+source ~/ros2_foxy/ros2-osx/local_setup.zsh
 
 # Retrieve the sources
 cd /path/to/ros2_ws
