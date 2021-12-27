@@ -119,12 +119,6 @@ find_package(rclcpp REQUIRED)
 find_package(pluginlib REQUIRED)
 find_package(webots_ros2_driver REQUIRED)
 
-# Include the Webots header files
-list(GET webots_ros2_driver_INCLUDE_DIRS 0 webots_ros2_driver_INCLUDE)
-include_directories(
-  ${webots_ros2_driver_INCLUDE}/webots/cpp
-)
-
 # Export the plugin configuration file
 pluginlib_export_plugin_description_file(webots_ros2_driver webots_ros2_plugin_example.xml)
 
