@@ -5,5 +5,5 @@ Instead, you should edit the Python files or the \*.rst files.
 This launcher simply start Webots.
 
 
-### class webots_ros2_core.webots_launcher.WebotsLauncher(\*args: Any, \*\*kwargs: Any)
+### _class_ webots_ros2_core.webots_launcher.WebotsLauncher(\*args: Any, \*\*kwargs: Any)
 Bases: `launch.actions.ExecuteProcess`

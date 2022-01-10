@@ -9,7 +9,7 @@ We created a collection of Python modules that read a Webots node description an
 Robot device.
 
 
-### class webots_ros2_core.devices.robot_device.RobotDevice(node, device_key, wb_device, params=None)
+### _class_ webots_ros2_core.devices.robot_device.RobotDevice(node, device_key, wb_device, params=None)
 Bases: `webots_ros2_core.devices.device.Device`
 
 ROS2 wrapper for Webots Robot node.
@@ -27,7 +27,7 @@ Kwargs:
 
     params (dict): Dictionary with configuration options in format of:
 
-    ```
+    ```default
     dict: {
         'publish_robot_description': bool,  # Whether to publish robot description (default True)
         'publish_base_footprint': bool,     # Whether to publish `base_footprint` link (default False)
@@ -39,7 +39,7 @@ Kwargs:
 LED device.
 
 
-### class webots_ros2_core.devices.led_device.LEDDevice(node, device_key, wb_device, params=None)
+### _class_ webots_ros2_core.devices.led_device.LEDDevice(node, device_key, wb_device, params=None)
 Bases: `webots_ros2_core.devices.device.Device`
 
 ROS2 wrapper for Webots LED node.
@@ -57,7 +57,7 @@ Kwargs:
 
     params (dict): Dictionary with configuration options in format of:
 
-    ```
+    ```default
     dict: {
         'topic_name': str,  # ROS topic name (default will generated from the sensor name)
     }
@@ -68,7 +68,7 @@ Kwargs:
 Webots generic sensor device wrapper for ROS2.
 
 
-### class webots_ros2_core.devices.sensor_device.SensorDevice(node, device_key, wb_device, params=None)
+### _class_ webots_ros2_core.devices.sensor_device.SensorDevice(node, device_key, wb_device, params=None)
 Bases: `webots_ros2_core.devices.device.Device`
 
 ROS2 wrapper for Webots sensor nodes.
@@ -81,7 +81,7 @@ Kwargs:
 
     params (dict): Dictionary with configuration options in format of:
 
-    ```
+    ```default
     dict: {
         'topic_name': str,      # ROS topic name (default will generated from the sensor name)
         'timestep': int,        # Publish period in ms (default is equal to robot's timestep)
@@ -96,7 +96,7 @@ Kwargs:
 Lidar device.
 
 
-### class webots_ros2_core.devices.lidar_device.LidarDevice(node, device_key, wb_device, params=None)
+### _class_ webots_ros2_core.devices.lidar_device.LidarDevice(node, device_key, wb_device, params=None)
 Bases: `webots_ros2_core.devices.sensor_device.SensorDevice`
 
 ROS2 wrapper for Webots Lidar node.
@@ -115,7 +115,7 @@ Kwargs:
 
     params (dict): Inherited from SensorDevice + the following:
 
-    ```
+    ```default
     dict: {
         'noise': int,       # Maximum sensor noise used to compensate the maximum range (default 0.01)
         'timestep': int,    # Publish period in ms (default 128ms)
@@ -131,7 +131,7 @@ Kwargs:
 Webots DistanceSensor device wrapper for ROS2.
 
 
-### class webots_ros2_core.devices.distance_sensor_device.DistanceSensorDevice(node, device_key, wb_device, params=None)
+### _class_ webots_ros2_core.devices.distance_sensor_device.DistanceSensorDevice(node, device_key, wb_device, params=None)
 Bases: `webots_ros2_core.devices.sensor_device.SensorDevice`
 
 ROS2 wrapper for Webots DistanceSensor node.
@@ -154,7 +154,7 @@ Kwargs:
 Webots Accelerometer, Gyro and InertialUnit devices wrapper for ROS2.
 
 
-### class webots_ros2_core.devices.imu_device.ImuDevice(node, device_key, wb_device, params=None)
+### _class_ webots_ros2_core.devices.imu_device.ImuDevice(node, device_key, wb_device, params=None)
 Bases: `webots_ros2_core.devices.sensor_device.SensorDevice`
 
 ROS2 wrapper for Webots Accelerometer, Gyro and InertialUnit node.
@@ -182,7 +182,7 @@ Kwargs:
 Webots LightSensor device wrapper for ROS2.
 
 
-### class webots_ros2_core.devices.light_sensor_device.LightSensorDevice(node, device_key, wb_device, params=None)
+### _class_ webots_ros2_core.devices.light_sensor_device.LightSensorDevice(node, device_key, wb_device, params=None)
 Bases: `webots_ros2_core.devices.sensor_device.SensorDevice`
 
 ROS2 wrapper for Webots LightSensor node.
