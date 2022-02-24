@@ -1,14 +1,14 @@
 Webots offers a huge number of high-quality premade robot models.
 However, if you want to create a new one from scratch for your ROS 2 application then you can follow this tutorial.
 
-You have the choice to either [build by yourself](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Create-Webots-Robot#build-the-robot) a simple robot or directly [download it here](./assets/tutorialCreateWebotsRobot/my_world.wbt).
-
-In case you download the world file, open it in Webots and take a look how the robot is composed. Then you can directly jump to part [Launch the driver node](https://github.com/cyberbotics/webots_ros2/wiki/Tutorial-Create-Webots-Robot#launch-the-driver-node).
+In case you want to use a URDF or Xacro file check this [tutorial](Using-URDF-or-Xacro).
 
 > NOTE: This tutorial has been made in the version R2022a of Webots with axis `Z` up.
 With older versions the positions, rotations and axis for the motors will not be the same.
 
 # Build the robot
+
+A tutorial on how to create a custom Webots - ROS 2 package using this robot can be found on the [official ROS 2 documentation](https://docs.ros.org/en/foxy/Tutorials/Simulators/Webots/Setting-up-a-Robot-Simulation-Webots.html).
 
 ## Create the simulation world in Webots
 
@@ -156,7 +156,7 @@ You should see two white lines per sensor in a horizontal plan in front of your 
 ![Sensor_view_ray](./assets/tutorialCreateWebotsRobot/Sensor_view_ray.png)
 
 Perfect, your robot is ready! Do not forget to save your world with `Ctrl+S`.
-You can check your implementation by downloading [here](./assets/tutorialCreateWebotsRobot/my_world.wbt) the world file.
+You can check your implementation by downloading [here](./assets/tutorialCreateWebotsRobot/my_world.wbt) the world file with the robot inside.
 
 # Launch the driver node
 
