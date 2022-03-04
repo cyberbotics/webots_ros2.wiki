@@ -3,6 +3,18 @@
 This package provides an interface between ROS 2 and the [UR3e, UR5e, and UR10e simulation models](https://cyberbotics.com/doc/guide/ure) of the [Universal Robots](https://www.universal-robots.com) running in Webots.
 It includes several simulations of these robots.
 
+> Notes: If you are using the `develop` branch, make sure to check the `With the develop branch` panels.
+
+<details>
+<summary>With the develop branch</summary>
+
+These examples are using the URDF spawning feature from [The Ros2Supervisor node](Tutorial-Ros2Supervisor), thus there is a slight "freeze" at the beginning of the simulations as the `Ros2Supervisor` has to spawn the UR5e robot.
+
+The `UR5e Simple Example` and the `MoveIt2 Integration` examples require to use two launch files to start the simulation instead of one with the `master` branch. The first one starts Webots with the chosen world while the second spawns the robot and starts the ROS 2 nodes.
+
+All the others commands can be used as they are.
+</details>
+
 ## UR5e Simple Example
 
 This simulation contains one UR5e robot in a very simple environment.
@@ -10,6 +22,20 @@ This simulation can be started with the following launch file:
 ```
 ros2 launch webots_ros2_universal_robot robot_launch.py
 ```
+
+<details>
+<summary>With the develop branch</summary>
+
+The simulation can be started with the following launch file:
+```
+ros2 launch webots_ros2_universal_robot robot_world_launch.py
+```
+
+The robot can be spawned and the ROS 2 nodes started with:
+```
+ros2 launch webots_ros2_universal_robot robot_nodes_launch.py
+```
+</details>
 
 ### Move the UR5e Robot
 The `/ur_joint_trajectory_controller/follow_joint_trajectory` action server can be tested directly using the [ROS2 action CLI](https://index.ros.org/doc/ros2/Tutorials/Introspection-with-command-line-tools) interface to move the robot:
@@ -41,6 +67,21 @@ Run the following launch file to test it:
 ```bash
 ros2 launch webots_ros2_universal_robot moveit_demo_launch.py
 ```
+
+<details>
+<summary>With the develop branch</summary>
+
+The simulation can be started with the following launch file:
+```
+ros2 launch webots_ros2_universal_robot robot_world_launch.py
+```
+
+The robot can be spawned and the ROS 2 nodes started with:
+```
+ros2 launch webots_ros2_universal_robot robot_moveit_nodes_launch.py
+```
+</details>
+
 Then you will be able to move the robotic arm in RViz and press `Plan & Execute` to see the same movement in the Webots simulation.
 
 ![Universal Robot Image](./assets/universal_robot_RViz.png)

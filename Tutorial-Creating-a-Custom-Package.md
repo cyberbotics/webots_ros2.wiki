@@ -41,7 +41,7 @@ An example of a Webots ROS 2 interface configuration file (`webots_robot_descrip
        <!-- If a ROS 2 interface for a device is not explicitly configured (e.g. update rate, topic name, and frame name) then configuration will be assumed. -->
        <!-- The ROS 2 interface configuration is specified within a <device> tag. -->
        <!-- * The `reference` attribute matches the Webots device `name` parameter. -->
-       <!-- * The configuration under the <ros> tag is a ROS 2 specific device configuration. --> 
+       <!-- * The configuration under the <ros> tag is a ROS 2 specific device configuration. -->
         <device reference="LDS-01">
             <ros>
                 <topicName>/scan</topicName>
@@ -85,6 +85,9 @@ An example of a Webots ROS 2 interface configuration file (`webots_robot_descrip
 
 ## Launch File
 In the following launch file, we provide an explanation of the most often used elements in Webots ROS 2 simulations:
+
+> Notes: With the `develop` branch, another node named `Ros2Supervisor` has to be started with the `WebotsLauncher` process.
+
 ```py
 import os
 import pathlib
@@ -109,14 +112,20 @@ def generate_launch_description():
         world=os.path.join(package_dir, 'worlds', 'webots_world_file.wbt')
     )
 
+    # The Ros2Supervisor node is a special node interacting with the simulation.
+    # For example, it publishes the /clock topic of the simulation or permits to spawn robot from URDF files.
+    # By default, its respawn option is set at True.
+    ros2_supervisor = Ros2SupervisorLauncher() # Only with the develop branch!
+
     # The node which interacts with a robot in the Webots simulation is located in the `webots_ros2_driver` package under name `driver`.
     # It is necessary to run such a node for each robot in the simulation.
-    # Typically, we provide it the `robot_description` parameters from a URDF file and `ros2_control_params` from the `ros2_control` configuration file.
+    # Typically, we provide it the `robot_description` parameters from a URDF file, `set_robot_state_publisher` in order to let the node give the URDF generated from Webots to the `robot_state_publisher` and `ros2_control_params` from the `ros2_control` configuration file.
     webots_robot_driver = Node(
         package='webots_ros2_driver',
         executable='driver',
         parameters=[
-            {'robot_description': robot_description},
+            {'robot_description': robot_description,
+             'set_robot_state_publisher': True},
             ros2_control_params
         ],
     )
@@ -138,6 +147,9 @@ def generate_launch_description():
 
         # Start the Webots node
         webots,
+
+        # Start the Ros2Supervisor node
+        ros2_supervisor, # Only with the develop branch!
 
         # Start the Webots robot driver
         webots_robot_driver,
