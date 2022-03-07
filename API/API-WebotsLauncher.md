@@ -1,9 +1,0 @@
-> **Note:** _Do not edit these wiki pages as they are automatically generated from the Python docstrings._
-If you edit them, your changes will be lost.
-Instead, you should edit the Python files or the \*.rst files.
-
-This launcher simply start Webots.
-
-
-### _class_ webots_ros2_core.webots_launcher.WebotsLauncher(\*args: Any, \*\*kwargs: Any)
-Bases: `launch.actions.ExecuteProcess`

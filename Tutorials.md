@@ -12,6 +12,3 @@ List of tutorials currently available:
   - [Import your URDF robot in Webots](Tutorial-Ros2Supervisor-Import-Urdf-Robot)
   - [Refresh your URDF robot in a running simulation](Tutorial-Ros2Supervisor-Refresh-Urdf-Robot)
 - [Webots Simulation Reset with ROS 2](Tutorial-Webots-Simulation-Reset-with-ROS-2)
-- [Write ROS2 Driver](Tutorial-Write-ROS2-Driver) (deprecated)
-  - [Universal Launcher](Tutorial-Write-ROS2-Driver#universal-launcher)
-  - [Custom ROS2 Driver and Package](Tutorial-Write-ROS2-Driver#custom-ros2-driver-and-package)

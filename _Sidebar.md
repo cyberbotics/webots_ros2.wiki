@@ -14,11 +14,6 @@
   - [Import your URDF robot in Webots](Tutorial-Ros2Supervisor-Import-Urdf-Robot)
   - [Refresh your URDF robot in a running simulation](Tutorial-Ros2Supervisor-Refresh-Urdf-Robot)
 - [Webots Simulation Reset with ROS 2](Tutorial-Webots-Simulation-Reset-with-ROS-2)
-- [Write ROS2 Driver](Tutorial-Write-ROS2-Driver) (deprecated)
-  - [Universal Launcher](Tutorial-Write-ROS2-Driver#universal-launcher)
-  - [Custom ROS2 Driver and Package](Tutorial-Write-ROS2-Driver#custom-ros2-driver-and-package)
----
-- [Video tutorials by Soft illusion](https://www.youtube.com/watch?v=jU_FD1_zAqo&list=PLt69C9MnPchkP0ZXZOqmIGRTOch8o9GiQ&index=1)
 
 #### [Examples](Examples)
 - Wheeled robots
@@ -32,20 +27,33 @@
 - Drones
   - [DJI Mavic 2 Pro](Example-Mavic-2-Pro)
 
-#### [References](References) (deprecated)
-- [Devices](API-Devices)
-  - [Robot](API-Devices#robot-device)
-  - [LED](API-Devices#led-device)
-  - [Sensor](API-Devices#sensor-device)
-    - [Lidar](API-Devices#lidar-device)
-    - [Camera](API-Devices#camera-device)
-    - [DistanceSensor](API-Devices#distance-sensor-device)
-    - [IMU](API-Devices#imu-device)
-    - [LightSensor](API-Devices#light-sensor-device)
-- [WebotsNode](API-WebotsNode)
-- [WebotsLauncher](API-WebotsLauncher)
-- [JointStatePublisher](API-JointStatePublisher)
-- [Utils](API-Utils)
+---
+
+#### Deprecated `webots_ros2_core` interface
+
+#### [Tutorials](Deprecated-Tutorials)
+- [Write ROS2 Driver](Deprecated-Tutorial-Write-ROS2-Driver)
+  - [Universal Launcher](Deprecated-Tutorial-Write-ROS2-Driver#universal-launcher)
+  - [Custom ROS2 Driver and Package](Deprecated-Tutorial-Write-ROS2-Driver#custom-ros2-driver-and-package)
+
+- [Video tutorials by Soft illusion](https://www.youtube.com/watch?v=jU_FD1_zAqo&list=PLt69C9MnPchkP0ZXZOqmIGRTOch8o9GiQ&index=1)
+
+#### [References](Deprecated-References)
+- [Devices](Deprecated-API-Devices)
+  - [Robot](Deprecated-API-Devices#robot-device)
+  - [LED](Deprecated-API-Devices#led-device)
+  - [Sensor](Deprecated-API-Devices#sensor-device)
+    - [Lidar](Deprecated-API-Devices#lidar-device)
+    - [Camera](Deprecated-API-Devices#camera-device)
+    - [DistanceSensor](Deprecated-API-Devices#distance-sensor-device)
+    - [IMU](Deprecated-API-Devices#imu-device)
+    - [LightSensor](Deprecated-API-Devices#light-sensor-device)
+- [WebotsNode](Deprecated-API-WebotsNode)
+- [WebotsLauncher](Deprecated-API-WebotsLauncher)
+- [JointStatePublisher](Deprecated-API-JointStatePublisher)
+- [Utils](Deprecated-API-Utils)
+
+---
 
 #### Internal
 - [Publishing](Internal-Publishing)
