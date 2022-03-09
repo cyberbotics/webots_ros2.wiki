@@ -3,7 +3,7 @@ Since `webots_ros2` 1.1.0 the package includes the `webots_ros2_driver`. The mai
 - It allows users to configure the ROS 2 interface in URDF files.
 - It allows users to extend the interface using the [`pluginlib`](https://github.com/ros/pluginlib/tree/ros2) plugin mechanism.
 
-In this tutorial, we will explain how to create a custom plugin that utilizes the `webots_ros2_driver` plugin mechanism.
+In this tutorial, we will explain how to create a custom C++ plugin that utilizes the `webots_ros2_driver` plugin mechanism.
 
 > See the [Creating a Custom Python Plugin](Tutorial-Creating-a-Custom-Python-Plugin) tutorial for Python plugins.
 
@@ -15,7 +15,7 @@ Please take a look at the picture below to get a better idea of the plugin syste
 
 ## Plugin File Structure
 
-The tree below depicts the minimal file structure for a custom plugin. 
+The tree below depicts the minimal file structure for a custom plugin.
 
 ```
 .

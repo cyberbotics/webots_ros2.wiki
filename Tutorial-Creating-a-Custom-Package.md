@@ -86,7 +86,7 @@ An example of a Webots ROS 2 interface configuration file (`webots_robot_descrip
 ## Launch File
 In the following launch file, we provide an explanation of the most often used elements in Webots ROS 2 simulations:
 
-> Notes: With the `develop` branch, another node named `Ros2Supervisor` has to be started with the `WebotsLauncher` process.
+> Notes: With the `develop` branch, another node named [Ros2Supervisor](Tutorial-Ros2Supervisor-Node) has to be started with the `Ros2SupervisorLauncher` process for every Webots simulation.
 
 ```py
 import os
@@ -94,7 +94,8 @@ import pathlib
 import launch
 from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
-from webots_ros2_core.webots_launcher import WebotsLauncher
+from webots_ros2_driver.webots_launcher import WebotsLauncher
+from webots_ros2_driver.webots_launcher import Ros2SupervisorLauncher # Only with the develop branch!
 
 
 def generate_launch_description():
@@ -119,10 +120,12 @@ def generate_launch_description():
 
     # The node which interacts with a robot in the Webots simulation is located in the `webots_ros2_driver` package under name `driver`.
     # It is necessary to run such a node for each robot in the simulation.
-    # Typically, we provide it the `robot_description` parameters from a URDF file, `set_robot_state_publisher` in order to let the node give the URDF generated from Webots to the `robot_state_publisher` and `ros2_control_params` from the `ros2_control` configuration file.
+    # The `WEBOTS_ROBOT_NAME` has to match the robot name in the world file.
+    # Typically, we can provide it the `robot_description` parameters from a URDF file in order to configure the interface, `set_robot_state_publisher` in order to let the node give the URDF generated from Webots to the `robot_state_publisher` and `ros2_control_params` from the `ros2_control` configuration file.
     webots_robot_driver = Node(
         package='webots_ros2_driver',
         executable='driver',
+        additional_env={'WEBOTS_ROBOT_NAME': 'robot'},
         parameters=[
             {'robot_description': robot_description,
              'set_robot_state_publisher': True},
@@ -169,3 +172,53 @@ def generate_launch_description():
 
 > Your simulation may be more or less complex depending on the simulations you are running.
 However, the provided launch file depicts the most often used launch elements in Webots simulations.
+
+
+### WebotsLauncher, Ros2Supervisor and webots_ros2_driver Launch File Parameters
+
+It might happen that you want to parametrize how Webots is launched with the `WebotsLauncher` process or parametrize the `Ros2Supervisor` and `webots_ros2_driver` nodes.
+
+Here is a list of all arguments you can use with some further explanations on this process and these nodes.
+
+
+#### WebotsLauncher
+
+Most of the arguments of the `WebotsLauncher` will start Webots with different [command line arguments](https://cyberbotics.com/doc/guide/starting-webots#command-line-arguments).
+
+You can find below the list of arguments of `WebotsLauncher` and their impact on the command line arguments:
+
+ - `gui` **(bool):** If `False`, set the `--no-rendering`, `--stdout`, `--stderr` and `--minimize` flags. Default is `True`.
+ - `mode` **(string):** Set the `--mode` flag with the same value. Default is `'realtime'`.
+ - `stream` **(bool):** If `True`, set the `--stream` flag. Default is `False`.
+
+The `world` argument specify the path to the world to be used, it can be a literal string or a [Substitution](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/substitution.py), like in the [Examples](Examples) of this repository.
+
+`output` (by default set to `'screen'`) and extra arguments will be used by the `init` function of [launch.actions.ExecuteProcess](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/actions/execute_process.py).
+
+
+#### Ros2Supervisor (Only with the develop branch!)
+
+The `Ros2Supervisor` node can be easily started in launch files with the `Ros2SupervisorLauncher` class.
+
+The [Ros2SupervisorLauncher](https://github.com/cyberbotics/webots_ros2/blob/30581937021102c829406beafbcdbed7b628c5ad/webots_ros2_driver/webots_ros2_driver/webots_launcher.py#L149-L159) process is simply an extra layer on the [Node](https://github.com/ros2/launch_ros/blob/476ff34b4152c56d5e6c8ce56bf18ccd109cc5dc/launch_ros/launch_ros/actions/node.py) class from [launch_ros](https://github.com/ros2/launch_ros), setting the required arguments to launch the `Ros2Supervisor` node and setting by default `respawn` to `True` and `output` to `'screen'`.
+
+> Note: As for every external controller of Webots, this node has to define an environment variable `WEBOTS_ROBOT_NAME` equal to the name of the robot that will be controlled by the node. The name of the robot is `Ros2Supervisor`, therefore no other robot can have this name.
+>
+> More information can be found on the `Ros2Supervisor` node [here](Tutorial-Ros2Supervisor-Node).
+
+#### webots_ros2_driver
+
+The `webots_ros2_driver` node is launched as a standard node, thus there is not particular argument.
+
+However there are two important parts.
+
+The first one is to set an environment variable `WEBOTS_ROBOT_NAME` equal to the name of the robot in the simulation with the `additional_env` argument. No doing this or writing a wrong name will prevent the `webots_ros2_driver` node to connect to the robot.
+
+The second part is that several parameters can be define. Beside the standard `'use_sim_time': True` that can be used or a configuration file `.yml`, the two following parameters can be used:
+ - `robot_description` **(string):** If set, the `webots_ros2_driver` node will parse the string to configure the ROS 2 interface. For example, this include using plugins (premade or custom ones), activating by default or renaming some topics.
+ - `set_robot_state_publisher` **(bool):** If `True`, the `robot_description` parameter of a (potentially existing) `robot_state_publisher` node will be overridden by the content of a URDF file generated by Webots based on the robot in the simulation. This URDF may be not as complete as a URDF made by yourself. Default is `False`.
+
+
+## Example
+
+A tutorial on how to create a custom Webots - ROS 2 simulation can be found on the [official ROS 2 documentation](https://docs.ros.org/en/foxy/Tutorials/Simulators/Webots/Setting-up-a-Robot-Simulation-Webots.html). It also include an example on how to extend the interface with a [Python plugin](Tutorial-Creating-a-Custom-Python-Plugin).

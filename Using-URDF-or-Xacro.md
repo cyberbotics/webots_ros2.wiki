@@ -1,6 +1,9 @@
 A tool that allows conversion from [URDF](http://wiki.ros.org/urdf) or [Xacro](http://wiki.ros.org/xacro) format is shipped with the `webots_ros2` package.
 You can benefit from the tool to import premade robot models to Webots.
 
+In case you want to directly create a robot in Webots, check this [tutorial](Tutorial-Create-Webots-Robot).
+
+> Note: The import feature is based on this [conversion tool](https://github.com/cyberbotics/urdf2webots).
 
 ## URDF Import
 

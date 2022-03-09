@@ -3,6 +3,8 @@ List of examples currently available:
   - [E-puck](Example-E-puck)
   - [TIAGo](Example-TIAGo)
   - [TurtleBot3 Burger](Example-TurtleBot3-Burger)
+    - [Navigate TurtleBot3](Navigate-TurtleBot3)
+    - [SLAM with TurtleBot3](SLAM-with-TurtleBot3)
 - Robotic arms
   - [Universal Robots](Example-Universal-Robots)
 - Automobiles

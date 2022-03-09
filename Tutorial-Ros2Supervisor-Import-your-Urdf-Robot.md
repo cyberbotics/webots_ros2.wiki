@@ -1,6 +1,8 @@
-With the `Ros2Supervisor` node it is now possible to spawn robots based on your URDF files!
+> Note: This feature is currently only available on the `develop` branch.
 
-> Notes: The import feature is based on this [conversion tool](https://github.com/cyberbotics/urdf2webots).
+With the [Ros2Supervisor](Tutorial-Ros2Supervisor-Node) node it is now possible to spawn robots based on your URDF files!
+
+> Note: The import feature is based on this [conversion tool](https://github.com/cyberbotics/urdf2webots).
 
 ## Set up
 

@@ -1,7 +1,6 @@
-Webots offers a huge number of high-quality premade robot models.
-However, if you want to create a new one from scratch for your ROS 2 application then you can follow this tutorial.
+This tutorial will teach you how to create a custom robot in Webots.
 
-In case you want to use a URDF or Xacro file check this [tutorial](Using-URDF-or-Xacro).
+In case you want to use a URDF or Xacro file check these [tutorials](Tutorial-Creating-or-Using-your-own-Robot#use-your-urdf-or-xacro-file-in-webots).
 
 > NOTE: This tutorial has been made in the version R2022a of Webots with axis `Z` up.
 With older versions the positions, rotations and axis for the motors will not be the same.
@@ -9,6 +8,7 @@ With older versions the positions, rotations and axis for the motors will not be
 # Build the robot
 
 A tutorial on how to create a custom Webots - ROS 2 package using this robot can be found on the [official ROS 2 documentation](https://docs.ros.org/en/foxy/Tutorials/Simulators/Webots/Setting-up-a-Robot-Simulation-Webots.html).
+
 
 ## Create the simulation world in Webots
 
@@ -33,10 +33,12 @@ Repeat the process to add a `TexturedBackgroundLight` node and a `CircleArena` n
 You can now navigate into your world with the `right click` of the mouse and rotate the point of view with the `left click`.
 Go to `File` > `Save World As ...`, and save your file at the desired location.
 
+
 ## Create the robot in Webots
 
 Your world environment is ready and it is time to create your robot!
 You will start gently with a robot composed of a cylindrical body and two wheels.
+
 
 ### Body of the robot
 
@@ -82,6 +84,7 @@ You should end with this setup for the second part of the body of your robot:
 
 ![cylinder_bounding](./assets/tutorialCreateWebotsRobot/cylinder_bounding.png)
 
+
 ### Left wheel of the robot
 
 Now you will add the wheels to your robot so it can move.
@@ -105,6 +108,7 @@ Add to your `endPoint Solid` a `Physics` node to its field `physics` once again 
 You should end with the following for the `endPoint Solid` node.
 
 ![left_wheel_bounding](./assets/tutorialCreateWebotsRobot/left_wheel_bounding.png)
+
 
 ### Right wheel of the robot
 
@@ -130,6 +134,7 @@ You have now a simulation with a simple robot that can move around in the arena.
 Do not forget to save your file with `Ctrl+S`.
 
 ![robot_body_wheel](./assets/tutorialCreateWebotsRobot/robot_body_wheel.png)
+
 
 ## Add sensors to your robot
 
@@ -157,6 +162,7 @@ You should see two white lines per sensor in a horizontal plan in front of your 
 
 Perfect, your robot is ready! Do not forget to save your world with `Ctrl+S`.
 You can check your implementation by downloading [here](./assets/tutorialCreateWebotsRobot/my_world.wbt) the world file with the robot inside.
+
 
 # Launch the driver node
 
