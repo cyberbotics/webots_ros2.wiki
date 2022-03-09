@@ -1,6 +1,6 @@
 > **Note:** This documentation is for the `webots_ros2_core` package which is deprecated and will be removed with the release of Webots `R2023a`.
 >
-> `webots_ros2_core` has been replaced by `webots_ros2_driver` with new [Tutorials](Tutorials) and [Examples](Examples).
+> `webots_ros2_core` has been replaced by `webots_ros2_driver` with new [Tutorials](Tutorials), [References](References) and [Examples](Examples).
 
 List of tutorials with the deprecated `webots_ros2_core` package:
 

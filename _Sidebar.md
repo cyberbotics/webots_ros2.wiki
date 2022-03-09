@@ -14,6 +14,19 @@
   - [Refresh or Add URDF a Robot in a Running Simulation (develop branch)](Tutorial-Ros2Supervisor-Refresh-or-Add-a-Urdf-Robot)
 - [Webots Simulation Reset with ROS 2](Tutorial-Webots-Simulation-Reset-with-ROS-2)
 
+#### [References](References)
+- [Devices](References-Devices)
+  - [Actuators](References-Devices#actuator-devices)
+    - [LED](References-Devices#led-device)
+  - [Sensors](References-Devices#sensor-devices)
+    - [Camera](References-Devices#camera-device)
+    - [DistanceSensor](References-Devices#distance-sensor-device)
+    - [GPS](References-Devices#gps-device)
+    - [Lidar](References-Devices#lidar-device)
+    - [LightSensor](References-Devices#light-sensor-device)
+    - [RangeFinder](References-Devices#range-finder-device)
+    - [IMU](References-Devices#imu-device)
+
 #### [Examples](Examples)
 - Wheeled robots
   - [E-puck](Example-E-puck)

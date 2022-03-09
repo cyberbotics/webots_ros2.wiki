@@ -5,6 +5,8 @@ In order to expand the field of possibilities for his interface with ROS 2, Webo
 This node enables Webots to propose new features, which will be documented as they are implemented on this page.
 
 > Notes: The `/clock` topic that was published by the `webots_ros2_driver` node is now published by `Ros2Supervisor`.
+>
+> You can look [here](Tutorial-Creating-a-Custom-Package#ros2supervisor-only-with-the-develop-branch) how to start this node in a launch file.
 
 
 ## List of Features
