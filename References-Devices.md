@@ -1,4 +1,4 @@
-By default, the `webots_ros2_driver` package will automatically create a ROS 2 interface for all almost all the Webots devices (it is not the case for the [IMU](#imu-device) device, as it is a combination of multiple Webots devices).
+By default, the `webots_ros2_driver` package will automatically create a ROS 2 interface for almost all the Webots devices (it is not the case for the [IMU](#imu-device) device, as it is a combination of multiple Webots devices).
 
 The common way to parametrize the interface for a device is to do it within a `<device>` tag in a URDF file.
 
