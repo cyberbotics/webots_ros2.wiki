@@ -2,7 +2,7 @@ By default, the `webots_ros2_driver` package will automatically create a ROS 2 i
 
 The common way to parametrize the interface for a device is to do it within a `<device>` tag in a URDF file.
 
-You can find below a generic example, where the `reference` should match the name of the device in the robot and the `type` should match the type of the device (you can found it for each device in the next sections.)
+You can find below a generic example, where the `reference` should match the name of the device in the robot and the `type` should match the type of the device (you can find it for each device in the next sections.)
 
 ```xml
 <?xml version="1.0" ?>
