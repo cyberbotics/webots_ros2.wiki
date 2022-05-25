@@ -23,7 +23,8 @@ cd /path/to/ros2_ws
 git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Install dependencies
-rosdep update
+sudo apt install python3-pip python3-rosdep
+sudo rosdep init && rosdep update
 rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 
 # Building packages
