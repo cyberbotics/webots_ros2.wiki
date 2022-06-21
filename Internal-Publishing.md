@@ -11,7 +11,7 @@ git push origin 1.0.0
 
 ### Create branches
 At the end of the procedure, pull requests will be created in the rosdistro repository.
-This repository performs automatic tests which require the existence of "foxy", "galactic", "humble" and "rolling" branches to exist, hence these branches should be created from the newly created tag.
+This repository performs automatic tests which require the existence of "foxy", "galactic", "humble" and "rolling" branches, hence these branches should be created from the newly created tag.
 
 ### Bloom Release
 #### Premise
