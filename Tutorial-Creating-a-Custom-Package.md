@@ -25,7 +25,7 @@ We recommend the following project structure when creating a custom ROS 2 packag
 
 - The `launch/robot_launch.py` file contains ROS 2 launch instructions (see the [Launch File](#launch-file) section).
 - The `resource/webots_robot_description.urdf` file contains ROS 2 interface configuration (see the [URDF `<webots>` Tag](#urdf-webots-tag) section).
-- The `resource/ros2_control_configuration.yml` file contains [`ros2_control` configuration](https://ros-controls.github.io/control.ros.org/getting_started.html#hardware-description-in-urdf).
+- The `resource/ros2_control_configuration.yml` file contains [`ros2_control` configuration](https://control.ros.org/master/doc/getting_started/getting_started.html.
 - The `worlds/webots_world_file.wbt` file contains the Webots world description. The file is typically created in [the Webots world editor](https://cyberbotics.com/doc/guide/the-scene-tree).
 
 ## URDF `<webots>` Tag
