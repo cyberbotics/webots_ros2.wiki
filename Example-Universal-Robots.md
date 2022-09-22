@@ -62,6 +62,11 @@ ros2 action send_goal /ur_joint_trajectory_controller/follow_joint_trajectory co
 
 ## MoveIt2 Integration
 This example shows how you can control the robotic arm by moving it in RViz with the help of `MoveIt2`.
+If it isn't installed yet, you can do so with the command:
+
+```bash
+sudo apt install ros-foxy-moveit
+```
 
 Run the following launch file to test it:
 ```bash
