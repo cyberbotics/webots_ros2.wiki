@@ -8,7 +8,7 @@ You will see that Webots uses a standard ROS2 interface that can be used with th
 ## Install `turtlebot3_cartographer` Package for ROS2
 
 ```bash
-sudo apt install ros-foxy-turtlebot3-cartographer
+sudo apt install ros-${ROS_DISTRO}-turtlebot3-cartographer
 ```
 
 <details>
