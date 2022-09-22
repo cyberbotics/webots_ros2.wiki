@@ -65,7 +65,7 @@ This example shows how you can control the robotic arm by moving it in RViz with
 If it isn't installed yet, you can do so with the command:
 
 ```bash
-sudo apt install ros-foxy-moveit
+sudo apt install ros-${ROS_DISTRO}-moveit
 ```
 
 Run the following launch file to test it:
