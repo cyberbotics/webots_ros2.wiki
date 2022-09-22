@@ -9,6 +9,12 @@ Run the e-puck simulation in Webots using:
 ros2 launch webots_ros2_epuck robot_launch.py
 ```
 
+In another terminal window you can control the e-puck with teleop:
+
+```bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+```
+
 ### Related Tutorials
 You may find the following tutorials useful:
 - [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
