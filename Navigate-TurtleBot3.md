@@ -63,6 +63,8 @@ ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped '
 }'
 ```
 
+Now you can set a goal for the Turtlebot using the `Navigation2 Goal` button.
+
 > On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [navigation](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_navigation2/).
 
 ![TurtleBot3 Burger Navigation](assets/turtlebot3_navigation.gif)
