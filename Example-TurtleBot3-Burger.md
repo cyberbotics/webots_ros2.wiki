@@ -7,6 +7,13 @@ _TurtleBot3 is a small, affordable, programmable, ROS-based mobile robot for use
 ```bash
 ros2 launch webots_ros2_turtlebot robot_launch.py
 ```
+In a second terminal launch [teleop_twist_keyboard](https://index.ros.org/p/teleop_twist_keyboard/github-ros2-teleop_twist_keyboard/) with:
+
+```bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+```
+
+In order to control the robot.
 
 ### Related Examples
 You may find the following examples useful:
