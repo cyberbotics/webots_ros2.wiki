@@ -9,10 +9,6 @@ git tag -a 1.0.0 -m "Version 1.0.0"
 git push origin 1.0.0
 ```
 
-### Create branches
-At the end of the procedure, pull requests will be created in the rosdistro repository.
-This repository performs automatic tests which require the existence of "foxy", "galactic", "humble" and "rolling" branches, hence these branches should be created from the newly created tag.
-
 ### Bloom Release
 #### Premise
 If you use ssh for authentication on Github, then it is suggested to add the following lines to your `.gitconfig` otherwise you won't be able to authenticate (changing the url from https to ssh in the bloom-release command below would result in the `git@github` url being being pushed to rosdistro which is not something we wish to do):
