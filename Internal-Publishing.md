@@ -1,4 +1,4 @@
-## Release status
+## Release Status
 
 Whenever a change is committed to the master branch of this repository, we should create a new version and ensure it is listed for the next sync of each ROS 2 distribution we support, that is:
 
