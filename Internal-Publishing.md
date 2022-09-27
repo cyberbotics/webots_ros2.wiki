@@ -1,3 +1,12 @@
+## Release status
+
+Whenever a change is committed to the master branch of this repository, we should create a new version and ensure it is listed for the next sync of each ROS 2 distribution we support, that is:
+
+- [Rolling](http://repo.ros2.org/status_page/ros_rolling_default.html?q=SYNC)
+- [Humble](http://repo.ros2.org/status_page/ros_humble_default.html?q=SYNC)
+- [Galactic](http://repo.ros2.org/status_page/ros_galactic_default.html?q=SYNC)
+- [Foxy](http://repo.ros2.org/status_page/ros_foxy_default.html?q=SYNC)
+
 ## Updating the Packages
 
 Make sure `python` command point to python3 and not python2.
