@@ -7,6 +7,11 @@ Whenever a change is committed to the master branch of this repository, we shoul
 - [Galactic](http://repo.ros2.org/status_page/ros_galactic_default.html?q=SYNC)
 - [Foxy](http://repo.ros2.org/status_page/ros_foxy_default.html?q=SYNC)
 
+The new versions of the Webots ROS 2 packages should appear in the SYNC list with the following icons:
+
+![image](https://user-images.githubusercontent.com/1264964/192453002-d3d41344-ae03-4018-8050-cc42d84ddb36.png)
+
+
 ## Updating the Packages
 
 Make sure `python` command point to python3 and not python2.
