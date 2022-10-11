@@ -3,8 +3,6 @@ However, you might want to use another robot model.
 
 You can found on this page a list of tutorials to help you to create or use your own robot model.
 
-> Note: Some tutorials rely on features only available on the `develop` branch.
-
 ## List of tutorials
 
 ### Create a robot in Webots
