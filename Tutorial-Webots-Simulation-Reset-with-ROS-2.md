@@ -2,8 +2,6 @@ The Webots reset button [reverts the world to the initial state and restarts con
 It is convenient as it quickly resets the simulation, but in the context of ROS 2, robot controllers are not started again making the simulation stop.
 The controllers cannot be started as Webots is not allowed to start [extern controllers](https://cyberbotics.com/doc/guide/running-extern-robot-controllers) (a `driver` node from the `webots_ros2_driver` package in the context of ROS) spawned in a ROS 2 launch file.
 
-> Notes: With the `develop` branch, another node named [Ros2Supervisor](Tutorial-Ros2Supervisor-Node) has to be started with the `Ros2SupervisorLauncher` process for every Webots simulation.
-
 Therefore, restarting of the `driver` node has to be handled manually, as in the `generate_launch_description` function below:
 ```py
 def generate_launch_description():
