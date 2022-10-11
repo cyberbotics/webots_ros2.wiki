@@ -1,5 +1,3 @@
-> Note: This feature is currently only available on the `develop` branch.
-
 With the [Ros2Supervisor](Tutorial-Ros2Supervisor-Node) node it is now possible to spawn robots based on your URDF files!
 
 > Note: The import feature is based on this [conversion tool](https://github.com/cyberbotics/urdf2webots).
@@ -61,14 +59,14 @@ def generate_launch_description():
 
     # Driver nodes
     # When having multiple robot it is enough to specify the `additional_env` argument.
-    # The `WEBOTS_ROBOT_NAME` has to match the robot name in the world file.
+    # The `WEBOTS_CONTROLLER_URL` has to match the robot name in the world file.
     # You can check for more information at:
     # https://cyberbotics.com/doc/guide/running-extern-robot-controllers#single-simulation-and-multiple-extern-robot-controllers
     webots_driver = Node(
         package='webots_ros2_driver',
         executable='driver',
         output='screen',
-        additional_env={'WEBOTS_ROBOT_NAME': 'myRobot'},
+        additional_env={'WEBOTS_CONTROLLER_URL': 'myRobot'},
         parameters=[
             {'robot_description': robot_description},
         ],
