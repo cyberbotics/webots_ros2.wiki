@@ -1,5 +1,3 @@
-> Note: This feature is currently only available on the `develop` branch.
-
 Importing URDF robot in simulation is an easy task with the [Ros2Supervisor](Tutorial-Ros2Supervisor-Node) node, but it might be convenient to be able to refresh the robot inside a running simulation rather than having to stop the simulation and relaunch it.
 
 In this tutorial you will learn how to refresh your URDF robot without stopping your simulation. It can also be used to add URDF robots at a certain moment in the simulation and remove them at another moment.
