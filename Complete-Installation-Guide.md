@@ -68,10 +68,14 @@ sudo apt-get install ros-$ROS_DISTRO-webots-ros2
 #### Install `webots_ros2` from sources
 The following commands must be run inside the WSL environment.
 ```bash
+# Create a ROS2 workspace
+mkdir -p ~/ros2_ws/src
+
+# Source ROS2 environment
 source /opt/ros/$ROS_DISTRO/local_setup.bash
 
 # Retrieve the sources
-cd /path/to/ros2_ws
+cd ~/ros2_ws
 git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Install dependencies
@@ -90,6 +94,9 @@ source install/local_setup.bash
 
 #### Install `webots_ros2` from sources
 ```bash
+# Create a ROS2 workspace
+mkdir -p ~/ros2_ws/src
+
 # Install pip dependencies
 pip3 install rosinstall_generator colcon-common-extensions lark vcstool
 
@@ -97,7 +104,7 @@ pip3 install rosinstall_generator colcon-common-extensions lark vcstool
 source ~/ros2_foxy/ros2-osx/local_setup.zsh
 
 # Retrieve the sources
-cd /path/to/ros2_ws
+cd ~/ros2_ws
 git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Install ROS 2 dependencies
