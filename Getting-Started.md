@@ -1,6 +1,8 @@
-This guide gives you a minimal set of instructions to install the `webots_ros2` package and run a demo.
+This guide gives you a minimal set of instructions to install the complete `webots_ros2` package and run a demo.
 
-Check the [Complete Installation Guide](Complete-Installation-Guide) for more details about installing `webots_ros2` from sources and different installation methods of Webots for all Linux, Windows and macOS.
+Check the [Complete Installation Guide](Complete-Installation-Guide) for more details about installing `webots_ros2` from sources and different installation methods of Webots for Linux, Windows and macOS.
+
+A tutorial on how to create a custom Webots - ROS 2 simulation can be found on the [official ROS 2 documentation](https://docs.ros.org/en/humble/Tutorials/Simulators/Webots/Setting-up-a-Robot-Simulation-Webots.html).
 
 ## Installation
 
@@ -19,7 +21,7 @@ ros2 launch webots_ros2_universal_robot multirobot_launch.py
 
 > **Webots Installation**: If you don't have the correct version of Webots installed the package will offer an automatic installation. In that case, you will need to re-run the command once the Webots is installed and configured.
 
-> **Windows**: From Webots R2023a, `webots_ros2` must be installed and started in a WSL (Windows Subsystem for Linux) environment on Windows. Please follow the [Complete Installation Guide](Complete-Installation-Guide).
+> **Windows**: From Webots R2023a, `webots_ros2` must be installed and started in a WSL (Windows Subsystem for Linux) environment on Windows. Please follow the [Complete Installation Guide](Complete-Installation-Guide) for more information.
 
 This command will launch Webots simulation with two robotics arms, KUKA and UR5e, moving cans.
 
