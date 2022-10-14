@@ -2,7 +2,7 @@
 Webots is a prerequisite to use the `webots_ros2` package.
 It can be downloaded from the [Github repository](https://github.com/cyberbotics/webots/releases/latest) or built from [the sources](https://github.com/cyberbotics/webots/wiki).
 
-Alternatively, you can also get let `webots_ros2` download Webots automatically by clicking `Automatic` in a window that appears when you launch an example.
+Alternatively, you can also let `webots_ros2` download Webots automatically. This option appears when you launch an example of the package and no Webots installation is found.
 
 ### Multiple Installations of Webots
 If you have more than one installation of Webots, ROS2 will look for Webots at the following locations (in this order):
@@ -14,10 +14,12 @@ If you have more than one installation of Webots, ROS2 will look for Webots at t
     * **macOS**: `/Applications/Webots.app`. 
 4. If Webots couldn't be found, `webots_ros2` will show a window and offer automatic Webots installation of the last compatible version.
 
-## Building `webots_ros2` Package
+## Install `webots_ros2`
 The following instructions assume that a [ROS2 workspace](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html) is already available.
 
 ### Linux
+#### Install `webots_ros2` distributed package
+
 ```bash
 source /opt/ros/$ROS_DISTRO/local_setup.bash
 
