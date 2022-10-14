@@ -4,7 +4,7 @@ This guide gives you the complete set of instructions on how to install `webots_
 Webots is a prerequisite to use the `webots_ros2` package.
 It can be downloaded from the [Github repository](https://github.com/cyberbotics/webots/releases/latest) or built from [the sources](https://github.com/cyberbotics/webots/wiki).
 
-Alternatively, you can also let `webots_ros2` download Webots automatically. This option appears when you launch an example of the package and no Webots installation is found.
+Alternatively, you can also let `webots_ros2` download Webots automatically. This option appears when you launch a demo of the package and no Webots installation is found.
 
 ### Multiple Installations of Webots
 If you have more than one installation of Webots, ROS2 will look for Webots at the following locations (in this order):
