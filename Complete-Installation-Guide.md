@@ -1,3 +1,5 @@
+This guide gives you the complete set of instructions on how to install `webots_ros2` (official distributed package and from sources) and on how to launch the demos on Linux, Windows and macOS.
+
 ## Webots Installation
 Webots is a prerequisite to use the `webots_ros2` package.
 It can be downloaded from the [Github repository](https://github.com/cyberbotics/webots/releases/latest) or built from [the sources](https://github.com/cyberbotics/webots/wiki).
@@ -15,16 +17,24 @@ If you have more than one installation of Webots, ROS2 will look for Webots at t
 4. If Webots couldn't be found, `webots_ros2` will show a window and offer automatic Webots installation of the last compatible version.
 
 ## Install `webots_ros2`
-The following instructions assume that a [ROS2 workspace](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html) is already available.
 
 ### Linux
-#### Install `webots_ros2` distributed package
 
+#### Install `webots_ros2` distributed package
 ```bash
+sudo apt-get install ros-$ROS_DISTRO-webots-ros2
+```
+
+#### Install `webots_ros2` from sources
+```bash
+# Create a ROS2 workspace
+mkdir -p ~/ros2_ws/src
+
+# Source ROS2 environment
 source /opt/ros/$ROS_DISTRO/local_setup.bash
 
 # Retrieve the sources
-cd /path/to/ros2_ws
+cd ~/ros2_ws
 git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Install dependencies
@@ -44,10 +54,10 @@ source install/local_setup.bash
 On Windows, WSL (Windows Subsystem for Linux) allows to improve the user experience with ROS2 compared to native Windows installation, as it runs on a Linux platform.
 
 #### Install WSL2
-Install WSL with the Ubuntu 22.04 distribution and upgrade to WSL2 following the [official Microsoft tutorial](https://learn.microsoft.com/en-us/windows/wsl/install).
+Install WSL with an Ubuntu version which is compatible with your ROS distribution and upgrade to WSL2 following the [official Microsoft tutorial](https://learn.microsoft.com/en-us/windows/wsl/install).
 
 #### Install ROS2
-Install ROS2 inside Ubuntu 22.04 WSL, following the [official ROS tutorial](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html).
+Install ROS2 inside Ubuntu WSL, following the [official ROS tutorial](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html).
 
 #### Install `webots_ros2` distributed package
 The following command must be run inside the WSL environment.
@@ -76,29 +86,9 @@ colcon build
 source install/local_setup.bash
 ```
 
-#### Run a package demo in WSL 
-WSL doesn't support hardware acceleration. Therefore, Webots should be started on Windows, while the ROS part is running inside WSL.
- 
-To do so, the following commands must be run inside the WSL environment.
-```bash
-source /opt/ros/$ROS_DISTRO/local_setup.bash
-
-# To start a specific Windows Webots installation, set WEBOTS_HOME by using the mount point "/mnt" (e.g. C:\Program Files\Webots)
-export WEBOTS_HOME=/mnt/c/Program\ Files/Webots
-
-# If installed from sources, source the ROS2 workspace
-source install/local_setup.bash
-
-# Building packages
-colcon build
-
-# Start package (e.g. webots_ros2_epuck)
-ros2 launch webots_ros2_epuck robot_launch.py 
-```
-
-In the end, running `webots_ros2` inside WSL is very similar to Linux. The only difference is in how the Webots installation folder is specified.
-
 ### macOS
+
+#### Install `webots_ros2` from sources
 ```bash
 # Install pip dependencies
 pip3 install rosinstall_generator colcon-common-extensions lark vcstool
@@ -119,6 +109,55 @@ colcon build
 
 # Source this workspace (careful when also sourcing others)
 source install/local_setup.zsh
+```
+
+## Launch demos
+ 
+### Linux
+```bash
+source /opt/ros/$ROS_DISTRO/local_setup.bash
+
+# To start a specific Webots installation, set WEBOTS_HOME
+export WEBOTS_HOME=/usr/local/webots
+
+# If installed from sources, source the ROS2 workspace
+source install/local_setup.bash
+
+# Start demo package (e.g. webots_ros2_epuck)
+ros2 launch webots_ros2_universal_robot multirobot_launch.py
+```
+
+### Windows
+WSL doesn't support hardware acceleration. Therefore, Webots should be started on Windows, while the ROS part is running inside WSL.
+ 
+To do so, the following commands must be run inside the WSL environment.
+```bash
+source /opt/ros/$ROS_DISTRO/local_setup.bash
+
+# To start a specific Windows Webots installation, set WEBOTS_HOME by using the mount point "/mnt" (e.g. C:\Program Files\Webots)
+export WEBOTS_HOME=/mnt/c/Program\ Files/Webots
+
+# If installed from sources, source the ROS2 workspace
+source install/local_setup.bash
+
+# Start package (e.g. webots_ros2_epuck)
+ros2 launch webots_ros2_epuck robot_launch.py 
+```
+
+Running `webots_ros2` inside WSL is very similar to Linux. The only difference is in how the Webots installation folder is specified.
+
+### macOS
+```bash
+source /opt/ros/$ROS_DISTRO/local_setup.bash
+
+# To start a specific Webots installation, set WEBOTS_HOME
+export WEBOTS_HOME=/Applications/Webots.app
+
+# If installed from sources, source the ROS2 workspace
+source install/local_setup.zsh
+
+# Start demo package (e.g. webots_ros2_epuck)
+ros2 launch webots_ros2_universal_robot multirobot_launch.py
 ```
 
 The packages can now be used as regular ROS packages.
