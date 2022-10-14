@@ -1,6 +1,6 @@
 #### [Home](Home)
 #### [Getting Started](Getting-Started)
-#### [Build and Install](Build-and-Install)
+#### [Complete Installation Guide](Complete-Installation-Guide)
 #### [Tutorials](Tutorials)
 - [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
 - [Creating a Custom Package](Tutorial-Creating-a-Custom-Package)
