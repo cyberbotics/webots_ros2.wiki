@@ -90,34 +90,6 @@ colcon build
 source install/local_setup.bash
 ```
 
-### macOS
-
-#### Install `webots_ros2` from sources
-```bash
-# Create a ROS2 workspace
-mkdir -p ~/ros2_ws/src
-
-# Install pip dependencies
-pip3 install rosinstall_generator colcon-common-extensions lark vcstool
-
-# Source ROS 2 environment
-source ~/ros2_foxy/ros2-osx/local_setup.zsh
-
-# Retrieve the sources
-cd ~/ros2_ws
-git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
-
-# Install ROS 2 dependencies
-rosinstall_generator --deps-only --deps --from-path=src --exclude-path=$HOME/ros2_foxy/ros2-osx --exclude=moveit > deps.repos
-vcs import src < deps.repos
-
-# Building packages
-colcon build
-
-# Source this workspace (careful when also sourcing others)
-source install/local_setup.zsh
-```
-
 ## Launch demos
  
 ### Linux
@@ -152,20 +124,6 @@ ros2 launch webots_ros2_epuck robot_launch.py
 ```
 
 Running `webots_ros2` inside WSL is very similar to Linux. The only difference is in how the Webots installation folder is specified.
-
-### macOS
-```bash
-source /opt/ros/$ROS_DISTRO/local_setup.bash
-
-# To start a specific Webots installation, set WEBOTS_HOME
-export WEBOTS_HOME=/Applications/Webots.app
-
-# If installed from sources, source the ROS2 workspace
-source install/local_setup.zsh
-
-# Start demo package (e.g. webots_ros2_epuck)
-ros2 launch webots_ros2_universal_robot multirobot_launch.py
-```
 
 The packages can now be used as regular ROS packages.
 
