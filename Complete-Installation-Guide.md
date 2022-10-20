@@ -131,7 +131,7 @@ source /opt/ros/humble/setup.bash
 
 # Retrieve the sources
 cd ~/ros2_ws
-git clone --recurse-submodules --branch develop https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
+git clone --recurse-submodules --branch enhancement-macOS-docker-compatibility https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
 
 # Change the libController submodule branch
 cd src/webots_ros2/webots_ros2_driver/webots
