@@ -190,12 +190,12 @@ Running `webots_ros2` inside WSL is very similar to Linux. The only difference i
 ### macOS
 As mentioned in the installation section, the package uses the shared folder to communicate with Webots from the container to the host. For the package to start Webots on the host, a local simulation server must be started.
  
-The server can be found here: [local_simulation_server.py](https://github.com/cyberbotics/webots-server/blob/main/local_simulation_server.py). Run the server on port 2000 using the following command:
+The server can be found here: [local_simulation_server.py](https://github.com/cyberbotics/webots-server/blob/main/local_simulation_server.py). Run the server on port 2000 using the following command in the terminal on the host:
 ```bash
 python3 local_simulation_server.py 2000
 ```
 
-The following commands must be started from the Docker container.
+The following commands must be started from another terminal running the Docker container.
 ```bash
 source /opt/ros/humble/setup.bash
 
