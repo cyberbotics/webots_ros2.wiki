@@ -109,7 +109,7 @@ In the pop-up window, open the pull-down `Optional Settings` menu. You can optio
 
 In the `Volumes` section, give a path to a folder of your host machine that is going to be the shared folder, e.g. `/Users/username/shared`. Give also a path to a folder in the container, e.g. `/shared`.
 
-In the `Environment Vars` section, add a new key `WEBOTS_SHARED_FOLDERS` with the value in the following format: `host_folder:container_folder`, e.g. `/Users/username/shared:/shared`.
+In the `Environment Vars` section, add a new key `WEBOTS_SHARED_FOLDER` with the value in the following format: `host_folder:container_folder`, e.g. `/Users/username/shared:/shared`.
 
 Click on the `Run` button to start the container.
 
