@@ -94,63 +94,66 @@ source install/local_setup.bash
 
 On macOS, a solution based on Docker containers allows to improve the user experience with ROS2 compared to native macOS installation, as it allows to run ROS on a Linux platform. The Docker container is responsible to run all the ROS part and connects to the host machine through TCP connection to start Webots. A shared folder allows to transfer the world and starting parameters.
 
-#### Download ROS2 Docker image
+#### Build the Dockerfile
 Install the Docker Desktop application on your machine following the [official Docker tutorial](https://docs.docker.com/desktop/install/mac-install/).
 
-Start the application and open a terminal to pull the arm64 humble image:
+Copy the following lines in a text file and save it with the name `Dockerfile` in an empty folder.
 ```bash
-docker pull arm64v8/humble-perception
+FROM arm64v8/ros:humble-perception
+SHELL ["/bin/bash", "-c"]
+
+ARG HOST_SHARED_DIRECTORY
+ARG CONTAINER_SHARED_DIRECTORY
+
+# Environment variable for shared folder information
+ENV WEBOTS_SHARED_FOLDER=$HOST_SHARED_DIRECTORY:$CONTAINER_SHARED_DIRECTORY
+
+# Create shared directory and ros2 workspace
+RUN mkdir -p $CONTAINER_SHARED_DIRECTORY
+RUN mkdir -p ~/ros2_ws/src
+
+# Install ROS2 Humble desktop
+RUN sudo apt update && sudo apt install curl gnupg lsb-release -y
+RUN sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+RUN sudo apt update
+RUN sudo apt upgrade -y
+RUN sudo apt install ros-humble-desktop -y
+
+# Clone webots_ros2 sources and configure for arm64 architecture
+RUN source /opt/ros/humble/setup.bash
+RUN git clone --recurse-submodules --branch enhancement-macOS-docker-compatibility https://github.com/cyberbotics/webots_ros2.git ~/ros2_ws/src/webots_ros2
+RUN cd ~/ros2_ws/src/webots_ros2/webots_ros2_driver/webots && git checkout arm64 && cd ~/ros2_ws
+
+# Install ros dependencies
+RUN sudo apt install python3-pip python3-rosdep python3-colcon-common-extensions -y
+RUN sudo rosdep update
+RUN rosdep install --from-paths ~/ros2_ws/src --ignore-src --rosdistro humble -y
+
+# Build packages
+RUN source /opt/ros/humble/setup.bash && cd ~/ros2_ws && colcon build
 ```
 
-#### Configure the container
-On Docker Desktop, in the `Images` tab, RUN the image you just pulled `arm64v8/humble-perception`.
+Start the Docker Desktop application and open a terminal to build the Dockerfile into an image. The build arguments must be used to give a path to a folder of your host machine that is going to be the shared folder, e.g. `/Users/username/shared` and also a path to a folder in the container, e.g. `/shared`.
+```bash
+cd path/to/the/Dockerfile
+docker build . --file Dockerfile --tag cyberbotics/webots_ros2_docker:latest --build-arg HOST_SHARED_DIRECTORY=/Users/username/shared --build-arg CONTAINER_SHARED_DIRECTORY=/shared
+```
+
+#### Run the Docker container
+On Docker Desktop, in the `Images` tab, RUN the image you have just built `cyberbotics/webots_ros2_docker:latest`.
 
 In the pop-up window, open the pull-down `Optional Settings` menu. You can optionally choose a name for your container.
 
-In the `Volumes` section, give a path to a folder of your host machine that is going to be the shared folder, e.g. `/Users/username/shared`. Give also a path to a folder in the container, e.g. `/shared`.
-
-In the `Environment Vars` section, add a new key `WEBOTS_SHARED_FOLDER` with the value in the following format: `host_folder:container_folder`, e.g. `/Users/username/shared:/shared`.
+In the `Volumes` section, give the same paths for the host and container folders to be shared as given in the Dockerfile.
 
 Click on the `Run` button to start the container.
 
-#### Install `webots_ros2` from sources
-On Docker Desktop, in the `Containers` tab, copy the container id. In a terminal, open the container with its id.
+The container is fully configured. It can be shut down from the Docker Desktop application and restarted at any time, with exactly the same configuration. There is no need to repeat these steps every time you need to use the package.
+
+To open the container in a terminal, copy the id of your running container from the `Containers` tab of the Docker Desktop. In the terminal, the container can be executed with its id.
 ```bash
 docker exec -it <id> bash
 ```
-
-Install ROS2 inside the container, following the [official ROS tutorial](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html).
-
-The following commands must be run inside the container to install `webots_ros2`.
-```bash
-# Create a ROS2 workspace
-mkdir -p ~/ros2_ws/src
-
-# Source ROS2 environment
-source /opt/ros/humble/setup.bash
-
-# Retrieve the sources
-cd ~/ros2_ws
-git clone --recurse-submodules --branch enhancement-macOS-docker-compatibility https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
-
-# Change the libController submodule branch
-cd src/webots_ros2/webots_ros2_driver/webots
-git checkout arm64
-cd ~/ros2_ws
-
-# Install dependencies
-sudo apt install python3-pip python3-rosdep python3-colcon-common-extensions
-sudo rosdep init && rosdep update
-rosdep install --from-paths src --ignore-src --rosdistro humble
-
-# Building packages
-colcon build
-
-# Source this workspace (careful when also sourcing others)
-source install/local_setup.bash
-```
-
-The container is completely configured. It can be shutdown from the Docker Desktop application and restarted at any time, with the exact same configuration. There is no need to repeat these steps everytime you need to use the package.
  
 ## Launch demos
  
@@ -197,9 +200,11 @@ python3 local_simulation_server.py 2000
 
 The following commands must be started from another terminal running the Docker container.
 ```bash
+# Source ROS2
 source /opt/ros/humble/setup.bash
 
 # Source the ROS2 workspace
+cd ~/ros2_ws
 source install/local_setup.bash
 
 # Start package (e.g. webots_ros2_epuck)
