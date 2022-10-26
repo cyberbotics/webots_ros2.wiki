@@ -149,11 +149,6 @@ In the `Volumes` section, give the same paths for the host and container folders
 Click on the `Run` button to start the container.
 
 The container is fully configured. It can be shut down from the Docker Desktop application and restarted at any time, with exactly the same configuration. There is no need to repeat these steps every time you need to use the package.
-
-To open the container in a terminal, copy the id of your running container from the `Containers` tab of the Docker Desktop. In the terminal, the container can be executed with its id.
-```bash
-docker exec -it <id> bash
-```
  
 ## Launch demos
  
@@ -198,7 +193,12 @@ The server can be found here: [local_simulation_server.py](https://github.com/cy
 python3 local_simulation_server.py 2000
 ```
 
-The following commands must be started from another terminal running the Docker container.
+Run the container from the `Container` tab of the Docker Desktop application and copy its id. In a terminal, the container can be executed with its id.
+```bash
+docker exec -it <id> bash
+```
+
+In the same terminal, execute the following commands to start a package
 ```bash
 # Source ROS2
 source /opt/ros/humble/setup.bash
