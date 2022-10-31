@@ -97,7 +97,7 @@ On macOS, a solution based on Docker containers allows to improve the user exper
 #### Build the Dockerfile
 Install the Docker Desktop application on your machine following the [official Docker tutorial](https://docs.docker.com/desktop/install/mac-install/).
 
-Copy the following lines in a text file and save it with the name `Dockerfile` in an empty folder.
+Copy the following lines in a text file and save it with the name `Dockerfile` in an empty folder. The file is made for the Humble distribution. It is also possible to install another distribution instead by modifying a few lines of the Dockerfile.
 ```bash
 FROM arm64v8/ros:humble-perception
 SHELL ["/bin/bash", "-c"]
@@ -121,7 +121,7 @@ RUN sudo apt install ros-humble-desktop -y
 
 # Clone webots_ros2 sources and configure for arm64 architecture
 RUN source /opt/ros/humble/setup.bash
-RUN git clone --recurse-submodules --branch enhancement-macOS-docker-compatibility https://github.com/cyberbotics/webots_ros2.git ~/ros2_ws/src/webots_ros2
+RUN git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git ~/ros2_ws/src/webots_ros2
 RUN cd ~/ros2_ws/src/webots_ros2/webots_ros2_driver/webots && git checkout arm64 && cd ~/ros2_ws
 
 # Install ros dependencies
@@ -133,7 +133,7 @@ RUN rosdep install --from-paths ~/ros2_ws/src --ignore-src --rosdistro humble -y
 RUN source /opt/ros/humble/setup.bash && cd ~/ros2_ws && colcon build
 ```
 
-Start the Docker Desktop application and open a terminal to build the Dockerfile into an image. The build arguments must be used to give a path to a folder of your host machine that is going to be the shared folder, e.g. `/Users/username/shared` and also a path to a folder in the container, e.g. `/shared`.
+Start the Docker Desktop application and open a terminal to build the Dockerfile into an image. The build arguments must be used to give a path to a folder of your host machine that is going to be the shared folder, e.g. `/Users/username/shared` and also a path to a folder in the container, e.g. `/shared`. Give it an optional arbitrary tag, e.g. `cyberbotics/webots_ros2_docker:latest`.
 ```bash
 cd path/to/the/Dockerfile
 docker build . --file Dockerfile --tag cyberbotics/webots_ros2_docker:latest --build-arg HOST_SHARED_DIRECTORY=/Users/username/shared --build-arg CONTAINER_SHARED_DIRECTORY=/shared
@@ -163,7 +163,7 @@ export WEBOTS_HOME=/usr/local/webots
 source install/local_setup.bash
 
 # Start demo package (e.g. webots_ros2_epuck)
-ros2 launch webots_ros2_universal_robot multirobot_launch.py
+ros2 launch webots_ros2_epuck robot_launch.py
 ```
 
 ### Windows
@@ -188,17 +188,17 @@ Running `webots_ros2` inside WSL is very similar to Linux. The only difference i
 ### macOS
 As mentioned in the installation section, the package uses the shared folder to communicate with Webots from the container to the host. For the package to start Webots on the host, a local simulation server must be started.
  
-The server can be found here: [local_simulation_server.py](https://github.com/cyberbotics/webots-server/blob/enhancement-add-local-webots-server/local_simulation_server.py). Run the server on port 2000 using the following command in the terminal on the host:
+The server can be downloaded here: [local_simulation_server.py](https://github.com/cyberbotics/webots-server/blob/enhancement-add-local-webots-server/local_simulation_server.py). Run the server using the following command in a host terminal (not in the container):
 ```bash
-python3 local_simulation_server.py 2000
+python3 local_simulation_server.py
 ```
 
-Run the container from the `Container` tab of the Docker Desktop application and copy its id. In a terminal, the container can be executed with its id.
+Run the container from the `Container` tab of the Docker Desktop application and copy its id. In a new terminal, the container can be executed with its id.
 ```bash
 docker exec -it <id> bash
 ```
 
-In the same terminal, execute the following commands to start a package
+In the same terminal (in the container), execute the following commands to start a package
 ```bash
 # Source ROS2
 source /opt/ros/humble/setup.bash
