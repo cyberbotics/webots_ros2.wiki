@@ -16,8 +16,19 @@ The new versions of the Webots ROS 2 packages should appear in the SYNC list wit
 
 Make sure `python` command point to python3 and not python2.
 
+### Package versions
+Update all the packages to the new version by running the [version_increase](https://github.com/cyberbotics/webots_ros2/blob/master/scripts/version_increase.bash) script.
+```bash
+./scripts/version_increase 1.0.0
+```
+
+### Changelogs
+Each package contains its `CHANGELOG.rst` file. These files must be updated manually for each new feature. For consistency matter, they should be modified the following way:
+* Every change made to a package must be reflected in its `CHANGELOG.rst` file. For example, if a new feature is added to `webots_ros2_epuck` and `webots_ros2_mavic`, their respective changelogs should be updated, i.e. [webots_ros2_epuck/CHANGELOG.rst](https://github.com/cyberbotics/webots_ros2/blob/master/webots_ros2_epuck/CHANGELOG.rst) and [webots_ros2_mavic/CHANGELOG.rst](https://github.com/cyberbotics/webots_ros2/blob/master/webots_ros2_mavic/CHANGELOG.rst). 
+* All changes for a new version reported in the packages should also be reported in the [main CHANGELOG.rst](https://github.com/cyberbotics/webots_ros2/blob/master/webots_ros2/CHANGELOG.rst) file, contained in the `webots_ros2` package.
+
 ### Tag
-Make sure that every branch version is up to date, the changelogs date are set, and create a tag corresponding to the version (specified in the `package.xml` files, make also sure the version in these files is up to date):
+Make sure that every branch version is up to date, the changelogs date are set, and create a tag corresponding to the version:
 ```
 git tag -a 1.0.0 -m "Version 1.0.0"
 git push origin 1.0.0
