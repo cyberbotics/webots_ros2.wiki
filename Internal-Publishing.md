@@ -80,7 +80,7 @@ Go to [webots_ros2/releases](https://github.com/cyberbotics/webots_ros2/releases
 
 Choose the tag corresponding to your new version. Put it also as title. In the description field, write the following by replacing by your data:
 ```
-**Targets Webots <RXXXXx>**
+**Targets Webots RXXXXx**
 
 Notable changes:
 <changes reported in the main changelog file>
