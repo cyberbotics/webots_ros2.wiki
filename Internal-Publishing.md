@@ -75,6 +75,19 @@ Check the message written in the console in order to establish which privileges 
 Preferably, it can be done automatically in the previous step or by calling the same command with the option `--pull-request-only`.
 Bloom will take care of filling everything up. Alternatively, it can be done manually by creating a PR on https://github.com/ros/rosdistro (the diff is shown at the end of the `bloom-release` procedure).
 
+### Create the release assets
+Go to [webots_ros2/releases](https://github.com/cyberbotics/webots_ros2/releases) and press the `Draft a new release` button.
+
+Choose the tag corresponding to your new version. Put it also as title. In the description field, write the following by replacing by your data:
+```
+**Targets Webots <RXXXXx>**
+
+Notable changes:
+<changes reported in the main changelog file>
+```
+
+Tick the `Set as the latest release` box and publish the release.
+
 ## Debugging
 To create a test Debian package navigate to the target package and:
 ```
