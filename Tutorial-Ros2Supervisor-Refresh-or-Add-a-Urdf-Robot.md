@@ -136,7 +136,7 @@ This launch file is the one used for the `UR5e Simple Example` example from [Uni
 You can test these two launch files as they are shipped with the `webots_ros2_universal_robot` package by first running the following in a terminal:
 
 ```
-ros2 launch webots_ros2_universal_robot world_robot_launch.py
+ros2 launch webots_ros2_universal_robot robot_world_launch.py
 ```
 
 ![](./assets/universal_robot_empty.png)
@@ -144,7 +144,7 @@ ros2 launch webots_ros2_universal_robot world_robot_launch.py
 As you can see, Webots will be launched but the robot is not yet here. Open a second terminal and run:
 
 ```
-ros2 launch webots_ros2_universal_robot nodes_robot_launch.py
+ros2 launch webots_ros2_universal_robot robot_nodes_launch.py
 ```
 
 ![](./assets/universal_robot_spawned.png)
