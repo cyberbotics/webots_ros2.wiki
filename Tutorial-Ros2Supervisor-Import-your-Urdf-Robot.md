@@ -101,7 +101,7 @@ def generate_launch_description():
         ros2_supervisor,
 
         # Request the spawn of your URDF robot
-        spawn_URDF_robot
+        spawn_URDF_robot,
 
         # Launch the driver node once the URDF robot is spawned
         launch.actions.RegisterEventHandler(
