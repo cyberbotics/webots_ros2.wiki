@@ -1,0 +1,60 @@
+## Install `webots_ros2`
+
+On Windows, WSL (Windows Subsystem for Linux) allows to improve the user experience with ROS2 compared to native Windows installation, as it runs on a Linux platform.
+You can then either install `webots_ros2` from the official released package, or install it from the last up-to-date sources committed on this repository.
+
+### Install WSL2
+Install WSL with an Ubuntu version which is compatible with your ROS distribution and upgrade to WSL2 following the [official Microsoft tutorial](https://learn.microsoft.com/en-us/windows/wsl/install).
+
+### Install ROS2
+Install ROS2 inside Ubuntu WSL, following the [official ROS tutorial](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html).
+
+### Install `webots_ros2` distributed package
+The following command must be run inside the WSL environment.
+```bash
+sudo apt-get install ros-$ROS_DISTRO-webots-ros2
+```
+
+### Install `webots_ros2` from sources
+The following commands must be run inside the WSL environment.
+```bash
+# Create a ROS2 workspace
+mkdir -p ~/ros2_ws/src
+
+# Source ROS2 environment
+source /opt/ros/$ROS_DISTRO/setup.bash
+
+# Retrieve the sources
+cd ~/ros2_ws
+git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git src/webots_ros2
+
+# Install dependencies
+sudo apt install python3-pip python3-rosdep python3-colcon-common-extensions
+sudo rosdep init && rosdep update
+rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO
+
+# Building packages
+colcon build
+
+# Source this workspace (careful when also sourcing others)
+source install/local_setup.bash
+```
+
+## Launch demos
+WSL doesn't support hardware acceleration. Therefore, Webots should be started on Windows, while the ROS part is running inside WSL.
+ 
+To do so, the following commands must be run inside the WSL environment.
+```bash
+source /opt/ros/$ROS_DISTRO/setup.bash
+
+# To start a specific Windows Webots installation, set WEBOTS_HOME by using the mount point "/mnt" (e.g. C:\Program Files\Webots)
+export WEBOTS_HOME=/mnt/c/Program\ Files/Webots
+
+# If installed from sources, source the ROS2 workspace
+source install/local_setup.bash
+
+# Start package (e.g. webots_ros2_epuck)
+ros2 launch webots_ros2_epuck robot_launch.py 
+```
+
+Running `webots_ros2` inside WSL is very similar to Linux. The only difference is in how the Webots installation folder is specified.
