@@ -58,3 +58,7 @@ ros2 launch webots_ros2_epuck robot_launch.py
 ```
 
 Running `webots_ros2` inside WSL is very similar to Linux. The only difference is in how the Webots installation folder is specified.
+
+The packages can now be used as regular ROS packages.
+
+Refer to the [colcon tutorial](https://index.ros.org//doc/ros2/Tutorials/Colcon-Tutorial) for more information on building ROS2 workspace with colcon.
