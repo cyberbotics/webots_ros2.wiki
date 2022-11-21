@@ -24,7 +24,7 @@ ros2 launch webots_ros2_universal_robot multirobot_launch.py
 
 > **ROS2 Environment**: Make sure your ROS2 environment is sourced (`source /opt/ros/$ROS_DISTRO/setup.bash`).
 
-> **Webots Installation**: If you don't have the correct version of Webots installed the package will offer an automatic installation. In that case, you will need to re-run the command once Webots is installed and configured.
+> **Webots Installation**: If you don't have the correct version of Webots installed the package will offer an automatic installation. In that case, you will need to re-run the command once Webots is installed and configured. This is only possible on Linux and Windows.
 
 This command will launch Webots simulation with two robotics arms, ABB and UR5e, moving cans.
 
