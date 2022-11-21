@@ -11,9 +11,9 @@ Install `webots_ros2` package using a package manager:
 sudo apt-get install ros-$ROS_DISTRO-webots-ros2
 ```
 
-> **Windows**: From Webots R2023a, `webots_ros2` must be installed and started in a WSL (Windows Subsystem for Linux) environment on Windows. Please follow the [Complete Installation Guide](Complete-Installation-Guide) for more information.
+> **Windows**: From Webots R2023a, `webots_ros2` must be installed and started in a WSL (Windows Subsystem for Linux) environment on Windows. Please follow the [Windows Installation Guide](Windows-Installation-Guide) for more information.
 
-> **macOS**: On macOS, a solution based on Docker containers allows to run the package on a Linux platform, while Webots runs on the host machine. Please follow the [Complete Installation Guide](Complete-Installation-Guide) for more information.
+> **macOS**: On macOS, a solution based on Docker containers allows to run the package on a Linux platform, while Webots runs on the host machine. Please follow the [macOS Installation Guide](macOS-Installation-Guide) for more information.
 
 ## Try the Demo
 
