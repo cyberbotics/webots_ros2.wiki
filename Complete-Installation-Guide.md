@@ -14,7 +14,7 @@ If you have more than one installation of Webots, ROS2 will look for Webots at t
     * **Linux**: `/usr/local/webots` and `/snap/webots/current/usr/share/webots`.
     * **Windows Subsystem for Linux (WSL)**: `C:\Program Files\Webots`.
     * **macOS**: `WEBOTS_HOME` must be set for the local simulation server to work. See the instructions about macOS below for more details.
-4. If Webots couldn't be found, `webots_ros2` will show a window and offer automatic Webots installation of the last compatible version.
+4. If Webots couldn't be found, `webots_ros2` will show a window and offer automatic Webots installation of the last compatible version (only on Linux and Windows).
 
 ### Installation instructions
 The installation guides for every platform can be found below:
