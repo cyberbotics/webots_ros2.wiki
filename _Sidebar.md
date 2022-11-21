@@ -1,6 +1,7 @@
 #### [Home](Home)
 #### [Getting Started](Getting-Started)
 #### [Complete Installation Guide](Complete-Installation-Guide)
+- [Linux Installation Guide](Linux-Installation-Guide)
 #### [Tutorials](Tutorials)
 - [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
 - [Creating a Custom Package](Tutorial-Creating-a-Custom-Package)
