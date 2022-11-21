@@ -85,3 +85,7 @@ source install/local_setup.bash
 # Start package (e.g. webots_ros2_epuck)
 ros2 launch webots_ros2_epuck robot_launch.py 
 ```
+
+The packages can now be used as regular ROS packages.
+
+Refer to the [colcon tutorial](https://index.ros.org//doc/ros2/Tutorials/Colcon-Tutorial) for more information on building ROS2 workspace with colcon.
