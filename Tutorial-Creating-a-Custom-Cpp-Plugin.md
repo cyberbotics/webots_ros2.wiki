@@ -246,4 +246,4 @@ Then, in the robot description file (e.g. `your_robot_description.urdf`), under 
 ```
 
 ## Check if your plugin is running properly
-When loading your robot in Webots using its URDF, you should see the message message node message "Hello from WebotsRos2PluginExample!". Also, if you list the available ros2 topics ('ros2 topic list'), you should see the new topic "/cmd_vel_plugin".
+When loading your robot in Webots using its URDF, you should see the message message node message **"Hello from WebotsRos2PluginExample!"**. Also, if you list the available ros2 topics (`ros2 topic list`), you should see the new topic `/cmd_vel_plugin`.
