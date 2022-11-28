@@ -68,7 +68,7 @@ namespace webots_ros2_plugin_example
     rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr cmd_vel_subscription_;
     geometry_msgs::msg::TwistStamped cmd_vel_msg;
 
-  // Motors
+    // Motors
     WbDeviceTag right_motor;
     WbDeviceTag left_motor;
 
@@ -139,7 +139,7 @@ namespace webots_ros2_plugin_example
     wb_motor_set_velocity(right_motor, command_motor_right);
   }
 
-  bool MyRobotDriverPlugin::preStep() {
+  bool WebotsRos2PluginExample::preStep() {
     // Update only if needed
     if (node_->robot()->getTime() - last_update < publish_timestep)
       return false;
@@ -147,7 +147,7 @@ namespace webots_ros2_plugin_example
     return true;
   }
 
-  void MyRobotDriverPlugin::cmd_vel_callback(const geometry_msgs::msg::TwistStamped::SharedPtr msg){
+  void WebotsRos2PluginExample::cmd_vel_callback(const geometry_msgs::msg::TwistStamped::SharedPtr msg){
     cmd_vel_msg.header = msg->header;
     cmd_vel_msg.twist = msg->twist;
   }
@@ -162,7 +162,7 @@ PLUGINLIB_EXPORT_CLASS(webots_ros2_plugin_example::WebotsRos2PluginExample, webo
 
 ### `pluginlib` Description File
 
-This file xml is necessary for the `pluginlib` to be able to find your Webots ROS 2 plugin. For this example, the file is "webots_ros2_plugin_example.xml", which is later reference in the CMakeList.txt file using the 'pluginlib_export_plugin_description_file' macro.
+This file `xml` is necessary for the `pluginlib` to be able to find your Webots ROS 2 plugin. For this example, the file is "webots_ros2_plugin_example.xml", which is later reference in the CMakeList.txt file using the `pluginlib_export_plugin_description_file` macro.
 
 ```xml
 <library path="webots_ros2_plugin_example">
