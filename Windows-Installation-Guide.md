@@ -30,7 +30,7 @@ git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git sr
 
 # Install dependencies
 sudo apt install python3-pip python3-rosdep python3-colcon-common-extensions
-sudo rosdep init && apt-get update && rosdep update
+sudo rosdep init && sudo apt-get update && rosdep update
 rosdep install --from-paths src --ignore-src --rosdistro $ROS_DISTRO
 
 # Building packages
