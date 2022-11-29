@@ -86,6 +86,6 @@ source install/local_setup.bash
 ros2 launch webots_ros2_epuck robot_launch.py 
 ```
 
-The packages can now be used as regular ROS packages.
+If Webots is closed or the ROS 2 process is interrupted, the local server will automatically wait for a new package launch and the shared folder will be cleaned for the next run.
 
 Refer to the [colcon tutorial](https://index.ros.org//doc/ros2/Tutorials/Colcon-Tutorial) for more information on building ROS2 workspace with colcon.
