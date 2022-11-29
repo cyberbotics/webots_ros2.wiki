@@ -30,11 +30,11 @@ RUN sudo apt install ros-humble-desktop -y
 # Clone webots_ros2 sources and configure for arm64 architecture
 RUN source /opt/ros/humble/setup.bash
 RUN git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git ~/ros2_ws/src/webots_ros2
-RUN cd ~/ros2_ws/src/webots_ros2/webots_ros2_driver/webots && git checkout arm64 && cd ~/ros2_ws
 
 # Install ros dependencies
 RUN sudo apt install python3-pip python3-rosdep python3-colcon-common-extensions -y
 RUN sudo rosdep update
+RUN sudo apt-get update
 RUN rosdep install --from-paths ~/ros2_ws/src --ignore-src --rosdistro humble -y
 
 # Build packages
@@ -62,13 +62,13 @@ The container is fully configured. It can be shut down from the Docker Desktop a
 
 As mentioned in the installation section, the package uses the shared folder to communicate with Webots from the container to the host. For the package to start Webots on the host, a local simulation server must be started.
  
-The server can be downloaded here: [local_simulation_server.py](https://github.com/cyberbotics/webots-server/blob/main/local_simulation_server.py). Specify the Webots installation folder in WEBOTS_HOME (e.g. `/Applications/Webots.app`) and run the server using the following commands in a host terminal (not in the container):
+The server can be downloaded here: [local_simulation_server.py](https://github.com/cyberbotics/webots-server/blob/main/local_simulation_server.py). Specify the Webots installation folder in WEBOTS_HOME (e.g. `/Applications/Webots.app`) and run the server using the following commands in a new terminal:
 ```bash
 export WEBOTS_HOME=/Applications/Webots.app
 python3 local_simulation_server.py
 ```
 
-Run the container from the `Container` tab of the Docker Desktop application and copy its id. In a new terminal, the container can be executed with its id.
+Run/start the container from the `Container` tab of the Docker Desktop application (if not done yet) and copy its id. In a new terminal, the container can be executed with its id.
 ```bash
 docker exec -it <id> bash
 ```
