@@ -7,7 +7,7 @@ Install the Docker Desktop application on your machine following the [official D
 
 Copy the following lines in a text file and save it with the name `Dockerfile` in an empty folder. The file is made for the Humble distribution. Other distributions are not yet supported.
 ```bash
-FROM arm64v8/ros:humble-perception
+FROM amd64/ros:humble-perception # use "FROM arm64v8/ros:humble-perception" on Apple Silicon devices
 SHELL ["/bin/bash", "-c"]
 
 ARG HOST_SHARED_DIRECTORY
@@ -48,27 +48,25 @@ docker build . --file Dockerfile --tag cyberbotics/webots_ros2_docker:latest --b
 ```
 
 ### Run the Docker container
-On Docker Desktop, in the `Images` tab, RUN the image you have just built `cyberbotics/webots_ros2_docker:latest`.
+In a terminal, use the following command to run the image you have just built. Give the same paths for the host and container folders to be shared as given in the previous section. Choose a name for your container, so that you can start it again later.
 
-In the pop-up window, open the pull-down `Optional Settings` menu. You can optionally choose a name for your container.
+```bash
+docker run --name container_name -it -v /Users/username/shared:/shared cyberbotics/webots_ros2_docker:latest bash
+```
 
-In the `Volumes` section, give the same paths for the host and container folders to be shared as given in the Dockerfile.
-
-Click on the `Run` button to start the container.
-
-The container is fully configured. It can be shut down from the Docker Desktop application and restarted at any time, with exactly the same configuration. There is no need to repeat these steps every time you need to use the package.
+The container is now fully configured. It can be shut down from the Docker Desktop application and restarted at any time, with exactly the same configuration in the `Containers` tab of the application by clicking the `Start` button. There is no need to repeat the previous configuration steps every time you need to use the package.
 
 ## Launch demos
 
 As mentioned in the installation section, the package uses the shared folder to communicate with Webots from the container to the host. For the package to start Webots on the host, a local simulation server must be started.
  
-The server can be downloaded here: [local_simulation_server.py](https://github.com/cyberbotics/webots-server/blob/main/local_simulation_server.py). Specify the Webots installation folder in WEBOTS_HOME (e.g. `/Applications/Webots.app`) and run the server using the following commands in a new terminal:
+The server can be downloaded here: [local_simulation_server.py](https://github.com/cyberbotics/webots-server/blob/main/local_simulation_server.py). Specify the Webots installation folder in WEBOTS_HOME (e.g. `/Applications/Webots.app`) and run the server using the following commands in a new terminal (not in the container):
 ```bash
 export WEBOTS_HOME=/Applications/Webots.app
 python3 local_simulation_server.py
 ```
 
-Run/start the container from the `Container` tab of the Docker Desktop application (if not done yet) and copy its id. In a new terminal, the container can be executed with its id.
+Run/start the container from the `Containers` tab of the Docker Desktop application (if not done yet) and copy its id. In a new terminal, the container can be accessed with its id.
 ```bash
 docker exec -it <id> bash
 ```
