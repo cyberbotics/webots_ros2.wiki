@@ -5,7 +5,7 @@ On macOS, a solution based on Docker containers allows to improve the user exper
 ### Build the Dockerfile
 Install the Docker Desktop application on your machine following the [official Docker tutorial](https://docs.docker.com/desktop/install/mac-install/). Be sure to choose the correct version between Apple Silicon and Intel chips.
 
-Copy the following lines in a text file and save it with the name `Dockerfile` in an empty folder. The file is made for the Humble distribution. Other distributions are not yet supported.
+Copy the following lines in a text file and save it with the name `Dockerfile` in an empty folder. The file is made for the Humble distribution. Other distributions are not yet supported. If you are on Apple Silicon, be sure to edit the first line.
 ```bash
 FROM amd64/ros:humble-perception # use "FROM arm64v8/ros:humble-perception" on Apple Silicon devices
 SHELL ["/bin/bash", "-c"]
