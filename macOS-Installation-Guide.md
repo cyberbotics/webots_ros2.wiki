@@ -3,7 +3,7 @@
 On macOS, a solution based on Docker containers allows to improve the user experience with ROS2 compared to native macOS installation, as it allows to run ROS on a Linux platform. The Docker container is responsible to run all the ROS part and connects to the host machine through TCP connection to start Webots. A shared folder allows to transfer the world and other resource files.
 
 ### Build the Dockerfile
-Install the Docker Desktop application on your machine following the [official Docker tutorial](https://docs.docker.com/desktop/install/mac-install/).
+Install the Docker Desktop application on your machine following the [official Docker tutorial](https://docs.docker.com/desktop/install/mac-install/). Be sure to choose the correct version between Apple Silicon and Intel chips.
 
 Copy the following lines in a text file and save it with the name `Dockerfile` in an empty folder. The file is made for the Humble distribution. Other distributions are not yet supported.
 ```bash
@@ -27,7 +27,7 @@ RUN sudo apt update
 RUN sudo apt upgrade -y
 RUN sudo apt install ros-humble-desktop -y
 
-# Clone webots_ros2 sources and configure for arm64 architecture
+# Clone webots_ros2 sources (master branch by default)
 RUN source /opt/ros/humble/setup.bash
 RUN git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git ~/ros2_ws/src/webots_ros2
 
@@ -54,7 +54,7 @@ In a terminal, use the following command to run the image you have just built. G
 docker run --name container_name -it -v /Users/username/shared:/shared cyberbotics/webots_ros2_docker:latest bash
 ```
 
-The container is now fully configured. It can be shut down from the Docker Desktop application and restarted at any time, with exactly the same configuration in the `Containers` tab of the application by clicking the `Start` button. There is no need to repeat the previous configuration steps every time you need to use the package.
+The container is now fully configured. It can be shut down from the Docker Desktop application and restarted at any time, with exactly the same configuration in the `Containers` tab of the application by clicking the `Start` button. There is no need to repeat the previous configuration steps every time you need to use the package. You can start the container and directly follow the instructions of the next section "Launch demos".
 
 ## Launch demos
 
@@ -71,7 +71,7 @@ Run/start the container from the `Containers` tab of the Docker Desktop applicat
 docker exec -it <id> bash
 ```
 
-In the same terminal (in the container), execute the following commands to start a package
+In the same terminal (in the container), execute the following commands to start a package:
 ```bash
 # Source ROS2
 source /opt/ros/humble/setup.bash
