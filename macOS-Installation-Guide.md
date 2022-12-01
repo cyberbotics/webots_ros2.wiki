@@ -80,8 +80,8 @@ source /opt/ros/humble/setup.bash
 cd ~/ros2_ws
 source install/local_setup.bash
 
-# Start package (e.g. webots_ros2_epuck)
-ros2 launch webots_ros2_epuck robot_launch.py 
+# Start package (e.g. webots_ros2_universal_robot)
+ros2 launch webots_ros2_universal_robot multirobot_launch.py
 ```
 
 If Webots is closed or the ROS 2 process is interrupted, the local server will automatically wait for a new package launch and the shared folder will be cleaned for the next run.
