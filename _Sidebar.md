@@ -46,31 +46,5 @@
 
 ---
 
-#### Deprecated `webots_ros2_core` interface
-
-#### [Tutorials](Deprecated-Tutorials)
-- [Write ROS2 Driver](Deprecated-Tutorial-Write-ROS2-Driver)
-  - [Universal Launcher](Deprecated-Tutorial-Write-ROS2-Driver#universal-launcher)
-  - [Custom ROS2 Driver and Package](Deprecated-Tutorial-Write-ROS2-Driver#custom-ros2-driver-and-package)
-
-- [Video tutorials by Soft illusion](https://www.youtube.com/watch?v=jU_FD1_zAqo&list=PLt69C9MnPchkP0ZXZOqmIGRTOch8o9GiQ&index=1)
-
-#### [References](Deprecated-References)
-- [Devices](Deprecated-API-Devices)
-  - [Robot](Deprecated-API-Devices#robot-device)
-  - [LED](Deprecated-API-Devices#led-device)
-  - [Sensor](Deprecated-API-Devices#sensor-device)
-    - [Lidar](Deprecated-API-Devices#lidar-device)
-    - [Camera](Deprecated-API-Devices#camera-device)
-    - [DistanceSensor](Deprecated-API-Devices#distance-sensor-device)
-    - [IMU](Deprecated-API-Devices#imu-device)
-    - [LightSensor](Deprecated-API-Devices#light-sensor-device)
-- [WebotsNode](Deprecated-API-WebotsNode)
-- [WebotsLauncher](Deprecated-API-WebotsLauncher)
-- [JointStatePublisher](Deprecated-API-JointStatePublisher)
-- [Utils](Deprecated-API-Utils)
-
----
-
 #### Internal
 - [Publishing](Internal-Publishing)
