@@ -7,7 +7,7 @@ Install the Docker Desktop application on your machine following the [official D
 
 Copy the following lines in a text file and save it with the name `Dockerfile` in an empty folder. The file is made for the Humble distribution. Other distributions are not yet supported. If you are on Apple Silicon, be sure to edit the first line.
 ```bash
-FROM amd64/ros:humble-perception # use "FROM arm64v8/ros:humble-perception" on Apple Silicon devices
+FROM arm64v8/ros:humble-perception # use "FROM amd64/ros:humble-perception" on Apple devices with Intel chips.
 SHELL ["/bin/bash", "-c"]
 
 ARG HOST_SHARED_DIRECTORY
