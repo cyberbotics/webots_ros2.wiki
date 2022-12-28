@@ -52,3 +52,11 @@ If you installed the official released package in the previous section, you can 
 Installation is done, remains each time the VM is restarted. 
 
 Apply steps as in Docker solution.
+
+Add WEBOTS_SHARED_FOLDER if not in .bashrc
+
+## Pre-compiled Images
+
+Give link to R2023a image.
+
+WEBOTS_SHARED_FOLDER is not set -> should be set to host:/home/ubuntu/shared
