@@ -90,7 +90,7 @@ source install/local_setup.bash
 ## Pre-configured Images
 The following links provide you with UTM images for each version of Webots. The `webots_ros2` version is installed from the official repository (not from sources) and is typically the first one that is compatible with the corresponding Webots version. You are welcome to download an image and upgrade the package, or install it from source if necessary.
 
-Coming soon: [R2023a]()
+* Coming soon: [R2023a]()
 
 The WEBOTS_SHARED_FOLDER environment variable must always be set for the package to work properly in the virtual machine (VM). This variable specifies the location of the shared folder that is used to exchange data between the host machine and the VM for the webots_ros2 package. The value for this variable should be in the format of <host shared folder>:<VM shared folder>, where <host shared folder> is the path to the shared folder on the host machine and <VM shared folder> is the path to the same shared folder on the VM.
 
