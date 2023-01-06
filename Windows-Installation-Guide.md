@@ -63,10 +63,28 @@ The packages can now be used as regular ROS packages.
 
 Refer to the [colcon tutorial](https://index.ros.org//doc/ros2/Tutorials/Colcon-Tutorial) for more information on building ROS2 workspace with colcon.
 
-## RViz setup
-By default, RViz2 won't work in WSL, as no display is available. To use RViz, you must enable X11 forwarding.
+## RViz troubleshooting
+With recent versions of WSL2, RViz should work out of the box.
 
-The following steps can be followed:
+You can check if it works correctly by running any example that uses RViz, for example:
+```bash
+ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam:=true
+```
+The Tiago robot can be controlled using:
+```bash
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+```
+
+With older WSL versions, RViz2 may not work directly, as no display is available. To use RViz, you can either upgrade WSL or enable X11 forwarding.
+
+### Upgrade WSL
+In a Windows shell:
+```bash
+wsl --update
+```
+
+### Enable X11 forwarding
+For older versions of WSL, the following steps can be followed:
 1. Install [VcXsrv](https://sourceforge.net/projects/vcxsrv/).
 2. Launch VcXsrv. You can leave most of the parameters default, except the `Extra settings` page, where you must set `Clipboard`, `Primary Selection` and `Disable access control` and unset `Native opengl`.
 3. You can save the configuration for future launches.
@@ -78,12 +96,4 @@ The following steps can be followed:
     You can add this to your `.bashrc`, so that it is set for every future WSL environment.
     ```bash
     echo "export DISPLAY=$(ip route list default | awk '{print }'):0" >> ~/.bashrc
-    ```
-6. You can now run any example that uses RViz, for example:
-    ```bash
-    ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam:=true
-    ```
-    The Tiago robot can be controlled using:
-    ```bash
-    ros2 run teleop_twist_keyboard teleop_twist_keyboard
     ```
