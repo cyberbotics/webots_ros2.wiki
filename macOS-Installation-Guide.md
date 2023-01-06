@@ -50,16 +50,8 @@ In this section, ROS 2 is installed in the VM and the shared folder is configure
 
   You can add this command line to the `~/.bashrc` file to automatically set this environment variable when starting a new terminal.
 
-### Install the package
-If you want to install the package from sources, you can skip this section and directly follow the instructions in the [next one](#install-the-package-from-sources).
-
-```bash
-# Install released package
-sudo apt-get install ros-$ROS_DISTRO-webots-ros2
-```
-
 ### Install the package from sources
-If you installed the official released package in the previous section, you can skip this one.
+For now the package can only be installed from sources.
 
 ```bash
 # Install git
@@ -88,15 +80,15 @@ source install/local_setup.bash
 ```
 
 ## Pre-configured Images
-The following links provide you with UTM images for each version of Webots. The `webots_ros2` version is installed from the official repository (not from sources) and is typically the first one that is compatible with the corresponding Webots version. You are welcome to download an image and upgrade the package, or install it from source if necessary.
+The following links provide you with UTM images for each version of Webots. The `webots_ros2` version is installed from the official repository (not from sources) and is typically the first one that is compatible with the corresponding Webots version. You are welcome to download an image and upgrade the package, or install it from sources if necessary.
 
 * Coming soon: [R2023a]()
 
-The WEBOTS_SHARED_FOLDER environment variable must always be set for the package to work properly in the virtual machine (VM). This variable specifies the location of the shared folder that is used to exchange data between the host machine and the VM for the webots_ros2 package. The value for this variable should be in the format of <host shared folder>:<VM shared folder>, where <host shared folder> is the path to the shared folder on the host machine and <VM shared folder> is the path to the same shared folder on the VM.
+The `WEBOTS_SHARED_FOLDER` environment variable must always be set for the package to work properly in the virtual machine (VM). This variable specifies the location of the shared folder that is used to exchange data between the host machine and the VM for the `webots_ros2` package. The value for this variable should be in the format of `<host shared folder>:<VM shared folder>`, where `<host shared folder>` is the path to the shared folder on the host machine and `<VM shared folder>` is the path to the same shared folder on the VM.
 
 In the pre-configured images, `WEBOTS_SHARED_FOLDER` is already set in `~/.bashrc`. You will need to update it to use the correct path for the host folder.
 
-In `~/.bashrc`:
+In the `~/.bashrc` file:
 ```bash
 export WEBOTS_SHARED_FOLDER=/path/to/host/shared/folder:/home/ubuntu/shared
 ```
