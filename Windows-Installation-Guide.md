@@ -83,3 +83,7 @@ The following steps can be followed:
     ```bash
     ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam:=true
     ```
+    The Tiago robot can be controlled using:
+    ```bash
+    ros2 run teleop_twist_keyboard teleop_twist_keyboard
+    ```
