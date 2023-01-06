@@ -4,7 +4,6 @@
 - [Linux Installation Guide](Linux-Installation-Guide)
 - [Windows Installation Guide](Windows-Installation-Guide)
 - [macOS Installation Guide](macOS-Installation-Guide)
-- [macOS Installation Guide VM](macOS-Installation-Guide-VM)
 #### [Tutorials](Tutorials)
 - [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
 - [Creating a Custom Package](Tutorial-Creating-a-Custom-Package)
