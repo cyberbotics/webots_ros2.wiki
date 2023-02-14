@@ -18,21 +18,24 @@ Please take a look at the picture below to get a better idea of the plugin syste
 The tree below depicts the minimal file structure for a custom plugin.
 
 ```
-.
-├── include
-│   └── webots_ros2_plugin_example
-│       └── WebotsRos2PluginExample.hpp
-├── src
-│   └── WebotsRos2PluginExample.cpp
-├── webots_ros2_plugin_example.xml
-├── CMakeLists.txt
-└── package.xml
+ros2_ws
+└── src    
+    └── webots_ros2_plugin_example
+        ├── include
+        │   └── webots_ros2_plugin_example
+        │       └── WebotsRos2PluginExample.hpp
+        ├── src
+        │   └── WebotsRos2PluginExample.cpp
+        ├── webots_ros2_plugin_example.xml
+        ├── CMakeLists.txt
+        └── package.xml
 ```
 
 - The `include/webots_ros2_plugin_example/WebotsRos2PluginExample.hpp` file, see the [Plugin C++ Header File](#plugin-c-header-file) section.
 - The `src/WebotsRos2PluginExample` file, see the [Plugin C++ Implementation File](#plugin-c-implementation-file) section.
 - The `webots_ros2_plugin_example.xml` `pluginlib` description file (see the [`pluginlib` Description File](#pluginlib-description-file) section).
 - The `CMakeLists.txt` file (see the [Plugin CMake File](#plugin-cmake-file) section).
+- The `package.xml` file (see the [package.xml](#package-xml) section).
 
 ## Plugin Files
 
@@ -89,6 +92,7 @@ namespace webots_ros2_plugin_example
 
 #include "rclcpp/rclcpp.hpp"
 #include <webots/motor.h>
+#include <webots/robot.h>
 #include <functional>
 #include <cstdio>
 
@@ -103,13 +107,12 @@ namespace webots_ros2_plugin_example
   {
     // This method is executed once the plugin is loaded by the `webots_ros2_driver` package.
     // The `webots_ros2_driver::WebotsNode` inherits the `rclcpp::Node`, so you have all methods available from there.
-    // In addition, from the `webots_ros2_driver::WebotsNode` instance you can also get a `webots::Robot` reference (`node.robot()`).
+    // The C API of the Webots controller library must be used.
     
     // Print a simple message to see if your plugin has been loaded correctly:
     RCLCPP_INFO(rclcpp::get_logger("rclcpp"), "Hello from WebotsRos2PluginExample!");
-    node_ = node;
-    right_motor = node_->robot()->getDeviceTagFromName("right wheel motor");
-    left_motor = node_->robot()->getDeviceTagFromName("left wheel motor");
+    right_motor = wb_robot_get_device("right wheel motor");
+    left_motor = wb_robot_get_device("left wheel motor");
   
     // This parameter is read when loading the URDF file
     publish_timestep = parameters.count("updateRate") ? 1.0 / atof(parameters["updateRate"].c_str()) : 0;
@@ -119,7 +122,8 @@ namespace webots_ros2_plugin_example
     wb_motor_set_position(left_motor, INFINITY);
     wb_motor_set_velocity(right_motor, 0.0);
     wb_motor_set_velocity(left_motor, 0.0);
-
+    
+    node_ = node;
     cmd_vel_subscription_ = node_->create_subscription<geometry_msgs::msg::TwistStamped>("/cmd_vel_plugin",
                                                                                        rclcpp::SensorDataQoS().reliable(),
                                                                                        std::bind(&MyRobotDriverPlugin::cmd_vel_callback, 
@@ -231,12 +235,40 @@ ament_export_libraries(
 ament_package()
 ```
 
-## Register the Plugin in the URDF File
+### Package.xml
+package.xml is a file containing meta information about the package.
 
-Then, in the robot description file (e.g. `your_robot_description.urdf`), under the `<webots>` tag, you should include the plugin as following:
+```xml
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format2.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="2">
+  <name>webots_ros2_plugin_example</name>
+  <version>0.0.0</version>
+  <description>Plugin example in C++.</description>
+
+  <maintainer email="example@example.com">Example</maintainer>
+  <license>TODO: License declaration</license>
+
+  <exec_depend>rclcpp</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>webots_ros2_driver</exec_depend>
+  <exec_depend>pluginlib</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
+```
+
+## Use the plugin in your package
+
+You can create another custom package with your Webots project.
+Instuctions to do so can be found in the [official ROS 2 documentation](https://docs.ros.org/en/humble/Tutorials/Advanced/Simulators/Webots.html).
+
+In the robot description file (e.g. `my_robot.urdf`), under the `<webots>` tag, you should include the plugin as following:
 ```xml
 <?xml version="1.0" ?>
-<robot name="Your Robot">
+<robot name="My robot">
     <webots>
         <plugin type="webots_ros2_plugin_example::WebotsRos2PluginExample">
             <updateRate>100</updateRate>
@@ -246,4 +278,10 @@ Then, in the robot description file (e.g. `your_robot_description.urdf`), under 
 ```
 
 ## Check if your plugin is running properly
-When loading your robot in Webots using its URDF, you should see the message message node message **"Hello from WebotsRos2PluginExample!"**. Also, if you list the available ros2 topics (`ros2 topic list`), you should see the new topic `/cmd_vel_plugin`.
+When loading your robot in Webots using its URDF, you should see the message **"Hello from WebotsRos2PluginExample!"**. 
+Also, if you list the available ros2 topics (`ros2 topic list`), you should see the new topic `/cmd_vel_plugin`.
+
+You can move your robot around with the following command:
+```bash
+ros2 topic pub /cmd_vel_plugin geometry_msgs/TwistStamped "twist: { linear: { x: 0.1 } }"
+```
