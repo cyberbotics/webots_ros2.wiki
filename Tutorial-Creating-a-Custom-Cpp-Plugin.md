@@ -67,7 +67,6 @@ namespace webots_ros2_plugin_example
     void publishData();
     void cmd_vel_callback(const geometry_msgs::msg::TwistStamped::SharedPtr msg);
 
-    webots_ros2_driver::WebotsNode *node_;
     rclcpp::Subscription<geometry_msgs::msg::TwistStamped>::SharedPtr cmd_vel_subscription_;
     geometry_msgs::msg::TwistStamped cmd_vel_msg;
 
@@ -123,8 +122,7 @@ namespace webots_ros2_plugin_example
     wb_motor_set_velocity(right_motor, 0.0);
     wb_motor_set_velocity(left_motor, 0.0);
     
-    node_ = node;
-    cmd_vel_subscription_ = node_->create_subscription<geometry_msgs::msg::TwistStamped>("/cmd_vel_plugin",
+    cmd_vel_subscription_ = node->create_subscription<geometry_msgs::msg::TwistStamped>("/cmd_vel_plugin",
                                                                                        rclcpp::SensorDataQoS().reliable(),
                                                                                        std::bind(&MyRobotDriverPlugin::cmd_vel_callback, 
                                                                                        this, _1));
@@ -145,9 +143,9 @@ namespace webots_ros2_plugin_example
 
   bool WebotsRos2PluginExample::preStep() {
     // Update only if needed
-    if (node_->robot()->getTime() - last_update < publish_timestep)
+    if (wb_robot_get_time() - last_update < publish_timestep)
       return false;
-    last_update = node_->robot()->getTime();
+    last_update = wb_robot_get_time();
     return true;
   }
 
