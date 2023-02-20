@@ -42,7 +42,7 @@ ros2 launch webots_ros2_turtlebot robot_launch.py
 In the second terminal, launch cartographer as:
 
 ```bash
-ros2 launch turtlebot3_cartographer cartographer.launch.py use_sim_time:=true
+ros2 launch turtlebot3_cartographer cartographer.launch.py
 ```
 
 > You may need to run the command 2 or 3 times to get it working.
