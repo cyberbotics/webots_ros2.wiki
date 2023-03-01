@@ -7,6 +7,14 @@ The TIAGo package contains two examples.
 One example does SLAM and the other provides a navigation tool.
 Those examples are slightly different with the ones of the [TurtleBot3 Burger](Example-TurtleBot3-Burger) as TIAGo runs the SLAM and the navigation directly from its launcher file.
 
+### Prerequisite
+
+To run this example, you need the Navigation 2 package.
+You can install it with
+```bash
+sudo apt install ros-humble-nav2-bringup
+```
+
 ### TIAGo SLAM
 
 Run the launch file of the TIAGo with the following options:
