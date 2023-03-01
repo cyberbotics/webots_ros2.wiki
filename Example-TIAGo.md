@@ -15,6 +15,15 @@ You can install it with
 sudo apt install ros-humble-nav2-bringup
 ```
 
+For the SLAM part, you will need slam_toolbox for version 2023.0.2 and earlier:
+```bash
+sudo apt install ros-humble-slam-toolbox
+```
+
+For the SLAM part, you will need Cartographer for versions 2023.0.3 and later:
+```bash
+sudo apt install ros-humble-cartographer-ros
+```
 ### TIAGo SLAM
 
 Run the launch file of the TIAGo with the following options:
