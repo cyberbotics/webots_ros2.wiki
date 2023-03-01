@@ -9,18 +9,18 @@ Those examples are slightly different with the ones of the [TurtleBot3 Burger](E
 
 ### Prerequisite
 
-To run this example, you need the Navigation 2 package.
+To run this example, you need the `Navigation 2` package.
 You can install it with
 ```bash
 sudo apt install ros-humble-nav2-bringup
 ```
 
-For the SLAM part, you will need slam_toolbox for version 2023.0.2 and earlier:
+For the SLAM part, you will need `Slam Toolbox` for version 2023.0.2 and earlier:
 ```bash
 sudo apt install ros-humble-slam-toolbox
 ```
 
-For the SLAM part, you will need Cartographer for versions 2023.0.3 and later:
+For the SLAM part, you will need `Cartographer` for versions 2023.0.3 and later:
 ```bash
 sudo apt install ros-humble-cartographer-ros
 ```
