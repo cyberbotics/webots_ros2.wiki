@@ -40,6 +40,8 @@ You are now able to move the robot in the scene while the map is drawn RViz.
 
 <img src="assets/tiago_slam.gif" alt="TIAGo Slam" width="800">
 
+Note that the Cartographer configuration file is located in `webots_ros2_tiago/resource/cartographer.lua` from the package folder.
+
 ### TIAGo Navigation
 
 Run the launch file of the TIAGo with the following options:
@@ -47,7 +49,10 @@ Run the launch file of the TIAGo with the following options:
 ros2 launch webots_ros2_tiago robot_launch.py rviz:=true nav:=true
 ```
 
-Then set the initial pose by clicking on the `2D Pose Estimate` button in RViz2 and finally choose a goal position with the `Navigation2 Goal` button.
-The robot will plan a trajectory and move to the pose you defined.
+This will run RViz and the Navigation 2 package in addition to the Webots simulation.
+The map file is provided to the launcher file and is centered and rotated to match the robot's initial position.
+The initial position is therefore `(x=0.0, y=0.0, yaw=0.0)` and is provided to the navigation package in the configuration file `nav2_params.yaml`.
+Once every node is started, you can choose a goal position and orientation with the `Navigation2 Goal` button in RViz.
+The robot will plan a trajectory and move to the pose you defined inside Webots and RViz.
 
 <img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="800">
