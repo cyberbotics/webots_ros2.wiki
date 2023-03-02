@@ -83,7 +83,7 @@ source install/local_setup.bash
 If you don't want to setup the VM from scratch, the following links provide you with pre-configured UTM images for each version of Webots. 
 The `webots_ros2` version is installed from the official repository (not from sources) and is typically the first one that is compatible with the corresponding Webots version. You are welcome to download an image and upgrade the package, or install it from sources if necessary.
 
-* [Version 2023.0.2 for Webots R2023a](cyberbotics.com/files/ros2/webots_ros2_2023_0_2.utm.zip)
+* [Version 2023.0.2 for Webots R2023a](https://cyberbotics.com/files/ros2/webots_ros2_2023_0_2.utm.zip)
 
 When adding the image in the UTM software, you should also choose the path to the host shared folder before starting the VM (e.g. `/Users/username/shared`).
 The `WEBOTS_SHARED_FOLDER` environment variable must always be set for the package to work properly in the virtual machine (VM). 
