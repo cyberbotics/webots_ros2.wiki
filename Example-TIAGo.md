@@ -12,17 +12,17 @@ Those examples are slightly different with the ones of the [TurtleBot3 Burger](E
 To run this example, you need the `Navigation 2` package.
 You can install it with
 ```bash
-sudo apt install ros-humble-nav2-bringup
+sudo apt install ros-$(ROS_DISTRO)-nav2-bringup
 ```
 
 For the SLAM part, you will need `Slam Toolbox` for version 2023.0.2 and earlier:
 ```bash
-sudo apt install ros-humble-slam-toolbox
+sudo apt install ros-$(ROS_DISTRO)-slam-toolbox
 ```
 
 For the SLAM part, you will need `Cartographer` for versions 2023.0.3 and later:
 ```bash
-sudo apt install ros-humble-cartographer-ros
+sudo apt install ros-$(ROS_DISTRO)-cartographer-ros
 ```
 ### TIAGo SLAM
 
