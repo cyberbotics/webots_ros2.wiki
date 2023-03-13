@@ -56,3 +56,16 @@ Once every node is started, you can choose a goal position and orientation with 
 The robot will plan a trajectory and move to the pose you defined inside Webots and RViz.
 
 <img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="800">
+
+### Known issue: Nav2 and Fast-DDS
+
+On Humble, Fast-DDS is the default DDS.
+There is a known issue that Nav2 may not work correctly and fail randomly on Humble.
+See [this post](https://github.com/ros-planning/navigation2/issues/3033) for more information.
+If you encounter random failures of Nav2 on Humble, you can try to troubleshoot this issue by changing the DDS and setting `RMW_IMPLEMENTATION` before building the workspace:
+### 
+```bash
+sudo apt install ros-humble-rmw-cyclonedds-cpp
+export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+colcon build
+```
