@@ -37,33 +37,12 @@ source install/local_setup.bash
 Once the `turtlebot3_navigation2` package is ready you can launch a Webots simulation:
 
 ```bash
-ros2 launch webots_ros2_turtlebot robot_launch.py
+ros2 launch webots_ros2_turtlebot robot_launch.py rviz:=true nav:=true
 ```
 
-In the second terminal, launch Navigation2 as:
+The initial pose of the robot is automatically set through the parameters file.
 
-```bash
-export TURTLEBOT3_MODEL='burger'
-ros2 launch turtlebot3_navigation2 navigation2.launch.py \
-    use_sim_time:=true \
-    map:=$(ros2 pkg prefix webots_ros2_turtlebot --share)/resource/turtlebot3_burger_example_map.yaml
-```
-
-The command will initialize the Navigation2 package and open RVIz2.
-Make sure you set the initial pose by clicking `2D Pose Estimate` button in RViz2 or by executing the following command:
-```bash
-ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped '{
-    "header": { "frame_id": "map" },
-    "pose": {
-        "pose": {
-            "position": { "x": 0.0, "y": 0.0, "z": 0.0 },
-            "orientation": { "x": 0.0, "y": 0.0, "z": 0.0, "w": 1.0 }
-        }
-    }
-}'
-```
-
-Now you can set a goal for the Turtlebot using the `Navigation2 Goal` button.
+Now you can set a goal for the Turtlebot using the `Navigation2 Goal` button in RViz.
 
 > On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [navigation](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_navigation2/).
 
