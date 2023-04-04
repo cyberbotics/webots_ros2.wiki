@@ -36,17 +36,8 @@ source install/local_setup.bash
 
 Once the `turtlebot3_cartographer` package is ready to launch a Webots simulation:
 ```bash
-ros2 launch webots_ros2_turtlebot robot_launch.py
+ros2 launch webots_ros2_turtlebot robot_launch.py mapper:=true rviz:=true
 ```
-
-In the second terminal, launch cartographer as:
-
-```bash
-ros2 launch turtlebot3_cartographer cartographer.launch.py
-```
-
-> You may need to run the command 2 or 3 times to get it working.
-The cartographer package seems to be buggy.
 
 You can move the robot around with:
 
