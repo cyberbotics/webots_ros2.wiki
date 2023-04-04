@@ -40,9 +40,7 @@ Once the `turtlebot3_navigation2` package is ready you can launch a Webots simul
 ros2 launch webots_ros2_turtlebot robot_launch.py rviz:=true nav:=true
 ```
 
-The initial pose of the robot is automatically set through the parameters file.
-
-Now you can set a goal for the Turtlebot using the `Navigation2 Goal` button in RViz.
+This will run RViz and the Navigation 2 package in addition to the Webots simulation. The map file is provided to the launcher file and is centered and rotated to match the robot's initial position. The initial position is therefore `(x=0.0, y=0.0, yaw=0.0)` and is provided to the navigation package in the configuration file `nav2_params.yaml`. Once every node is started, you can choose a goal position and orientation with the `Navigation2 Goal` button in RViz. The robot will plan a trajectory and move to the pose you defined inside Webots and RViz.
 
 > On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [navigation](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_navigation2/).
 
