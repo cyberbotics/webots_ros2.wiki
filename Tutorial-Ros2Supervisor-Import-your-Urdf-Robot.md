@@ -39,7 +39,7 @@ from launch.substitutions import LaunchConfiguration
 from launch.substitutions.path_join_substitution import PathJoinSubstitution
 from launch_ros.actions import Node
 from webots_ros2_driver.urdf_spawner import URDFSpawner, get_webots_driver_node
-from webots_ros2_driver.webots_launcher import WebotsLauncher, Ros2SupervisorLauncher
+from webots_ros2_driver.webots_launcher import WebotsLauncher
 
 def generate_launch_description():
     world = LaunchConfiguration('world')
@@ -48,7 +48,7 @@ def generate_launch_description():
     robot_description = pathlib.Path(urdf_path).read_text()
 
     # Define your URDF robots here
-    # The name of an URDF robot has to match the WEBOTS_ROBOT_NAME of the driver node
+    # The name of an URDF robot has to match the WEBOTS_CONTROLLER_URL of the driver node
     # You can specify the URDF file to use with "urdf_path"
     spawn_URDF_robot = URDFSpawner(
         name='myRobot',
@@ -62,7 +62,7 @@ def generate_launch_description():
     # The `WEBOTS_CONTROLLER_URL` has to match the robot name in the world file.
     # You can check for more information at:
     # https://cyberbotics.com/doc/guide/running-extern-robot-controllers#single-simulation-and-multiple-extern-robot-controllers
-    webots_driver = Node(
+    robot_driver = Node(
         package='webots_ros2_driver',
         executable='driver',
         output='screen',
@@ -74,19 +74,16 @@ def generate_launch_description():
 
     # The WebotsLauncher is a Webots custom action that allows you to start a Webots simulation instance.
     # It searches for the Webots installation in the path specified by the `WEBOTS_HOME` environment variable and default installation paths.
+    # The Ros2Supervisor node is mandatory to spawn an URDF robot.
     # The accepted arguments are:
     # - `world` (str): Path to the world to launch.
     # - `gui` (bool): Whether to display GUI or not.
     # - `mode` (str): Can be `pause`, `realtime`, or `fast`.
+    # - `ros2_supervisor` (bool): Spawn the `Ros2Supervisor` custom node that communicates with a Supervisor robot in the simulation.
     webots = WebotsLauncher(
-        world=PathJoinSubstitution([package_dir, 'worlds', world])
+        world=PathJoinSubstitution([package_dir, 'worlds', world]),
+        ros2_supervisor=True
     )
-
-    # The Ros2Supervisor is a Webots custom node that communicates with a Supervisor robot in the simulation.
-    # The accepted arguments from launch.actions.ExecuteProcess are:
-    # - `output` (string): Output configuration for process output logging. Default is 'screen'.
-    # - `respawn` (bool): Relaunch the process that abnormally died.  Default is 'True'.
-    ros2_supervisor = Ros2SupervisorLauncher()
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -97,8 +94,8 @@ def generate_launch_description():
         # Starts Webots
         webots,
 
-        # Starts the Ros2Szpervisor node
-        ros2_supervisor,
+        # Starts the Ros2Szpervisor node created with the WebotsLauncher
+        webots._supervisor,
 
         # Request the spawn of your URDF robot
         spawn_URDF_robot,
@@ -107,7 +104,7 @@ def generate_launch_description():
         launch.actions.RegisterEventHandler(
             event_handler=launch.event_handlers.OnProcessIO(
                 target_action=spawn_URDF_robot,
-                on_stdout=lambda event: get_webots_driver_node(event, webots_driver),
+                on_stdout=lambda event: get_webots_driver_node(event, robot_driver),
             )
         ),
 
