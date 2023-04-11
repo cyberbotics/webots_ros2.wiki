@@ -94,7 +94,7 @@ def generate_launch_description():
         # Starts Webots
         webots,
 
-        # Starts the Ros2Szpervisor node created with the WebotsLauncher
+        # Starts the Ros2Supervisor node created with the WebotsLauncher
         webots._supervisor,
 
         # Request the spawn of your URDF robot
