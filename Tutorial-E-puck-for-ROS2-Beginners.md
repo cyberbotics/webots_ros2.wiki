@@ -11,11 +11,10 @@ The launch file starts Webots and ROS2 driver:
 ros2 launch webots_ros2_epuck robot_launch.py
 ```
 
-For convenience, you can also launch `robot_with_tools_launch.py` which includes `robot_launch.py` and `robot_tools_launch.py`, e.g.:
+For convenience, you can also launch `rviz`, e.g.:
 ```
-ros2 launch webots_ros2_epuck robot_with_tools_launch.py rviz:=true
+ros2 launch webots_ros2_epuck robot_launch.py rviz:=true
 ```
-This launch file has the same parameters as `robot_tools_launch.py`.
 
 > In RViz2, you may want to change `Global Options > Fixed Frame` to `odom` if you don't have a publisher publishing transforms between `odom` and `map` frames.
 
@@ -94,8 +93,10 @@ ros2 topic echo --no-arr /odom
 
 You can also visualise odometry in `rviz`:
 ``` 
-ros2 launch webots_ros2_epuck robot_tools_launch.py rviz:=true
+ros2 launch webots_ros2_epuck robot_launch.py rviz:=true
 ```
+
+> In RViz2, you may want to change `Global Options > Fixed Frame` to `odom` if you don't have a publisher publishing transforms between `odom` and `map` frames.
 
 ### Camera
 Camera data and details are described through `camera` (type [sensor_msgs/Image](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/Image.msg)) and `camera/camera_info` (type [sensor_msgs/CameraInfo](https://github.com/ros2/common_interfaces/blob/master/sensor_msgs/msg/CameraInfo.msg)) topics.
@@ -145,7 +146,7 @@ ROS2 Navigation2 stack (see [this figure](https://raw.githubusercontent.com/ros-
 It is integrated into the e-puck example and you can run it by including the `nav` parameter:
 
 ```
-ros2 launch webots_ros2_epuck robot_tools_launch.py rviz:=true nav:=true
+ros2 launch webots_ros2_epuck robot_launch.py rviz:=true nav:=true
 ```
 or without RViz2 you can just publish a desired pose:
 ```
@@ -179,7 +180,7 @@ Unfortunately, default SLAM implementation doesn't work well with e-puck.
 Therefore, we created a simple mapping node that relies purely on odometry.
 You can launch it as a part of the e-puck example launch file by adding the `mapper` parameter:
 ```
-ros2 launch webots_ros2_epuck robot_tools_launch.py rviz:=true mapper:=true
+ros2 launch webots_ros2_epuck robot_launch.py rviz:=true mapper:=true
 ```
 Drive the robot around (with e.g. `teleop_twist_keyboard`) to discover as much of the map as possible.
 ![Mapping process](./assets/epuck_mapping.gif) 
