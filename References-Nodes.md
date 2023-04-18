@@ -1,9 +1,8 @@
-It might happen that you want to parametrize how Webots is launched with the `WebotsLauncher` process or parametrize the `Ros2Supervisor` and `webots_ros2_driver` nodes.
+It might happen that you want to parametrize how Webots is launched with the `WebotsLauncher` process or parametrize the `webots_ros2_driver` node.
 
 Here is a list of all arguments you can use with some further explanations on this process and these nodes.
 
-
-# WebotsLauncher
+## WebotsLauncher
 
 Most of the arguments of the `WebotsLauncher` will start Webots with different [command line arguments](https://cyberbotics.com/doc/guide/starting-webots#command-line-arguments).
 
@@ -17,7 +16,7 @@ The `world` argument specify the path to the world to be used, it can be a liter
 
 `output` (by default set to `'screen'`) and extra arguments will be used by the `init` function of [launch.actions.ExecuteProcess](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/actions/execute_process.py).
 
-# webots_ros2_driver
+## webots_ros2_driver
 
 The `webots_ros2_driver` node is launched as a standard node, thus there is not particular argument.
 
