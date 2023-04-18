@@ -93,7 +93,6 @@ import launch
 from launch_ros.actions import Node
 from ament_index_python.packages import get_package_share_directory
 from webots_ros2_driver.webots_launcher import WebotsLauncher
-from webots_ros2_driver.webots_launcher import Ros2SupervisorLauncher
 
 
 def generate_launch_description():
@@ -107,14 +106,11 @@ def generate_launch_description():
     # - `world` (str): Path to the world to launch.
     # - `gui` (bool): Whether to display GUI or not.
     # - `mode` (str): Can be `pause`, `realtime`, or `fast`.
+    # - `ros2_supervisor` (bool): Spawn the `Ros2Supervisor` custom node that communicates with a Supervisor robot in the simulation. The Ros2Supervisor node is a special node interacting with the simulation. For example, it publishes the /clock topic of the simulation or permits to spawn robot from URDF files.
     webots = WebotsLauncher(
-        world=os.path.join(package_dir, 'worlds', 'webots_world_file.wbt')
+        world=os.path.join(package_dir, 'worlds', 'webots_world_file.wbt'),
+        ros2_supervisor=True
     )
-
-    # The Ros2Supervisor node is a special node interacting with the simulation.
-    # For example, it publishes the /clock topic of the simulation or permits to spawn robot from URDF files.
-    # By default, the respawn option is set to True.
-    ros2_supervisor = Ros2SupervisorLauncher()
 
     # The node which interacts with a robot in the Webots simulation is located in the `webots_ros2_driver` package under name `driver`.
     # It is necessary to run such a node for each robot in the simulation.
@@ -149,8 +145,8 @@ def generate_launch_description():
         # Start the Webots node
         webots,
 
-        # Start the Ros2Supervisor node
-        ros2_supervisor,
+        # Starts the Ros2Supervisor node created with the WebotsLauncher
+        webots._supervisor,
 
         # Start the Webots robot driver
         webots_robot_driver,
