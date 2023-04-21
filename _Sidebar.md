@@ -5,7 +5,6 @@
 - [Windows Installation Guide](Windows-Installation-Guide)
 - [macOS Installation Guide](macOS-Installation-Guide)
 #### [Tutorials](Tutorials)
-- [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
 - [Creating a Custom Package](Tutorial-Creating-a-Custom-Package)
   - [Creating a Custom C++ Plugin](Tutorial-Creating-a-Custom-Cpp-Plugin)
   - [Creating a Custom Python Plugin](Tutorial-Creating-a-Custom-Python-Plugin)
@@ -35,6 +34,7 @@
 
 #### [Examples](Examples)
 - Wheeled robots
+  - [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
   - [E-puck](Example-E-puck)
   - [TIAGo](Example-TIAGo)
   - [TurtleBot3 Burger](Example-TurtleBot3-Burger)
