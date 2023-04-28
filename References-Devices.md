@@ -34,7 +34,7 @@ You can find below a generic example, where the `reference` should match the nam
 
 # Actuator Devices
 This section regroups the actuators currently available:
-
+ - [Emitter](#emitter-device)
  - [LED](#led-device)
 
 
@@ -48,16 +48,30 @@ The LED device can receive [std_msgs/Int32](http://docs.ros.org/en/lunar/api/std
 
 The Webots documentation for the LED device can be found [here](https://cyberbotics.com/doc/reference/led) for further information.
 
+## Emitter Device
+### Device Type Name
+
+The type name of the Emitter device is `Emitter`.
+
+### Controlling this Device
+The Emitter device can receive [webots_ros2_msgs/srv/EmitterSendString](https://github.com/cyberbotics/webots_ros2/blob/master/webots_ros2_msgs/srv/EmitterSendString.srv) messages on a service in order to send messages.
+
+By using the <channel> integer parameter in the URDF file, you can select the specific channel where you want to send your messages.
+
+The Webots documentation for the Emitter device can be found [here](https://cyberbotics.com/doc/reference/emitter) for further information.
+
 
 # Sensor Devices
 This section regroups the sensors currently available:
 
  - [Camera](#camera-device)
+ - [Compass](#compass-device)
  - [DistanceSensor](#distance-sensor-device)
  - [GPS](#gps-device)
  - [Lidar](#lidar-device)
  - [LightSensor](#light-sensor-device)
  - [RangeFinder](#range-finder-device)
+ - [Receiver](#receiver-device)
  - [IMU](#imu-device)
 
 
@@ -87,6 +101,19 @@ A `WbCameraRecognitionObject` object contains the following information:
  - `model` [std_msgs/String](http://docs.ros.org/en/melodic/api/std_msgs/html/msg/String.html): The Webots `model` field of the detected object.
 
 The Webots documentation for the camera device can be found [here](https://cyberbotics.com/doc/reference/camera) for further information.
+
+
+## Compass Device
+### Device Type Name
+The type name of the compass device is `Compass`.
+
+### Device Output(s)
+
+The compass device publishes [geometry_msgs/Vector3Stamped](https://docs.ros.org/en/melodic/api/geometry_msgs/html/msg/Vector3Stamped.html) messages to the `/main_topic/north_vector` topic indicating the North direction.
+
+Additionally, it publishes [webots_ros2_msgs/FloatStamped](https://github.com/cyberbotics/webots_ros2/blob/master/webots_ros2_msgs/msg/FloatStamped.msg) messages to the `/main_topic/bearing` topic giving the angle between the sensor and the north direction in degrees.
+
+The Webots documentation for the compass device can be found [here](https://cyberbotics.com/doc/reference/compass) for further information.
 
 
 ## Distance Sensor Device
@@ -155,6 +182,21 @@ The rangeFinder device can publish on several topics:
  - A third topic with [sensor_msgs/PointCloud2](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html) messages containing the rangeFinder measurements in an 2D ordered way. By default, the name of this topic is `/point_cloud` preceded by the name of the main topic, but the suffix can be changed with the <pointCloudSuffix> parameter.
 
 The Webots documentation for the rangeFinder device can be found [here](https://www.cyberbotics.com/doc/reference/rangefinder) for further information.
+
+
+## Receiver Device
+### Device Type Name
+The type name of the receiver device is `Receiver`.
+
+### Device Output(s)
+
+The receiver device publishes [webots_ros2_msgs/StringStamped](https://github.com/cyberbotics/webots_ros2/blob/master/webots_ros2_msgs/msg/StringStamped.msg) messages to the `/main_topic/data` topic containing the content of the message sent by the Emitter.
+
+Additionally, it publishes [webots_ros2_msgs/FloatStamped](https://github.com/cyberbotics/webots_ros2/blob/master/webots_ros2_msgs/msg/FloatStamped.msg) messages to the `/main_topic/signal_strength` topic giving the signal strength of the received message.
+
+Finally, it publishes [geometry_msgs/Vector3Stamped](http://docs.ros.org/en/lunar/api/geometry_msgs/html/msg/Vector3Stamped.html) messages to the `/main_topic/emitter_direction` topic indicating the direction to the Emitter that sent the message.
+
+The Webots documentation for the receiver device can be found [here](https://cyberbotics.com/doc/reference/receiver) for further information.
 
 
 ## IMU Device
