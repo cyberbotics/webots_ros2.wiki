@@ -1,3 +1,8 @@
+_E-puck is a miniature mobile robot originally developed at EPFL for teaching purposes by the designers of the successful Khepera robot._  
+&emsp; - [E-puck](http://www.e-puck.org/)
+
+![](assets/epuck.png)
+
 Here you will find instructions on how to use the e-puck ROS2 API. 
 This documentation is common for the physical ([`epuck_ros2`](https://github.com/cyberbotics/epuck_ros2)) and simulated ([`webots_ros2_epuck`](https://github.com/cyberbotics/webots_ros2/tree/master/webots_ros2_epuck)) robot.
 
