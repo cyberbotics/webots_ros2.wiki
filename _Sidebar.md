@@ -35,7 +35,6 @@
 #### [Examples](Examples)
 - Wheeled robots
   - [E-puck for ROS2 Beginners](Tutorial-E-puck-for-ROS2-Beginners)
-  - [E-puck](Example-E-puck)
   - [TIAGo](Example-TIAGo)
   - [TurtleBot3 Burger](Example-TurtleBot3-Burger)
     - [Navigate TurtleBot3](Navigate-TurtleBot3)
