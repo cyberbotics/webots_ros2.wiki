@@ -11,10 +11,10 @@ You can find below the list of arguments of `WebotsLauncher` and their impact on
  - `gui` **(bool):** If `False`, set the `--no-rendering`, `--stdout`, `--stderr` and `--minimize` flags. Default is `True`.
  - `mode` **(string):** Set the `--mode` flag with the same value. Default is `'realtime'`.
  - `stream` **(bool):** If `True`, set the `--stream` flag. Default is `False`.
-
-The `world` argument specify the path to the world to be used, it can be a literal string or a [Substitution](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/substitution.py), like in the [Examples](Examples) of this repository.
-
-`output` (by default set to `'screen'`) and extra arguments will be used by the `init` function of [launch.actions.ExecuteProcess](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/actions/execute_process.py).
+ - `port` **(integer):** Set the Webots instance port. Default is `1234`.
+ - `world` **(string):** Specifies the path to the world to be used. It can be a literal string or a [Substitution](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/substitution.py), like in the [Examples](Examples) of this repository.
+ - `output` **(string):** (by default set to `'screen'`) and extra arguments will be used by the `init` function of [launch.actions.ExecuteProcess](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/actions/execute_process.py).
+ - `ros2_supervisor` **(bool):** If `True`, spawns the `Ros2Supervisor` custom node that communicates with a Supervisor robot in the simulation. The `Ros2Supervisor` node is a special node interacting with the simulation. For example, it publishes the `/clock` topic of the simulation or permits to spawn robots from URDF files.
 
 ## webots_ros2_driver
 
@@ -22,7 +22,10 @@ The `webots_ros2_driver` node is launched as a standard node, thus there is not 
 
 However there are two important parts.
 
-The first one is to set an environment variable `WEBOTS_CONTROLLER_URL` equal to the name of the robot in the simulation with the `additional_env` argument. No doing this or writing a wrong name will prevent the `webots_ros2_driver` node from connecting to the robot.
+The first one is to set an environment variable `WEBOTS_CONTROLLER_URL` equal to the name of the robot in the simulation with the `additional_env` argument. A prefix must be added to support all platforms. Not doing this or writing a wrong name will prevent the `webots_ros2_driver` node from connecting to the robot.
+```python
+additional_env={'WEBOTS_CONTROLLER_URL': controller_url_prefix() + 'Robot_Name'},
+```
 
 The second part allows other parameters to be defined. Beside the standard `'use_sim_time': True` that can be used or a configuration file `.yml`, the two following parameters can be used:
  - `robot_description` **(string):** If set, the `webots_ros2_driver` node will parse the string to configure the ROS 2 interface. For example, this include using plugins (premade or custom ones), activating by default or renaming some topics.
