@@ -70,7 +70,8 @@ The type name of the camera device is `Camera`.
 The camera device can publish on several topics:
 
  - A main topic with [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) messages containing the raw images of the camera.
- - A secondary topic with [sensor_msgs/CameraInfo](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CameraInfo.html) messages containing meta information for the camera. The name of this topic is `/camera_info` preceded by the name of the main topic.
+  By default, images are published on the main topic, but it is possible to add a suffix with the <imageSuffix> parameter in the URDF. For example, to publish to the `/main_topic/image_raw` topic, you can add `<imageSuffix>/image_raw</imageSuffix>` to the URDF file.
+ - A secondary topic with [sensor_msgs/CameraInfo](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CameraInfo.html) messages containing meta information for the camera. By default, the name of this topic is `/camera_info` preceded by the name of the main topic, but the suffix can be changed with the <cameraInfoSuffix> parameter.
 
 Optionally the camera can publish two additional topics if the camera has a recognition capability:
  - An third topic with [vision_msgs/Detection2DArray](http://docs.ros.org/en/lunar/api/vision_msgs/html/msg/Detection2DArray.html) messages containing a list of detected objects. The name of this topic is `/recognitions` preceded by the name of the main topic.
@@ -148,9 +149,10 @@ The type name of the rangeFinder device is `RangeFinder`.
 
 The rangeFinder device can publish on several topics:
 
- - A main topic with [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) messages containing the raw grayscale images of the rangeFinder, which is a depth camera.
- - A secondary topic with [sensor_msgs/CameraInfo](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CameraInfo.html) messages containing meta information for the camera of the rangeFinder. The name of this topic is `/camera_info` preceded by the name of the main topic.
- - A third topic with [sensor_msgs/PointCloud2](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html) messages containing the rangeFinder measurements in an 2D ordered way. The name of this topic is `/point_cloud` preceded by the name of the main topic.
+ - A main topic with [sensor_msgs/Image](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/Image.html) messages containing the raw grayscale images of the rangeFinder, which is a depth camera. 
+  By default, images are published on the main topic, but it is possible to add a suffix with the <imageSuffix> parameter in the URDF. For example, to publish to the `/main_topic/image_raw` topic, you can add `<imageSuffix>/image_raw</imageSuffix>` to the URDF file.
+ - A secondary topic with [sensor_msgs/CameraInfo](http://docs.ros.org/en/noetic/api/sensor_msgs/html/msg/CameraInfo.html) messages containing meta information for the camera of the rangeFinder. By default, the name of this topic is `/camera_info` preceded by the name of the main topic, but the suffix can be changed with the <cameraInfoSuffix> parameter.
+ - A third topic with [sensor_msgs/PointCloud2](http://docs.ros.org/en/melodic/api/sensor_msgs/html/msg/PointCloud2.html) messages containing the rangeFinder measurements in an 2D ordered way. By default, the name of this topic is `/point_cloud` preceded by the name of the main topic, but the suffix can be changed with the <pointCloudSuffix> parameter.
 
 The Webots documentation for the rangeFinder device can be found [here](https://www.cyberbotics.com/doc/reference/rangefinder) for further information.
 
