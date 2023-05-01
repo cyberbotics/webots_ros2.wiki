@@ -25,6 +25,11 @@ sudo apt install ros-$(ROS_DISTRO)-slam-toolbox
 sudo apt install ros-$(ROS_DISTRO)-cartographer-ros
 ```
 
+For the full TIAGo configuration (topics and controllers), you need [tiago_bringup](https://index.ros.org/p/tiago_bringup/).
+```bash
+sudo apt install ros-$(ROS_DISTRO)-tiago-bringup
+```
+
 ### TIAGo SLAM
 
 #### 2023.0.2 and earlier
@@ -70,6 +75,12 @@ Once every node is started, you can choose a goal position and orientation with 
 The robot will plan a trajectory and move to the pose you defined inside Webots and RViz.
 
 <img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="800">
+
+### TIAGo Bringup (only for version 2023.0.4 and higher)
+To start the `tiago_bringup` launch file with all controllers and topics for the TIAGo robot beside to the Webots simulation, you can use the following launch file:
+```
+ros2 launch webots_ros2_tiago robot_bringup_launch.py rviz:=true
+```
 
 ### Known issue: Nav2 and Fast-DDS
 
