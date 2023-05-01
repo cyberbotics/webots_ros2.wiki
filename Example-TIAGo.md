@@ -20,23 +20,28 @@ For the SLAM part, you will need `Slam Toolbox` for version 2023.0.2 and earlier
 sudo apt install ros-$(ROS_DISTRO)-slam-toolbox
 ```
 
-For the SLAM part, you will need `Cartographer` for versions 2023.0.3 and later:
+`Cartographer` is also available for versions 2023.0.3 and later:
 ```bash
 sudo apt install ros-$(ROS_DISTRO)-cartographer-ros
 ```
+
 ### TIAGo SLAM
 
-#### SLAM-Toolbox
+#### 2023.0.2 and earlier
 
 Run the launch file of the TIAGo with the following options:
 ```
+ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam:=true
+```
+
+#### 2023.0.3 and higher
+
+Run the launch file of the TIAGo with the following options:
+```
+# For SLAM-Toolbox as SLAM package
 ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam_toolbox:=true
-```
 
-#### Cartographer
-
-Run the launch file of the TIAGo with the following options:
-```
+# For Cartographer as SLAM package
 ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam_cartographer:=true
 ```
 
