@@ -26,9 +26,18 @@ sudo apt install ros-$(ROS_DISTRO)-cartographer-ros
 ```
 ### TIAGo SLAM
 
+#### SLAM-Toolbox
+
 Run the launch file of the TIAGo with the following options:
 ```
-ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam:=true
+ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam_toolbox:=true
+```
+
+#### Cartographer
+
+Run the launch file of the TIAGo with the following options:
+```
+ros2 launch webots_ros2_tiago robot_launch.py rviz:=true slam_cartographer:=true
 ```
 
 In the second terminal launch [teleop_twist_keyboard](https://index.ros.org/p/teleop_twist_keyboard/github-ros2-teleop_twist_keyboard/) with:
