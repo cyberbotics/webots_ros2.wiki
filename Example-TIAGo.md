@@ -77,7 +77,7 @@ The robot will plan a trajectory and move to the pose you defined inside Webots 
 <img src="assets/tiago_navigation.gif" alt="TIAGo Navigation" width="800">
 
 ### TIAGo Bringup (only for version 2023.0.4 and higher)
-To start the `tiago_bringup` launch file with all controllers and topics for the TIAGo robot beside to the Webots simulation, you can use the following launch file:
+To start the `tiago_bringup` launch file with all controllers and topics for the TIAGo robot in addition to the Webots simulation, you can use the following launch file:
 ```
 ros2 launch webots_ros2_tiago robot_bringup_launch.py rviz:=true
 ```
