@@ -5,11 +5,11 @@ _TIAGo robot combines perception, navigation, manipulation & Human-Robot Interac
 
 The TIAGo package contains two examples.
 One example does SLAM and the other provides a navigation tool.
-Those examples are slightly different with the ones of the [TurtleBot3 Burger](Example-TurtleBot3-Burger) as TIAGo runs the SLAM and the navigation directly from its launcher file.
+Those examples are slightly different from the ones of the [TurtleBot3 Burger](Example-TurtleBot3-Burger) as TIAGo runs the SLAM and the navigation directly from its launcher file.
 
 ### Prerequisite
 
-To run this example, you need the `Navigation 2` package.
+To run this example, you will need the `Navigation 2` package.
 You can install it with
 ```bash
 sudo apt install ros-$(ROS_DISTRO)-nav2-bringup
@@ -25,7 +25,7 @@ sudo apt install ros-$(ROS_DISTRO)-slam-toolbox
 sudo apt install ros-$(ROS_DISTRO)-cartographer-ros
 ```
 
-For the full TIAGo configuration (topics and controllers), you need [tiago_bringup](https://index.ros.org/p/tiago_bringup/).
+For the full TIAGo configuration (topics and controllers), you will need [tiago_bringup](https://index.ros.org/p/tiago_bringup/).
 ```bash
 sudo apt install ros-$(ROS_DISTRO)-tiago-bringup
 ```
