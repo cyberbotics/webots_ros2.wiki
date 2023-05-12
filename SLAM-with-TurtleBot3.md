@@ -34,8 +34,6 @@ source install/local_setup.bash
 
 ## Run Cartographer
 
-### SLAM
-
 Once the `turtlebot3_cartographer` package is installed, you can launch the Webots simulation with SLAM tools:
 ```bash
 ros2 launch webots_ros2_turtlebot robot_launch.py slam:=true
@@ -50,10 +48,3 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 ![TurtleBot3 Burger SLAM](assets/turtlebot3_slam.gif)
 
 > On the [official TurtleBot3 website](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/#turtlebot3) you can find more information about [SLAM](https://emanual.robotis.com/docs/en/platform/turtlebot3/ros2_slam/) configuration.
-
-### Navigation
-
-Once the `turtlebot3_cartographer` package is installed, you can launch the Webots simulation with Navigation tools:
-```bash
-ros2 launch webots_ros2_turtlebot robot_launch.py nav:=true
-```
