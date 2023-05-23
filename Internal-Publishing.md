@@ -4,8 +4,7 @@ Whenever a change is committed to the master branch of this repository, we shoul
 
 - [Rolling](http://repo.ros2.org/status_page/ros_rolling_default.html?q=SYNC)
 - [Humble](http://repo.ros2.org/status_page/ros_humble_default.html?q=SYNC)
-- [Galactic](http://repo.ros2.org/status_page/ros_galactic_default.html?q=SYNC)
-- [Foxy](http://repo.ros2.org/status_page/ros_foxy_default.html?q=SYNC)
+- [Iron](http://repo.ros2.org/status_page/ros_iron_default.html?q=SYNC)
 
 The new versions of the Webots ROS 2 packages should appear in the SYNC list with the following icons:
 
