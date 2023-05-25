@@ -17,7 +17,6 @@ Some of the key features of Webots include:
 ## Documentation
 
 - [Getting Started](https://github.com/cyberbotics/webots_ros2/wiki/Getting-Started)
-- [Complete Installation Guide](https://github.com/cyberbotics/webots_ros2/wiki/Complete-Installation-Guide)
 - [Tutorials](https://github.com/cyberbotics/webots_ros2/wiki/Tutorials)
 - [Examples](https://github.com/cyberbotics/webots_ros2/wiki/Examples)
 - [References](https://github.com/cyberbotics/webots_ros2/wiki/References)
