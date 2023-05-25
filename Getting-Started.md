@@ -1,8 +1,10 @@
-This guide gives you a minimal set of instructions to install the complete `webots_ros2` package and run a demo.
-
 Check the [Tutorials in the official ROS documentation](https://docs.ros.org/en/iron/Tutorials/Advanced/Simulators/Webots/Simulation-Webots.html) for more details about `webots_ros2` installation methods for Linux, Windows and macOS.
 
 Other tutorials on how to create custom Webots - ROS 2 simulations and other more advanced tools can be found in the [official ROS 2 documentation](https://docs.ros.org/en/iron/Tutorials/Advanced/Simulators/Webots/Simulation-Webots.html).
+
+This wiki gives you a minimal set of instructions to run example packages.
+It also contains references to nodes and plugins available in the driver interface.
+More complete and detailed instructions and explanations are given in tutorials of the offical ROS documentation.
 
 ## Try the Demos
 
