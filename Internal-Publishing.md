@@ -50,18 +50,18 @@ If already installed, make sure it is up to date.
 
 > `pip3 install bloom --upgrade`
 
-Launch bloom release to update the content of the [ros2-gbp/webots_ros2-release](https://github.com/ros2-gbp/webots_ros2-release) repo. Here is an example for Foxy but the same procedure is valid for other versions of ROS (e.g., Galactic, Rolling, Humble), we ask for the `webots_ros2` package because this is the root package.
+Launch bloom release to update the content of the [ros2-gbp/webots_ros2-release](https://github.com/ros2-gbp/webots_ros2-release) repo. Here is an example for Humble but the same procedure is valid for other versions of ROS (e.g., Rolling, Iron), we ask for the `webots_ros2` package because this is the root package.
 ```
-bloom-release -r foxy webots_ros2 --override-release-repository-url https://github.com/ros2-gbp/webots_ros2-release.git --edit
+bloom-release -r humble webots_ros2 --override-release-repository-url https://github.com/ros2-gbp/webots_ros2-release.git --edit
 ```
 You can say yes to all the default options (except for last one), which should be:
 * **Repository Name:** webots_ros2
 * **Upstream Repository URI:** https://github.com/cyberbotics/webots_ros2.git
 * **Upstream VCS Type:** git
 * **Version:** should match the new version, e.g, 1.0.0 (or `{auto}`)
-* **Release Tag:** same as version, e.g, 1.0.0 (it can also be master, foxy, hash or anything as long as it can be checked-out)
+* **Release Tag:** same as version, e.g, 1.0.0 (it can also be master, hash or anything as long as it can be checked-out)
 * **Upstream Devel Branch:** master
-* **ROS Distro:** foxy
+* **ROS Distro:** humble
 * **Patches Directory:** None
 * **Release Repository Push URL:** None (This indicates that the default release url should be used.)
 * **Releasing complete, push to release repository?**: Y
