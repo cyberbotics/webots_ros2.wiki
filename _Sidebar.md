@@ -13,6 +13,7 @@
 - [Devices](References-Devices)
   - [Actuators](References-Devices#actuator-devices)
     - [LED](References-Devices#led-device)
+    - [Emitter](References-Devices#emitter-device)
   - [Sensors](References-Devices#sensor-devices)
     - [Camera](References-Devices#camera-device)
     - [DistanceSensor](References-Devices#distance-sensor-device)
