@@ -16,13 +16,13 @@ You can find below the list of arguments of `WebotsLauncher` and their impact on
  - `output` **(string):** (by default set to `'screen'`) and extra arguments will be used by the `init` function of [launch.actions.ExecuteProcess](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/actions/execute_process.py).
  - `ros2_supervisor` **(bool):** If `True`, spawns the `Ros2Supervisor` custom node that communicates with a Supervisor robot in the simulation. The `Ros2Supervisor` node is a special node interacting with the simulation. For example, it publishes the `/clock` topic of the simulation or permits to spawn robots from URDF files.
 
-## webots_ros2_driver
+## driver
 
-The `webots_ros2_driver` node is launched as a standard node, thus there is not particular argument.
+The `driver` node is launched as a standard node, thus there is not particular argument.
 
 However there are two important parts.
 
-The first one is to set an environment variable `WEBOTS_CONTROLLER_URL` equal to the name of the robot in the simulation with the `additional_env` argument. A prefix must be added to support all platforms. Not doing this or writing a wrong name will prevent the `webots_ros2_driver` node from connecting to the robot.
+The first one is to set an environment variable `WEBOTS_CONTROLLER_URL` equal to the name of the robot in the simulation with the `additional_env` argument. A prefix must be added to support all platforms. Not doing this or writing a wrong name will prevent the `driver` node from connecting to the robot.
 ```python
 additional_env={'WEBOTS_CONTROLLER_URL': controller_url_prefix() + 'Robot_Name'},
 ```
