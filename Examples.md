@@ -1,6 +1,6 @@
 List of examples currently available:
 - Wheeled robots
-  - [E-puck](Example-E-puck)
+  - [E-puck](Tutorial-E-puck-for-ROS2-Beginners)
   - [TIAGo](Example-TIAGo)
   - [TurtleBot3 Burger](Example-TurtleBot3-Burger)
     - [Navigate TurtleBot3](Navigate-TurtleBot3)
