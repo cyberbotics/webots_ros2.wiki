@@ -7,7 +7,6 @@
   - [Using URDF or Xacro](Using-URDF-or-Xacro)
   - [Import your URDF Robot in Webots](Tutorial-Ros2Supervisor-Import-your-Urdf-Robot)
   - [Refresh or Add URDF a Robot in a Running Simulation](Tutorial-Ros2Supervisor-Refresh-or-Add-a-Urdf-Robot)
-- [Webots Simulation Reset with ROS 2](Tutorial-Webots-Simulation-Reset-with-ROS-2)
 
 #### [References](References)
 - [Devices](References-Devices)
