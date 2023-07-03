@@ -6,4 +6,3 @@ List of tutorials currently available:
   - [Using URDF or Xacro](Using-URDF-or-Xacro)
   - [Import your URDF Robot in Webots (develop branch)](Tutorial-Ros2Supervisor-Import-your-Urdf-Robot)
   - [Refresh or Add URDF a Robot in a Running Simulation (develop branch)](Tutorial-Ros2Supervisor-Refresh-or-Add-a-Urdf-Robot)
-- [Webots Simulation Reset with ROS 2](Tutorial-Webots-Simulation-Reset-with-ROS-2)
