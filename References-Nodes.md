@@ -1,4 +1,4 @@
-It might happen that you want to parametrize how Webots is launched with the `WebotsLauncher` process or parametrize the `webots_ros2_driver` node.
+It might happen that you want to parametrize how Webots is launched with the `WebotsLauncher` process or parametrize the `WebotsController` node.
 
 Here is a list of all arguments you can use with some further explanations on this process and these nodes.
 
@@ -14,7 +14,7 @@ You can find below the list of arguments of `WebotsLauncher` and their impact on
  - `port` **(integer):** Set the Webots instance port. Default is `1234`.
  - `world` **(string):** Specifies the path to the world to be used. It can be a literal string or a [Substitution](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/substitution.py), like in the [Examples](Examples) of this repository.
  - `output` **(string):** (by default set to `'screen'`) and extra arguments will be used by the `init` function of [launch.actions.ExecuteProcess](https://github.com/ros2/launch/blob/2af92708bea1db2a6e15644053ef878fb990fedc/launch/launch/actions/execute_process.py).
- - `ros2_supervisor` **(bool):** If `True`, spawns the `Ros2Supervisor` custom node that communicates with a Supervisor robot in the simulation. The `Ros2Supervisor` node is a special node interacting with the simulation. For example, it publishes the `/clock` topic of the simulation or permits to spawn robots from URDF files.
+ - `ros2_supervisor` **(bool):** If `True`, spawns the `Ros2Supervisor` custom node that communicates with a Supervisor robot in the simulation. The `Ros2Supervisor` node is a special node interacting with the simulation. For example, it publishes the `/clock` topic of the simulation or permits to spawn robots from URDF files and PROTO strings.
 
 ## WebotsController
 
@@ -33,5 +33,12 @@ You can find below the list of arguments introduced by `WebotsController`:
     - `components_remapping` **(string):** Set the path to a YAML file containing `key->value` pairs. In combination with `set_robot_state_publisher` set to `True`, the names of components of the generated URDF from the robot PROTO file are replaced by values contained in the YAML file. This allows to rename them to more conventional URDF terms and improve the sim2real conversion.
     - In addition, a YAML configuration file (e.g. for `ros_control`) can be passed entirely in the parameters array.
 
+## WaitForControllerConnection
 
+Webots simulations can take some time to start and the console is already full of connection messages from the driver nodes.
+Some other nodes may produce logs at the same time but cannot be used until the simulation is ready, creating a mess in the console.
+The `WaitForControllerConnection` is a custom handler that allows to start given nodes as soon as the simulation is ready and the corresponding driver is connected to the target robot.
 
+It takes two arguments:
+  - `target_driver` **(node):** Set the reference driver. When this driver is connected, selected nodes are started.
+  - `nodes_to_start` **(array of nodes):** Defines the nodes to start whenever the target driver is connected.
