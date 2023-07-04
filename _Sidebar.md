@@ -25,7 +25,8 @@
     - [IMU](References-Devices#imu-device)
 - [Nodes](References-Nodes)
   - [WebotsLauncher](References-Nodes#WebotsLauncher)
-  - [driver](References-Nodes#driver)
+  - [WebotsController](References-Nodes#webotscontroller)
+  - [WaitForControllerConnection](References-Nodes#WaitForControllerConnection)
 
 #### [Examples](Examples)
 - Wheeled robots
