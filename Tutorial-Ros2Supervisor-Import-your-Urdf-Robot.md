@@ -1,3 +1,5 @@
+### **[⚠️](https://emojiterra.com/fr/symbole-davertissement/)THE SUPPORT FOR URDF AND XACRO SPAWNER IS DEPRECATED! IT WILL BE REMOVED IN VERSION 2024.0.0.[⚠️](https://emojiterra.com/fr/symbole-davertissement/)**
+
 With the [Ros2Supervisor](Tutorial-Ros2Supervisor-Node) node it is now possible to spawn robots based on your URDF files!
 
 > Note: The import feature is based on this [conversion tool](https://github.com/cyberbotics/urdf2webots).
