@@ -1,9 +1,10 @@
-A tool that allows conversion from [URDF](http://wiki.ros.org/urdf) or [Xacro](http://wiki.ros.org/xacro) format is shipped with the `webots_ros2` package.
-You can benefit from the tool to import premade robot models to Webots.
+### **[⚠️](https://emojiterra.com/fr/symbole-davertissement/)THE SUPPORT FOR URDF AND XACRO IS DEPRECATED! IT WILL BE REMOVED IN VERSION 2024.0.0.[⚠️](https://emojiterra.com/fr/symbole-davertissement/)**
 
-In case you want to directly create a robot in Webots, check this [tutorial](Tutorial-Create-Webots-Robot).
+## Introduction
+PROTO files should be used in favor of URDF and Xacro files.
+They can be added to the world file directly or imported at runtime using the [Ros2Supervisor node](Tutorial-Ros2Supervisor-Node).
 
-> Note: The import feature is based on this [conversion tool](https://github.com/cyberbotics/urdf2webots).
+In case you need to import your existing URDF or Xacro files, a conversion tool from [URDF](http://wiki.ros.org/urdf) or [Xacro](http://wiki.ros.org/xacro) format is available: [urdf2webots](https://github.com/cyberbotics/urdf2webots).
 
 ## URDF Import
 
