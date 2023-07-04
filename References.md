@@ -19,4 +19,5 @@ List of utilitary nodes distributed with the `webots_ros2_driver` package:
 
 - [Nodes](References-Nodes)
   - [WebotsLauncher](References-Nodes#WebotsLauncher)
-  - [driver](References-Nodes#driver)
+  - [WebotsController](References-Nodes#WebotsController)
+  - [WaitForControllerConnection](References-Nodes#WaitForControllerConnection)
