@@ -13,3 +13,6 @@ You can find below the features related to the `Ros2Supervisor` node:
 
  - [Import your URDF Robot in Webots](Tutorial-Ros2Supervisor-Import-your-Urdf-Robot)
  - [Refresh or Add URDF a Robot in a Running Simulation](Tutorial-Ros2Supervisor-Refresh-or-Add-a-Urdf-Robot)
+ - Record a HTML5 animation:
+   - `ros2 service call /Ros2Supervisor/animation_start_recording webots_ros2_msgs/srv/SetString "{value: "<ABSOLUTE_PATH>/index.html"}"`
+   - `ros2 service call /Ros2Supervisor/animation_stop_recording webots_ros2_msgs/srv/GetBool "{ask: True}"`
