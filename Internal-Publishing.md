@@ -35,6 +35,9 @@ git push origin 1.0.0
 
 ### Bloom Release
 #### Premise
+
+Your GitHub username should be listed in [this file](https://github.com/ros2-gbp/ros2-gbp-github-org/blob/latest/cyberbotics.tf) as a member of Cyberbotics' team. If it is not there, please open a PR to add it and notify [me](https://github.com/omichel) about it.
+
 If you use ssh for authentication on Github, then it is suggested to add the following lines to your `.gitconfig` otherwise you won't be able to authenticate (changing the url from https to ssh in the bloom-release command below would result in the `git@github` url being being pushed to rosdistro which is not something we wish to do):
 ```
 # Always use ssh for github, even if the remote URL uses https or git
