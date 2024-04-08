@@ -29,8 +29,8 @@ Each package contains its `CHANGELOG.rst` file. These files must be updated manu
 ### Tag
 Make sure that every branch version is up to date, the changelogs date are set, and create a tag corresponding to the version:
 ```
-git tag -a 1.0.0 -m "Version 1.0.0"
-git push origin 1.0.0
+git tag -a 2023.1.2 -m "Version 2023.1.2"
+git push origin 2023.1.2
 ```
 
 ### Bloom Release
