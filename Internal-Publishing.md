@@ -18,7 +18,7 @@ Make sure `python` command point to python3 and not python2.
 ### Package versions
 Update all the packages to the new version by running the [version_increase](https://github.com/cyberbotics/webots_ros2/blob/master/scripts/version_increase.bash) script.
 ```bash
-./scripts/version_increase.bash 1.0.0
+./scripts/version_increase.bash 2023.1.2
 ```
 
 ### Changelogs
