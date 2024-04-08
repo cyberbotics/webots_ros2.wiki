@@ -61,8 +61,8 @@ You can say yes to all the default options (except for last one), which should b
 * **Repository Name:** webots_ros2
 * **Upstream Repository URI:** https://github.com/cyberbotics/webots_ros2.git
 * **Upstream VCS Type:** git
-* **Version:** should match the new version, e.g, 1.0.0 (or `{auto}`)
-* **Release Tag:** same as version, e.g, 1.0.0 (it can also be master, hash or anything as long as it can be checked-out)
+* **Version:** should match the new version, e.g, 2023.1.2 (or `{auto}`)
+* **Release Tag:** same as version, e.g, 2023.1.2 (it can also be master, hash or anything as long as it can be checked-out)
 * **Upstream Devel Branch:** master
 * **ROS Distro:** humble
 * **Patches Directory:** None
