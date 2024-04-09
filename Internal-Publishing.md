@@ -18,7 +18,7 @@ Make sure `python` command point to python3 and not python2.
 ### Package versions
 Update all the packages to the new version by running the [version_increase](https://github.com/cyberbotics/webots_ros2/blob/master/scripts/version_increase.bash) script.
 ```bash
-./scripts/version_increase.bash 2023.1.2
+./scripts/version_increase.bash 2023.1.3
 ```
 
 ### Changelogs
@@ -29,8 +29,8 @@ Each package contains its `CHANGELOG.rst` file. These files must be updated manu
 ### Tag
 Make sure that every branch version is up to date, the changelogs date are set, and create a tag corresponding to the version:
 ```
-git tag -a 2023.1.2 -m "Version 2023.1.2"
-git push origin 2023.1.2
+git tag -a 2023.1.3 -m "Version 2023.1.3"
+git push origin 2023.1.3
 ```
 
 ### Bloom Release
@@ -57,12 +57,12 @@ Launch bloom release to update the content of the [ros2-gbp/webots_ros2-release]
 ```
 bloom-release -r humble webots_ros2 --override-release-repository-url https://github.com/ros2-gbp/webots_ros2-release.git --edit
 ```
-You can say yes to all the default options (except for last one), which should be:
+You can say yes to all the default options (except for the version and the last one if token was already created), which should be:
 * **Repository Name:** webots_ros2
 * **Upstream Repository URI:** https://github.com/cyberbotics/webots_ros2.git
 * **Upstream VCS Type:** git
-* **Version:** should match the new version, e.g, 2023.1.2 (or `{auto}`)
-* **Release Tag:** same as version, e.g, 2023.1.2 (it can also be master, hash or anything as long as it can be checked-out)
+* **Version:** should match the new version, e.g, 2023.1.3 (or `{auto}`)
+* **Release Tag:** same as version, e.g, 2023.1.3 (it can also be master, hash or anything as long as it can be checked-out)
 * **Upstream Devel Branch:** master
 * **ROS Distro:** humble
 * **Patches Directory:** None
