@@ -3,8 +3,8 @@
 Whenever a change is committed to the master branch of this repository, we should create a new version and ensure it is listed for the next sync of each ROS 2 distribution we support, that is:
 
 - [Rolling](http://repo.ros2.org/status_page/ros_rolling_default.html?q=SYNC)
+- [Jazzy](http://repo.ros2.org/status_page/ros_jazzy_default.html?q=SYNC)
 - [Humble](http://repo.ros2.org/status_page/ros_humble_default.html?q=SYNC)
-- [Iron](http://repo.ros2.org/status_page/ros_iron_default.html?q=SYNC)
 
 The new versions of the Webots ROS 2 packages should appear in the SYNC list with the following icons:
 
