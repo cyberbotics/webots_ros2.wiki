@@ -6,6 +6,21 @@ This wiki gives you a minimal set of instructions to run example packages.
 It also contains references to nodes and plugins available in the driver interface.
 More complete and detailed instructions and explanations are given in tutorials of the offical ROS documentation.
 
+## Installation
+```sh
+$ mkdir -p webots_ws/src
+$ cd webots_ws/src
+$ git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git
+$ cd ..
+$ colcon build --symlink-install
+```
+then setup
+```sh
+$ source /opt/ros/humble/setup.bash
+$ source install/setup.bash
+```
+
+
 ## Try the Demos
 
 There are many examples shipped within the `webots_ros2` package, but you can try for example: 
