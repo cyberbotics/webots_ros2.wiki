@@ -11,9 +11,9 @@ More complete and detailed instructions and explanations are given in tutorials 
 $ mkdir -p webots_ws/src
 $ cd webots_ws/src
 $ rosdep update
-$ rosdep install --from-paths src --ignore-src --rosdistro ${ROS_DISTRO} -y
 $ git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git
 $ cd ..
+$ rosdep install --from-paths src --ignore-src --rosdistro ${ROS_DISTRO} -y
 $ colcon build --symlink-install
 ```
 then setup
