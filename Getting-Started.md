@@ -8,18 +8,18 @@ More complete and detailed instructions and explanations are given in tutorials 
 
 ## Installation
 ```sh
-$ mkdir -p webots_ws/src
-$ cd webots_ws/src
-$ rosdep update
-$ git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git
-$ cd ..
-$ rosdep install --from-paths src --ignore-src --rosdistro ${ROS_DISTRO} -y
-$ colcon build --symlink-install
+mkdir -p webots_ws/src
+cd webots_ws/src
+rosdep update
+git clone --recurse-submodules https://github.com/cyberbotics/webots_ros2.git
+cd ..
+rosdep install --from-paths src --ignore-src --rosdistro ${ROS_DISTRO} -y
+colcon build --symlink-install
 ```
 then setup
 ```sh
-$ source /opt/ros/${ROS_DISTRO}/setup.bash
-$ source install/setup.bash
+source /opt/ros/${ROS_DISTRO}/setup.bash
+source install/setup.bash
 ```
 
 
